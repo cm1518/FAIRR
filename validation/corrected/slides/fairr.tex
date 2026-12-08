@@ -1,0 +1,324 @@
+% Compile from this directory with: tectonic fairr.tex
+% Regenerate the figure from the checkout with: Rscript figures/recovery.R
+% Tables and plotted rates use the snapshots in data/. See README.md for sources.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{lmodern,booktabs,listings,tikz}
+\usefonttheme{professionalfonts}
+\definecolor{ink}{HTML}{11343C}
+\definecolor{teal}{HTML}{00796F}
+\definecolor{rust}{HTML}{AC5235}
+\definecolor{muted}{HTML}{496369}
+\definecolor{line}{HTML}{C9D9D7}
+\definecolor{mist}{HTML}{EFF5F3}
+\definecolor{lightteal}{HTML}{91D6C7}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{footline}{fg=muted}
+\setbeamercolor{codebox}{bg=mist,fg=ink}
+\setbeamersize{text margin left=.85cm,text margin right=.85cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vspace{.36cm}\nointerlineskip
+  {\fontsize{8}{10}\selectfont\color{teal}\bfseries\insertsectionhead\par}
+  \vspace{.13cm}{\rmfamily\fontsize{20}{22}\selectfont\insertframetitle\par}
+  \vspace{.10cm}}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace{.85cm}{\color{muted}\fontsize{7.4}{9}\selectfont FAIRR\enspace$\cdot$\enspace 1.0.1.9000}
+  \hfill{\color{muted}\fontsize{7.4}{9}\selectfont\insertframenumber}\hspace{.85cm}}\vspace{.24cm}}
+\hypersetup{pdftitle={Can FAIRR recover asymmetric impulse responses?},
+  pdfsubject={Using and validating the corrected FAIRR estimators},
+  pdfauthor={},pdfdisplaydoctitle=true,colorlinks=false}
+\lstset{basicstyle=\ttfamily\small\color{ink},columns=fullflexible,keepspaces=true,
+  showstringspaces=false,upquote=true,aboveskip=0pt,belowskip=0pt,tabsize=2}
+\newcommand{\smallhead}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\notehere}[1]{\par{\color{muted}\small #1\par}}
+\newcommand{\goto}[2]{\hyperlink{#1}{\textcolor{teal}{\footnotesize\bfseries #2\,\(\rightarrow\)}}}
+\newcommand{\backto}[2]{\hyperlink{#1}{\textcolor{teal}{\footnotesize\bfseries\(\leftarrow\)\,#2}}}
+\newcommand{\codeword}[1]{\texttt{\small #1}}
+\newcommand{\gap}{\par\vspace{.18cm}}
+\title{Can FAIRR recover asymmetric impulse responses?}
+\date{December 2026}
+\begin{document}
+
+{
+\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain]
+\centering
+\begin{minipage}{.96\textwidth}
+{\color{lightteal}\bfseries FAIRR\enspace/\enspace R package update}\par
+\vspace{.57cm}
+{\color{white}\rmfamily\fontsize{31}{33}\selectfont Can FAIRR recover\\asymmetric impulse responses?\par}
+\vspace{.45cm}
+{\color{white}\large Functional Approximation of Impulse Responses in R\par}
+\vspace{1.00cm}
+{\color{lightteal}\small R package by Gauthier Serres\quad $\cdot$\quad Version 1.0.1.9000\quad $\cdot$\quad December 2026}\par
+\end{minipage}
+\end{frame}
+}
+
+\section{The estimation problem}
+\begin{frame}[label=recovery]{Joint estimation recovers the negative peak}
+The original and joint fits use the same observed shocks in 64 simulated datasets of 200 dates each. The original estimator fits each sign separately.
+\vspace{.16cm}
+\begin{center}
+\includegraphics[width=.98\linewidth]{figures/recovery.pdf}
+\end{center}
+\small At horizon 6, the mean response to a $-1$ shock moves from \textcolor{rust}{$+0.042$} to \textcolor{teal}{$\mathbf{-0.530}$}. The true response is $-0.600$.
+\end{frame}
+
+\begin{frame}{Both shock histories enter today's outcome}
+A positive shock today and a negative shock last period can both affect $Y_t$. Fitting the outcome to one sign omits the other sign's contribution.
+\[
+Y_t=\sum_{h=0}^{H}\!\left[Z^+_{t-h}\psi_h^+ + Z^-_{t-h}\psi_h^-\right]+\epsilon_t,
+\quad Z^+_t=\max(Z_t,0),\quad Z^-_t=\min(Z_t,0).
+\]
+\small FAIRR approximates each signed slope $\psi_h^s$ with one or two Gaussians. With one per sign,
+\[
+ \psi_h^s=a_s\exp\!\left[-\tfrac12\big((h-b_s)/c_s\big)^2\right],
+\]
+where $a_s$ is amplitude, $b_s$ is the peak horizon, and $c_s>0$ is width. Both signs share one error variance.
+\gap
+\notehere{FAIRR conditions on the shock series. Barnichon and Matthes recover innovations within a structural moving-average system. \href{https://doi.org/10.1016/j.jmoneco.2018.04.013}{\emph{JME} (2018)}.}
+\end{frame}
+
+\section{Using the R package}
+\begin{frame}[fragile,label=fit]{Which series supplies the shock?}
+\small From the repository root, install with \codeword{R CMD INSTALL --preclean .}
+\vspace{.32cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\smallhead{Observed innovations}\par\smallskip
+\small Align the outcome \codeword{Y} and the observed shock \codeword{Z} by date. Pass the two series in levels for this example.
+\medskip
+\begin{beamercolorbox}[sep=.18cm]{codebox}
+\begin{lstlisting}
+observed <- FAIRR::exofair(
+  Y, Z, H = 12, K = 1,
+  asym = TRUE)
+\end{lstlisting}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.48\textwidth}
+\smallhead{Innovations from a VAR}\par\smallskip
+\small Supply the variable \codeword{Z} ordered first in a recursive vector autoregression (VAR). Optional controls \codeword{X} come before \codeword{Y}.
+\medskip
+\begin{beamercolorbox}[sep=.18cm]{codebox}
+\begin{lstlisting}
+recursive <- FAIRR::varfair(
+  Y, Z, H = 12, K = 1,
+  asym = TRUE)
+\end{lstlisting}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.34cm}
+\small Both calls estimate horizons $0$ through $12$. Set \codeword{asym = FALSE} for a common signed slope. The VAR also supplies the prior centers. \goto{implementation}{Model options}
+\end{frame}
+
+\begin{frame}[label=read]{Read the response to a negative unit shock}
+The negative slope multiplies a negative regressor. A $-1$ shock changes the outcome by $-\psi_h^-$. Under symmetry, $\psi_h^+=\psi_h^-$.\par
+\vspace{.19cm}
+\smallhead{One simulated dataset, observed shocks}\par
+\vspace{.07cm}
+
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r@{}}
+\toprule
+R expression & Posterior summary\\
+\midrule
+\codeword{observed\$fair\$positive\$unit\_response\$mean[4]} & $+0.814$ at $h=3$\\
+\codeword{observed\$fair\$negative\$unit\_response\$mean[7]} & $-0.433$ at $h=6$\\
+\codeword{observed\$fair\$asymmetry\$peak} & $0.304$\quad $[0.083,\ 0.509]$\\
+\bottomrule
+\end{tabular*}\par
+\vspace{.20cm}
+\small Entry 1 is impact ($h=0$). \codeword{unit\_response} reports the mean and pointwise 95\% limits. For one component, \codeword{peak} reports the mean and central 90\% interval of $a_+-a_-$.
+\par\smallskip\goto{example}{Replay this dataset}
+\end{frame}
+
+\section{Monte Carlo evidence}
+\begin{frame}[label=peaks]{Peak estimation error falls with either shock series}
+The $+1$ shock peaks at horizon 3 and the $-1$ shock at horizon 6. Each row compares 64 matched asymmetric datasets.\par
+\vspace{.32cm}
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llr r r r r@{}}
+\toprule
+& & & \multicolumn{2}{c}{Mean at true peak} & \multicolumn{2}{c}{Peak RMSE}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Shock series & Shock & Truth & Original & Joint & Original & Joint\\
+\midrule
+Observed & $+1$ & $1.000$ & $0.697$ & $0.950$ & $0.329$ & $0.138$\\
+         & $-1$ & $-0.600$ & $0.042$ & $-0.530$ & $0.642$ & $0.164$\\
+\addlinespace[.10cm]
+VAR & $+1$ & $1.000$ & $0.370$ & $0.892$ & $0.654$ & $0.205$\\
+    & $-1$ & $-0.600$ & $-0.099$ & $-0.411$ & $0.509$ & $0.298$\\
+\bottomrule
+\end{tabular*}\par
+\vspace{.27cm}
+\raggedright\small Both observed-shock means fall within 0.10 of the truth. Peak RMSE is root mean squared error across datasets at the fixed peak horizon.
+\end{frame}
+
+\begin{frame}[label=coverage]{Negative-response coverage falls short of 90\%}
+With observed shocks, negative-response coverage rose from 1.2\% to 88.2\%. The chart shows how often 95\% intervals contain the truth across 13 horizons and 64 datasets.
+\vspace{.18cm}
+\begin{center}
+\begin{tikzpicture}[x=.355cm,y=.54cm,font=\small]
+  \draw[line,thin] (75,.30) -- (100,.30);
+  \foreach \t in {75,80,85,90,95,100}{
+    \draw[line] (\t,.3) -- (\t,.15);
+    \node[below,text=muted,font=\footnotesize] at (\t,.15) {\t};
+  }
+  \draw[rust,dashed] (90,.33) -- (90,5.4);
+  \draw[muted,dotted] (95,.33) -- (95,5.4);
+  \node[above,text=rust,font=\footnotesize] at (90,5.35) {Criterion};
+  \node[above,text=muted,font=\footnotesize] at (95,5.35) {Nominal};
+  \foreach \y/\lbl/\lo/\hi/\mid/\val in {
+    4.7/{Observed,\ $+1$}/89.136/93.316/91.226/{91.2},
+    3.55/{Observed,\ $-1$}/85.319/91.123/88.221/{88.2},
+    2.25/{VAR,\ $+1$}/79.773/85.852/82.813/{82.8},
+    1.1/{VAR,\ $-1$}/77.189/83.868/80.529/{80.5}}{
+    \node[anchor=east,text=ink] at (74.8,\y) {\lbl};
+    \draw[teal,very thick] (\lo,\y) -- (\hi,\y);
+    \draw[teal] (\lo,\y-.12) -- (\lo,\y+.12) (\hi,\y-.12) -- (\hi,\y+.12);
+    \fill[teal] (\mid,\y) circle[radius=2.25pt];
+    \node[anchor=west,text=ink] at (100.2,\y) {\val\%};
+  }
+  \node[below,text=muted,font=\footnotesize] at (87.5,-.4) {Average pointwise coverage (\%)};
+\end{tikzpicture}
+\end{center}
+\notehere{Whiskers show one Monte Carlo standard error. The prespecified 90\% criterion applies to observed shocks. VAR intervals condition on estimated shocks and prior centers.}
+\end{frame}
+
+\begin{frame}[label=test]{With observed shocks, detection reaches 83\%}
+With one Gaussian per sign, the test asks whether the central 90\% posterior interval for $a_+-a_-$ excludes zero. Each amplitude is evaluated at its own center.\par
+\vspace{.32cm}
+\centering
+\small
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+& \multicolumn{2}{c}{Datasets with an interval excluding zero}\\
+\cmidrule(l){2-3}
+Truth & Observed shocks & VAR shocks\\
+\midrule
+Identical curves, $a_+-a_-=0$ & 7/64\quad (11\%) & 7/64\quad (11\%)\\
+Asymmetric curves, $a_+-a_-=0.4$ & \textcolor{teal}{\bfseries 53/64}\quad (83\%) & 32/64\quad (50\%)\\
+\bottomrule
+\end{tabular*}\par
+\vspace{.38cm}
+\raggedright\small With observed shocks, the exact 95\% binomial interval for detection is 71--91\% under asymmetry and 5--21\% under symmetry.
+\par\smallskip\notehere{Equal amplitudes still allow different peak dates or widths.}
+\end{frame}
+
+\begin{frame}[label=conclusion]{What can we infer from a FAIRR fit?}
+\smallhead{One component, observed shocks}\par
+Joint estimation recovers the direction of both peaks. The weaker negative peak remains attenuated, and its 95\% intervals cover less often than intended.
+\vspace{.30cm}
+
+\smallhead{One component, VAR shocks}\par
+The negative peak averages $-0.411$ against a truth of $-0.600$. Two-stage intervals treat the estimated shock and prior centers as fixed.
+\vspace{.30cm}
+
+\smallhead{Two components per sign}\par
+In the asymmetric two-component design, average curves improve, but sampler diagnostics flag 54 of 60 returned observed-shock fits. Individual fits warrant a check of convergence and effective sample size.
+\vspace{.26cm}
+
+\goto{design}{Simulation design}\qquad\goto{sampler}{Sampler validation}\qquad\goto{robust}{Sensitivity checks}
+\end{frame}
+
+\appendix
+\section{Appendix}
+\begin{frame}[label=design]{Five designs separate symmetry from curve shape}
+\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+True curves & Gaussian components per sign & Fitted shock effect\\
+\midrule
+Symmetric, single hump & 1 & Common slope\\
+Symmetric, two humps & 2 & Common slope\\
+Symmetric, single hump & 1 & Separate signed slopes\\
+Asymmetric, single hump & 1 & Separate signed slopes\\
+Asymmetric, two humps & 2 & Separate signed slopes\\
+\bottomrule
+\end{tabular*}\par
+\vspace{.24cm}
+
+Each design uses 64 datasets of 200 dates with independent standard normal shocks and disturbances. Each of four chains runs for 1,000 warmup and 1,000 retained iterations.
+\gap
+\notehere{The corrected package returned 636 of 640 fits within the default timeout. All four timeouts occurred in the asymmetric two-component design with observed shocks.}
+\smallskip\backto{conclusion}{Main results}
+\end{frame}
+
+\begin{frame}[label=sampler]{The sampler check detects a one-period lag error}
+Under the joint prior and likelihood, a posterior update should preserve the joint distribution of data and parameters. The Geweke check compares moments from direct draws with moments after posterior and simulated-data updates.
+\vspace{.32cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\smallhead{Compiled model}\par\smallskip
+{\rmfamily\fontsize{24}{26}\selectfont 0 of 98}\par
+\small moments rejected after adjustment for multiple tests.
+\end{column}
+\begin{column}{.48\textwidth}
+\smallhead{Deliberate lag error}\par\smallskip
+{\rmfamily\fontsize{24}{26}\selectfont 37 of 98}\par
+\small moments rejected, including at least one in every configuration.
+\end{column}
+\end{columns}
+\vspace{.34cm}
+\small The test held shocks and prior settings fixed and used 2,048 production paths per configuration. The runs recorded 93 divergences in 131,072 transitions. Ordinary fits still need their own diagnostics.
+\par\smallskip\notehere{\href{https://doi.org/10.1198/016214504000001132}{Geweke (2004), \emph{Journal of the American Statistical Association}}.}
+\smallskip\backto{conclusion}{Main results}
+\end{frame}
+
+\begin{frame}[label=robust]{What changes with the prior or the time limit?}
+\smallhead{A tighter prior on one Gaussian per sign}\par
+After inspecting coverage, we reduced \codeword{sdpar} from 20 to 4 and reran the same 64 observed-shock datasets. Negative-peak RMSE fell from 0.164 to 0.136. Average negative-response coverage rose from 88.2\% to 89.2\%.
+\vspace{.34cm}
+
+\smallhead{More time for the two-component fits}\par
+Four of 64 observed-shock fits timed out at 180 seconds. All four finished with the same seeds, a 900-second allowance and fewer simultaneous fits. Three of the four still raised sampler diagnostics.
+\vspace{.23cm}
+
+\notehere{Across all 64 datasets including the replays, average pointwise coverage was 92.4\% for $+1$ shocks and 90.9\% for $-1$ shocks.}
+\vspace{.18cm}
+\backto{conclusion}{Main results}
+\end{frame}
+
+\begin{frame}[label=implementation]{Model options and VAR normalization}
+\smallhead{Trends and controls}\par
+The wrappers form signed lags first. On dates with a full lag history, they project the outcome and each lag column on the same trend or controls and use the residual coordinates.
+\vspace{.28cm}
+
+\smallhead{A recursive VAR}\par
+The shock and VAR impulse response use the same Cholesky scale. An impact peak sets the prior center to zero. \codeword{varci = TRUE} bootstraps the VAR response. FAIR intervals condition on the first stage.
+\vspace{.28cm}
+
+\smallhead{Two components}\par
+For \codeword{exofair(..., K = 2)}, supply \codeword{priorvec} in the order $(a_1,b_1,c_1,a_2,b_2,c_2)$. Both signs use these centers. \codeword{varfair} needs two distinct extrema in the VAR response.
+\par\smallskip\backto{fit}{Package usage}
+\end{frame}
+
+\begin{frame}[fragile,label=example]{Replay the worked example}
+\small From the repository root, generate the first dataset in the asymmetric one-component design and fit the model with its recorded seed.\par
+\vspace{.24cm}
+\begin{beamercolorbox}[sep=.22cm]{codebox}
+\begin{lstlisting}
+source("validation/corrected/mc_designs.R")
+d <- make_sample("asymmetric_split", 1L)
+set.seed(d$seed + 1L)
+observed <- FAIRR::exofair(d$Y, d$Z, H = 12, K = 1, asym = TRUE)
+observed$fair$negative$unit_response$mean[7]
+observed$fair$asymmetry$psi  # signed slope difference by horizon
+observed$fair$asymmetry$peak
+\end{lstlisting}
+\end{beamercolorbox}
+\vspace{.25cm}
+\small For the VAR fit, use \codeword{set.seed(d\$seed + 2L)} and replace \codeword{exofair} with \codeword{varfair}. The report and per-dataset estimates are in \codeword{validation/corrected/}.\par
+\smallskip\backto{read}{Reading the output}
+\end{frame}
+\end{document}

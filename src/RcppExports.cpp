@@ -11,13 +11,78 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// fair_factor_site_cpp
+Rcpp::List fair_factor_site_cpp(Rcpp::NumericVector precision, Rcpp::NumericVector linear);
+RcppExport SEXP _FAIRR_fair_factor_site_cpp(SEXP precisionSEXP, SEXP linearSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type precision(precisionSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type linear(linearSEXP);
+    rcpp_result_gen = Rcpp::wrap(fair_factor_site_cpp(precision, linear));
+    return rcpp_result_gen;
+END_RCPP
+}
+// fair_factor_conditional_cpp
+Rcpp::List fair_factor_conditional_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::List state, bool symmetric, int date, int shock);
+RcppExport SEXP _FAIRR_fair_factor_conditional_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP stateSEXP, SEXP symmetricSEXP, SEXP dateSEXP, SEXP shockSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Y(YSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Zlags(ZlagsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type state(stateSEXP);
+    Rcpp::traits::input_parameter< bool >::type symmetric(symmetricSEXP);
+    Rcpp::traits::input_parameter< int >::type date(dateSEXP);
+    Rcpp::traits::input_parameter< int >::type shock(shockSEXP);
+    rcpp_result_gen = Rcpp::wrap(fair_factor_conditional_cpp(Y, Zlags, state, symmetric, date, shock));
+    return rcpp_result_gen;
+END_RCPP
+}
+// fair_factor_invert_cpp
+Rcpp::List fair_factor_invert_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::List state, Rcpp::NumericMatrix factors, bool symmetric);
+RcppExport SEXP _FAIRR_fair_factor_invert_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP stateSEXP, SEXP factorsSEXP, SEXP symmetricSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Y(YSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Zlags(ZlagsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type state(stateSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type factors(factorsSEXP);
+    Rcpp::traits::input_parameter< bool >::type symmetric(symmetricSEXP);
+    rcpp_result_gen = Rcpp::wrap(fair_factor_invert_cpp(Y, Zlags, state, factors, symmetric));
+    return rcpp_result_gen;
+END_RCPP
+}
+// fair_factor_chain_cpp
+Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::NumericMatrix Linit, int H, int iter, int warmup, int thin, bool symmetric, Rcpp::Nullable<Rcpp::List> initial, bool save_states);
+RcppExport SEXP _FAIRR_fair_factor_chain_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP LinitSEXP, SEXP HSEXP, SEXP iterSEXP, SEXP warmupSEXP, SEXP thinSEXP, SEXP symmetricSEXP, SEXP initialSEXP, SEXP save_statesSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Y(YSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Zlags(ZlagsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Linit(LinitSEXP);
+    Rcpp::traits::input_parameter< int >::type H(HSEXP);
+    Rcpp::traits::input_parameter< int >::type iter(iterSEXP);
+    Rcpp::traits::input_parameter< int >::type warmup(warmupSEXP);
+    Rcpp::traits::input_parameter< int >::type thin(thinSEXP);
+    Rcpp::traits::input_parameter< bool >::type symmetric(symmetricSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::List> >::type initial(initialSEXP);
+    Rcpp::traits::input_parameter< bool >::type save_states(save_statesSEXP);
+    rcpp_result_gen = Rcpp::wrap(fair_factor_chain_cpp(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states));
+    return rcpp_result_gen;
+END_RCPP
+}
 
-RcppExport SEXP _rcpp_module_boot_stan_fit4FAIRone_mod();
-RcppExport SEXP _rcpp_module_boot_stan_fit4FAIRtwo_mod();
+RcppExport SEXP _rcpp_module_boot_stan_fit4FAIRjoint_mod();
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_rcpp_module_boot_stan_fit4FAIRone_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4FAIRone_mod, 0},
-    {"_rcpp_module_boot_stan_fit4FAIRtwo_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4FAIRtwo_mod, 0},
+    {"_FAIRR_fair_factor_site_cpp", (DL_FUNC) &_FAIRR_fair_factor_site_cpp, 2},
+    {"_FAIRR_fair_factor_conditional_cpp", (DL_FUNC) &_FAIRR_fair_factor_conditional_cpp, 6},
+    {"_FAIRR_fair_factor_invert_cpp", (DL_FUNC) &_FAIRR_fair_factor_invert_cpp, 5},
+    {"_FAIRR_fair_factor_chain_cpp", (DL_FUNC) &_FAIRR_fair_factor_chain_cpp, 10},
+    {"_rcpp_module_boot_stan_fit4FAIRjoint_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4FAIRjoint_mod, 0},
     {NULL, NULL, 0}
 };
 

@@ -1,0 +1,297 @@
+% From the repository root: Rscript --vanilla validation/factor_fair/report.R
+% Then compile in validation/factor_fair/slides with: tectonic factor_fair.tex
+\documentclass[aspectratio=169,11pt,usepdftitle=false]{beamer}
+\usepackage{lmodern,booktabs,listings,tikz}
+\usefonttheme{professionalfonts}
+\definecolor{ink}{HTML}{11343C}
+\definecolor{teal}{HTML}{00796F}
+\definecolor{rust}{HTML}{AC5235}
+\definecolor{muted}{HTML}{496369}
+\definecolor{line}{HTML}{C9D9D7}
+\definecolor{mist}{HTML}{EFF5F3}
+\definecolor{lightteal}{HTML}{91D6C7}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{footline}{fg=muted}
+\setbeamercolor{codebox}{bg=mist,fg=ink}
+\setbeamersize{text margin left=.85cm,text margin right=.85cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vspace{.36cm}\nointerlineskip
+  {\fontsize{8}{10}\selectfont\color{teal}\bfseries\insertsectionhead\par}
+  \vspace{.13cm}{\rmfamily\fontsize{20}{22}\selectfont\insertframetitle\par}
+  \vspace{.10cm}}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace{.85cm}{\color{muted}\fontsize{7.4}{9}\selectfont FAIRR\enspace$\cdot$\enspace Factor moving averages}
+  \hfill{\color{muted}\fontsize{7.4}{9}\selectfont\insertframenumber}\hspace{.85cm}}\vspace{.24cm}}
+\hypersetup{pdftitle={Measuring asymmetric responses to observed and latent shocks},
+  pdfsubject={Factor estimation and Monte Carlo evidence},
+  pdfauthor={},pdfdisplaydoctitle=true,colorlinks=false}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+\lstset{basicstyle=\ttfamily\small\color{ink},columns=fullflexible,keepspaces=true,
+  showstringspaces=false,upquote=true,aboveskip=0pt,belowskip=0pt,tabsize=2}
+\newcommand{\smallhead}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\notehere}[1]{\par{\color{muted}\small #1\par}}
+\newcommand{\goto}[2]{\hyperlink{#1}{\textcolor{teal}{\footnotesize\bfseries #2\,\(\rightarrow\)}}}
+\newcommand{\backto}[2]{\hyperlink{#1}{\textcolor{teal}{\footnotesize\bfseries\(\leftarrow\)\,#2}}}
+\newcommand{\codeword}[1]{\texttt{\small #1}}
+\newcommand{\gap}{\par\vspace{.18cm}}
+\input{results.tex}
+\begin{document}
+{
+\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain]
+\begin{minipage}{.98\textwidth}
+{\color{lightteal}\bfseries FAIRR\enspace/\enspace Factor moving averages}\par
+\vspace{.62cm}
+{\raggedright\color{white}\rmfamily\fontsize{26}{30}\selectfont Measuring asymmetric responses\\to observed and latent shocks\par}
+\vspace{.44cm}
+{\color{white}\large Estimation and Monte Carlo evidence for a structural factor model}\par
+\vspace{.84cm}
+{\color{lightteal}\small R package update\quad $\cdot$\quad December 2026}\par
+\end{minipage}
+\end{frame}
+}
+
+\section{The model}
+\begin{frame}[label=anchors]{Two anchor series give the factors their units}
+Suppose a panel measures activity and prices with error. What would an observed policy innovation, or a shock inferred from the panel, do to each series?
+\[
+ y_{it}=\alpha_i+\lambda_{i1}f_{1t}+\lambda_{i2}f_{2t}+e_{it},
+ \qquad e_t\sim N(0,D),\quad D\text{ diagonal}.
+\]
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\raggedright\smallhead{Anchor rows}\par\smallskip
+Fix the first chosen loading row at $(1,0)$ and the second at $(0,1)$. Each factor is the common component of its anchor, in that series' units.
+\end{column}
+\begin{column}{.48\textwidth}
+\raggedright\smallhead{Other series}\par\smallskip
+Estimate the other loading rows. A series with loadings $(0.90,0.45)$ responds to changes in both common components.
+\end{column}
+\end{columns}
+\gap
+\notehere{The application below uses simulated indicators. In economic applications the choice of anchors and their recursive ordering require substantive assumptions.}
+\end{frame}
+
+\begin{frame}[label=signs]{Both signs enter the same factor history}
+Let $z_t$ be an observed innovation and $u_t$ a vector of independent standard normal latent innovations. Write $x^+=\max(x,0)$ and $x^-=\min(x,0)$ entry by entry.
+\[
+ f_t=\sum_{h=0}^{H}
+ \left(g_h^+ z_{t-h}^+ + g_h^- z_{t-h}^- +
+ B_h^+ v_{t-h}^+ + B_h^- v_{t-h}^-\right).
+\]
+\small
+The vectors $g_h^s$ describe the observed shock. Column $j$ of $B_h^s$ describes latent shock $j$. Centering $v^+=u^+-1/\sqrt{2\pi}$ and $v^-=u^-+1/\sqrt{2\pi}$ gives the latent component mean zero.
+\gap
+Each signed lag profile follows one Gaussian curve. Latent impacts $B_0^s$ are estimated separately, with zeros above the diagonal and positive own impacts. Later responses can cross factors in either direction.
+\par\medskip\goto{width}{Response shapes and priors}
+\end{frame}
+
+\section{Monte Carlo evidence}
+\begin{frame}[label=anchorfig]{Impulse responses for the two anchors}
+\small Each simulated panel has 12 series and 200 dates. The figures compare the true effects of $+1$ and $-1$ innovations with posterior means averaged over panels under asymmetric truth.
+\par\smallskip
+{\centering\includegraphics[width=.98\linewidth,height=.52\paperheight,keepaspectratio]{figures/anchor_recovery.pdf}\par}
+\smallskip
+\notehere{The two latent-shock panels show each shock's effect on its own anchor.}
+\end{frame}
+
+\begin{frame}[label=mixedfig]{Series 3 reveals the observed shock's asymmetry}
+\small Both series combine the two factor responses. Series 3 has loadings $(0.90,0.45)$ and series 4 has loadings $(-0.35,1.00)$.
+\par\smallskip
+{\centering\includegraphics[width=.98\linewidth,height=.49\paperheight,keepaspectratio]{figures/panel_recovery.pdf}\par}
+\smallskip
+\notehere{At $h=3$, the 90\% interval for the difference in signed slopes excluded zero in \textbf{\MixedDetect} panels for the observed shock on series 3 and \textbf{\LagDetect} for latent shock 1 on series 4.}
+\end{frame}
+
+\begin{frame}[label=ordinates]{Recovery at the true peak and at impact}
+\small We score the observed shock at each sign's true peak on anchor 1 and each latent shock at impact on its own anchor.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Shock and horizon & Unit & Truth & Mean & RMSE & Coverage (\%) & MCSE (pp)\\
+\midrule
+\PeakRows \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\notehere{RMSE is the root mean squared error of posterior means. Coverage is the share of returned fits whose 95\% interval contains the truth. Its Monte Carlo standard error is in percentage points.}
+\end{frame}
+
+\begin{frame}[label=contrast]{Which shocks show a detectable sign difference?}
+Let $\theta^+_{ih}$ and $\theta^-_{ih}$ be the slopes on signed innovations for series $i$. Symmetry at horizon $h$ means $\theta^+_{ih}-\theta^-_{ih}=0$.
+\gap
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+& \multicolumn{2}{c}{90\% posterior interval excludes zero}\\
+\cmidrule(l){2-3}
+Shock & Symmetric truth & Asymmetric truth\\
+\midrule
+\ContrastRows \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\small The observed contrast uses anchor 1 at $h=3$. The latent contrasts use the corresponding anchors at impact. The counts give detections per tested panel. Both designs fit separate sign curves.
+\par\smallskip\goto{design}{Simulation design}
+\end{frame}
+
+\begin{frame}[label=histories]{How often do the estimated shock signs agree?}
+For each shock and date, the sampler reports $\Pr(u_{jt}>0\mid Y,z)$. Classify the sign as positive when this probability is at least one half.
+\vspace{.22cm}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Latent shock & Path correlation & Sign accuracy (\%) & Coverage (\%)\\
+\midrule
+\ShockRows \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\small Each correlation compares the posterior mean path with the generating innovations over retained measurement dates. Coverage refers to pointwise 95\% innovation intervals. The table averages these statistics across panels under asymmetric truth.
+\par\medskip\goto{sampling}{How a sign is drawn}
+\end{frame}
+
+\section{Using the R package}
+\begin{frame}[fragile,label=use]{Read a negative response in the series' own units}
+\small Supply a stationary panel \texttt{Y}, its dated observed shock \texttt{Z}, and the ordered anchor columns. Fit the asymmetric model to one simulated dataset.
+\vspace{.20cm}
+\begin{beamercolorbox}[sep=.19cm]{codebox}
+\begin{lstlisting}
+fit <- FAIRR::factorfair(Y, Z, r = 2, H = 12,
+         anchors = c("series01", "series02"), asym = TRUE)
+neg <- fit$irf$unit_response
+neg$mean["series03", "observed", "negative", "3"]
+\end{lstlisting}
+\end{beamercolorbox}
+\gap
+The saved asymmetric run uses the appendix settings and estimates \textcolor{teal}{\bfseries\ExampleValue}. Use \texttt{neg\$low} and \texttt{neg\$high} for its 95\% interval.
+\par\medskip
+\small The indices are series, shock, sign, and horizon. \texttt{fit\$irf\$asymmetry} reports paired slope differences with central 90\% intervals.\quad\goto{example}{Replay the saved fit}
+\end{frame}
+
+\section{Interpreting the evidence}
+\begin{frame}[label=limits]{How to interpret the recovery results}
+\small
+\smallhead{Simulation recovery}\par\smallskip
+\Completion. Coverage describes this simulation and its choice of anchors.
+\gap
+\smallhead{Posterior exploration}\par\smallskip
+\FlagCount. Under asymmetric truth, the observed contrast passed in \textbf{\ObservedPass} panels, latent 1 in \textbf{\FirstLatentPass}, and latent 2 in \textbf{\SecondLatentPass}. Passing requires $\widehat R<1.01$ and bulk and tail effective sample sizes of at least 400 for the contrast.
+\gap
+\smallhead{Structural interpretation}\par\smallskip
+Anchors fix factor units, and recursive impacts label shocks. Other dynamic representations can fit similar data. Changing the anchor order changes the structural assumptions.
+\par\medskip
+\goto{sampling}{Sampler}\qquad\goto{invariance}{Validation}\qquad\goto{sources}{References}
+\end{frame}
+
+\appendix
+\section{Technical appendix}
+\begin{frame}[label=design]{The panels use matched random draws}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.22\linewidth}p{.73\linewidth}@{}}
+\toprule
+Panel & 12 series, 200 dates, two factors, one observed innovation and two independent latent innovations.\\[.10cm]
+Timing & Horizons 0--12. The likelihood uses 188 dates with complete histories. Earlier latent innovations receive standard-normal priors and enter subsequent outcomes.\\[.10cm]
+Matched designs & The same innovations and measurement errors generate both panels. The alternative changes observed-shock curves, latent impacts, and latent lags by sign.\\[.10cm]
+Sampling & Four chains of \ChainIters\ sweeps each. Discard \WarmIters\ warmup sweeps, then retain one draw per \ThinIters\ sweeps.\\[.10cm]
+Scoring & Fixed contrasts, shock scores on retained dates and Monte Carlo errors across datasets.\\
+\bottomrule
+\end{tabular*}
+\par\medskip\backto{contrast}{Contrast results}
+\end{frame}
+
+\begin{frame}[label=width]{One Gaussian describes each signed lag profile}
+For each receiving factor, originating shock and sign, the lag coefficient is
+\[
+ \psi_h=a\exp\!\left[-\tfrac12((h-b)/c)^2\right], \qquad c>0.
+\]
+\small The observed-shock Gaussian spans $h=0,\ldots,H$. For a latent shock it spans $h=1,\ldots,H$. A positive diagonal impact makes each own shock move its anchor in the direction of the innovation on impact.
+\gap
+\smallhead{Priors in the input units}\par\smallskip
+Free loadings, amplitudes and off-diagonal impacts have standard-normal priors. Own impacts have half-normal priors. For the Gaussian, $b\sim N(H/2,\max(1,H/3)^2)$ and $\log c\sim N(\log\max(1,H/4),0.55^2)$.
+\gap
+Intercepts have prior standard deviation 5. Measurement variances have inverse-gamma shape 3 and scale 2.
+\par\medskip\backto{signs}{Factor dynamics}
+\end{frame}
+
+\begin{frame}[label=sampling]{Each innovation draws information from every date it affects}
+\small Hold all other innovations and parameters fixed. For one $u_{jt}$, let $r_h$ be the panel residual at date $t+h$ when $u_{jt}=0$, and $G_h^s=\Lambda B_{h,\cdot j}^{s}$ the response per signed unit.
+\[
+ A_s=1+\sum_h(G_h^s)' D^{-1}G_h^s,\qquad
+ d_s=\sum_h(G_h^s)'D^{-1}r_h .
+\]
+Within sign branch $s\in\{+1,-1\}$, the full conditional is $N(d_s/A_s,1/A_s)$ restricted to that half-line. Its probability is proportional to
+\[
+ A_s^{-1/2}\exp\{d_s^2/(2A_s)\}\,\Phi(s d_s/\sqrt{A_s}).
+\]
+Measurement parameters and amplitudes have Gaussian, truncated-Gaussian or inverse-gamma updates. Centers and log widths have a joint Metropolis update for each kernel.
+\par\medskip\backto{histories}{Shock recovery}\qquad\goto{interweaving}{Parameterization}
+\end{frame}
+
+\begin{frame}[label=interweaving]{Interweaving factor and innovation histories}
+\small Hold the factor history and the first $H$ innovations fixed. For proposed response parameters, recover each remaining innovation from the factor equation, in date order and then in recursive shock order.
+\gap
+At each date the impact matrix selects its $j$th column according to the sign $s_{jt}$ of innovation $j$. Positive diagonal entries make the triangular system invertible. The density in factor coordinates includes the log-Jacobian
+\[
+ -\sum_{t=H+1}^{T}\sum_{j=1}^{r}\log B^{s_{jt}}_{0,jj}
+\]
+and the joint standard-normal log density of the reconstructed innovations.
+\gap
+Each sweep proposes new amplitudes, shapes and impacts in these coordinates. Two more proposals shift a factor or rescale a latent innovation branch, compensating the intercept or coefficients to preserve the measurement fit.
+\par\medskip\backto{sampling}{Innovation update}
+\end{frame}
+
+\begin{frame}[label=invariance]{What does sampler validation establish?}
+\smallhead{Independent calculations}\par\smallskip
+A forward convolution checks dates and signs. Numerical integration checks both branches of the innovation update. In the symmetric limit, a Kalman filter and smoother provide the Gaussian likelihood and conditional shock moments.
+\gap
+\smallhead{Joint-distribution test}\par\smallskip
+Start at a joint prior-predictive draw and apply posterior sweeps. Geweke's test compares moments before and after the updates, pairing observations within each independent path.
+\gap
+\small After Holm adjustment, the test rejected equality for \textbf{\GewekeActual} moments using the production sampler and \textbf{\GewekeControl} after deliberately shifting the observed shock by one period. This comparison assesses invariance for the moments and transition tested.
+\par\medskip\backto{limits}{Interpreting the evidence}\qquad\goto{sources}{Geweke (2004)}
+\end{frame}
+
+\begin{frame}[fragile,label=example]{Replay the first asymmetric panel}
+\small Run from the repository root. The saved configuration fixes chain length, warmup and thinning.
+\vspace{.15cm}
+\begin{beamercolorbox}[sep=.16cm]{codebox}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize\color{ink}]
+source("validation/factor_fair/mc_design.R")
+d <- factor_mc_data("asymmetric", 1L)
+cfg <- read.csv("validation/factor_fair/results/configuration.csv")
+fit <- FAIRR::factorfair(d$Y, d$Z, r = 2, anchors = 1:2, H = 12,
+         asym = TRUE, chains = cfg$chains, iter = cfg$iter,
+         warmup = cfg$warmup, thin = cfg$thin, seed = d$fit_seed)
+fit$irf$unit_response$mean["series03", "observed", "negative", "3"]
+fit$innovations$prob_positive[, "latent1"]
+\end{lstlisting}
+\end{beamercolorbox}
+\gap
+\small Use \texttt{fit\$diagnostics\$summary} to inspect split $\widehat R$, bulk effective sample size and tail effective sample size. Use \texttt{fit\$data\$likelihood\_rows} to align each factor estimate with its measurement date.
+\par\medskip\backto{use}{Package example}
+\end{frame}
+
+\begin{frame}[label=sources]{References}
+\small
+\smallhead{Impulse-response approximation}\par
+Régis Barnichon and Christian Matthes (2018). Functional Approximation of Impulse Responses. \emph{Journal of Monetary Economics} 99, 41--55.
+\href{https://doi.org/10.1016/j.jmoneco.2018.04.013}{\textcolor{teal}{Article}}
+\gap
+\smallhead{Structural dynamic factors}\par
+James H. Stock and Mark W. Watson (2016). Dynamic Factor Models, Factor-Augmented Vector Autoregressions, and Structural Vector Autoregressions in Macroeconomics. \emph{Handbook of Macroeconomics}, Vol. 2A, Ch. 8.
+\href{https://www.princeton.edu/~mwatson/papers/Stock_Watson_HOM_Vol2.pdf}{\textcolor{teal}{Chapter}}
+\gap
+\smallhead{Posterior-simulator checks}\par
+John Geweke (2004). Getting It Right: Joint Distribution Tests of Posterior Simulators. \emph{Journal of the American Statistical Association} 99, 799--804.
+\href{https://doi.org/10.1198/016214504000001132}{\textcolor{teal}{Article}}
+\par\medskip\backto{limits}{Interpreting the evidence}
+\end{frame}
+\end{document}

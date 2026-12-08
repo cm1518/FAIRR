@@ -1,0 +1,13 @@
+"design","replication","data_seed","method","side","seed","elapsed","error","warning","default_error","default_elapsed","default_timeout","recovery_timeout"
+"asymmetric_two_humps",8,226020,"exofair","all",226021,116.903,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess","Stan failed to return all requested chains.",180.105,180,900
+"asymmetric_two_humps",30,226108,"exofair","all",226109,100.623,"","There were 1 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+","Stan failed to return all requested chains.",180.081,180,900
+"asymmetric_two_humps",38,226140,"exofair","all",226141,124.122,"","","Stan failed to return all requested chains.",180.205,180,900
+"asymmetric_two_humps",50,226188,"exofair","all",226189,124,"","There were 27 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess","Stan failed to return all requested chains.",180.03,180,900

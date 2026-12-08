@@ -1,0 +1,6 @@
+"series","shock","horizon","role","pairs_attempted","pairs_returned","null_returned_and_detected","alt_returned_and_detected","difference","paired_mcse"
+"series01","latent1",0,"latent1_impact",64,64,0.109375,0.875,0.765625,0.0729963425236182
+"series01","observed",3,"primary_observed",64,64,0.140625,0.96875,0.828125,0.047531774564537
+"series02","latent2",0,"latent2_impact",64,64,0.0625,0.578125,0.515625,0.073840869160197
+"series03","observed",3,"mixed_measurement",64,64,0.109375,0.984375,0.875,0.0416666666666667
+"series04","latent1",3,"cross_lag",64,64,0.0625,0.046875,-0.015625,0.0351596944961627

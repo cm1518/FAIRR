@@ -1,0 +1,8 @@
+"file","hash"
+"R/exofair.R","b2b991dfbeff228536471d54d6e2e19ec96da057"
+"R/fair-fit.R","143b32d3b7564f37534f1581d0b7038141c12525"
+"R/varfair.R","48e9d7df85fc5ef4d4dd444d9b02cb29615dd54d"
+"inst/stan/FAIRjoint.stan","fb0677d19fac919f43953df789cac0ddf506f7b7"
+"validation/monte_carlo.R","55920eb9b306beb4e325c6914044694c"
+"validation/corrected/mc_designs.R","51bc3b48e577c3e6f0361f2f3c4e4831"
+"validation/corrected/mc_joint.R","3926d8e0c647568b18391294b5cb8ba4"

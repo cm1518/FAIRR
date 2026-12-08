@@ -1,0 +1,11 @@
+"design","method","paired_datasets","originally_flagged","corrected_flagged","flags_resolved","new_flags","change_in_rate","change_mcse"
+"asymmetric_split","exofair",64,42,17,32,7,-0.390625,0.0851503907078436
+"asymmetric_split","varfair",64,64,31,33,0,-0.515625,0.0629633124941668
+"asymmetric_two_humps","exofair",60,52,54,6,8,0.0333333333333333,0.0627373084230847
+"asymmetric_two_humps","varfair",64,48,49,7,8,0.015625,0.0609619787016647
+"one_hump","exofair",64,0,0,0,0,0,0
+"one_hump","varfair",64,0,0,0,0,0,0
+"symmetric_split","exofair",64,58,0,58,0,-0.90625,0.0367231032120627
+"symmetric_split","varfair",64,58,3,55,0,-0.859375,0.0437978055141709
+"two_humps","exofair",64,41,41,5,5,0,0.0498011920555997
+"two_humps","varfair",64,45,48,4,7,0.046875,0.0518969880728328

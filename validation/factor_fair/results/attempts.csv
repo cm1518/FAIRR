@@ -1,0 +1,3 @@
+"design","attempted","returned","failed","median_elapsed","max_elapsed"
+"asymmetric",64,64,0,232.746,309.339
+"symmetric",64,64,0,230.3405,310.298

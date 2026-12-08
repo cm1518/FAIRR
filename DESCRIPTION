@@ -1,9 +1,12 @@
 Package: FAIRR
 Title: Functional Approximation of Impulse Responses
-Version: 1.0.1
+Version: 1.0.1.9001
 Authors@R: 
     person("Gauthier", "Serres", email = "gauthierserres@outlook.fr", role = c("aut", "cre"))
-Description: Implementation of the Functional Approximation of Impulse Responses (FAIR) methodology. This package allows for the estimation of symmetric and asymmetric impulse response functions by approximating them as a linear combination of Gaussian basis functions using Stan.
+Description: Estimate symmetric and sign-dependent impulse responses with Gaussian
+    basis functions. Fit single-outcome models conditional on observed or
+    recursively identified shocks using Stan, or fit a dynamic factor model
+    with observed and latent common shocks using a blocked posterior sampler.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -14,18 +17,19 @@ Depends:
 Imports: 
     methods,
     parallel,
-    pracma,
+    posterior,
     R.utils,
     Rcpp (>= 0.12.0),
     RcppParallel (>= 5.0.1),
     rstan,
     rstantools (>= 2.6.0),
+    utils,
     vars
 LinkingTo: 
     BH (>= 1.66.0),
     Rcpp (>= 0.12.0),
     RcppEigen (>= 0.3.3.3.0),
     RcppParallel (>= 5.0.1),
-    rstan (>= 2.18.1),
-    StanHeaders (>= 2.18.0)
+    rstan (>= 2.26.0),
+    StanHeaders (>= 2.26.0)
 SystemRequirements: GNU make

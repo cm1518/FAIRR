@@ -1,0 +1,5 @@
+"design","method","setting","side","attempted","returned","rmse_returned","coverage_returned","covered_and_returned"
+"asymmetric_two_humps","exofair","primary_default","positive",64,60,0.103242234614115,0.930769230769231,0.872596153846154
+"asymmetric_two_humps","exofair","primary_default","negative",64,60,0.0997807140615686,0.930769230769231,0.872596153846154
+"asymmetric_two_humps","exofair","supplemented_900s","positive",64,64,0.10610218570686,0.924278846153846,0.924278846153846
+"asymmetric_two_humps","exofair","supplemented_900s","negative",64,64,0.10741439045006,0.908653846153846,0.908653846153846

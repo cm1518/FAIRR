@@ -1,0 +1,1879 @@
+"design","replication","data_seed","method","side","seed","elapsed","error","warning"
+"asymmetric_split",1,215992,"exofair","all",215993,6.472,"",""
+"asymmetric_split",1,215992,"varfair","all",215994,4.714,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",2,215996,"exofair","all",215997,16.338,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",2,215996,"varfair","all",215998,4.953,"",""
+"asymmetric_split",3,216000,"exofair","all",216001,4.683,"",""
+"asymmetric_split",3,216000,"varfair","all",216002,2.526,"",""
+"asymmetric_split",4,216004,"exofair","all",216005,5.901,"",""
+"asymmetric_split",4,216004,"varfair","all",216006,2.487,"",""
+"asymmetric_split",5,216008,"exofair","all",216009,6.245,"",""
+"asymmetric_split",5,216008,"varfair","all",216010,2.402,"",""
+"asymmetric_split",6,216012,"exofair","all",216013,17.241,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",6,216012,"varfair","all",216014,5.017,"",""
+"asymmetric_split",7,216016,"exofair","all",216017,4.638,"",""
+"asymmetric_split",7,216016,"varfair","all",216018,7.953,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",8,216020,"exofair","all",216021,16.735,"","There were 9 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",8,216020,"varfair","all",216022,16.13,"","There were 24 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.09, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",9,216024,"exofair","all",216025,19.032,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",9,216024,"varfair","all",216026,17.83,"","There were 7 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.07, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",10,216028,"exofair","all",216029,9.577,"",""
+"asymmetric_split",10,216028,"varfair","all",216030,3.34700000000001,"",""
+"asymmetric_split",11,216032,"exofair","all",216033,6.73700000000001,"",""
+"asymmetric_split",11,216032,"varfair","all",216034,3.53100000000001,"",""
+"asymmetric_split",12,216036,"exofair","all",216037,8.62400000000001,"",""
+"asymmetric_split",12,216036,"varfair","all",216038,9.02500000000001,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",13,216040,"exofair","all",216041,7.27600000000001,"",""
+"asymmetric_split",13,216040,"varfair","all",216042,7.07599999999999,"",""
+"asymmetric_split",14,216044,"exofair","all",216045,11,"",""
+"asymmetric_split",14,216044,"varfair","all",216046,6.92599999999999,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",15,216048,"exofair","all",216049,19.497,"",""
+"asymmetric_split",15,216048,"varfair","all",216050,4.13500000000002,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_split",16,216052,"exofair","all",216053,7.215,"",""
+"asymmetric_split",16,216052,"varfair","all",216054,5.74200000000002,"",""
+"asymmetric_split",17,216056,"exofair","all",216057,8.423,"",""
+"asymmetric_split",17,216056,"varfair","all",216058,4.05699999999999,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",18,216060,"exofair","all",216061,5.31399999999999,"",""
+"asymmetric_split",18,216060,"varfair","all",216062,2.82799999999997,"",""
+"asymmetric_split",19,216064,"exofair","all",216065,6.87299999999999,"",""
+"asymmetric_split",19,216064,"varfair","all",216066,2.76100000000002,"",""
+"asymmetric_split",20,216068,"exofair","all",216069,5.83499999999998,"",""
+"asymmetric_split",20,216068,"varfair","all",216070,2.82900000000001,"",""
+"asymmetric_split",21,216072,"exofair","all",216073,7.67599999999999,"",""
+"asymmetric_split",21,216072,"varfair","all",216074,7.09000000000003,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",22,216076,"exofair","all",216077,4.63400000000001,"",""
+"asymmetric_split",22,216076,"varfair","all",216078,4.42199999999997,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",23,216080,"exofair","all",216081,27.098,"","There were 12 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",23,216080,"varfair","all",216082,6.17400000000004,"",""
+"asymmetric_split",24,216084,"exofair","all",216085,7.06700000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",24,216084,"varfair","all",216086,13.515,"","There were 57 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_split",25,216088,"exofair","all",216089,4.91999999999996,"",""
+"asymmetric_split",25,216088,"varfair","all",216090,8.327,"",""
+"asymmetric_split",26,216092,"exofair","all",216093,6.60700000000003,"",""
+"asymmetric_split",26,216092,"varfair","all",216094,3.36399999999998,"",""
+"asymmetric_split",27,216096,"exofair","all",216097,7.22499999999997,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",27,216096,"varfair","all",216098,7.89600000000002,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_split",28,216100,"exofair","all",216101,27.293,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_split",28,216100,"varfair","all",216102,25.295,"","There were 80 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_split",29,216104,"exofair","all",216105,5.76500000000004,"",""
+"asymmetric_split",29,216104,"varfair","all",216106,3.37800000000004,"",""
+"asymmetric_split",30,216108,"exofair","all",216109,7.33200000000005,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_split",30,216108,"varfair","all",216110,13.183,"","There were 11 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",31,216112,"exofair","all",216113,8.27800000000002,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_split",31,216112,"varfair","all",216114,3.01900000000001,"",""
+"asymmetric_split",32,216116,"exofair","all",216117,6.97699999999998,"",""
+"asymmetric_split",32,216116,"varfair","all",216118,6.15700000000004,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",33,216120,"exofair","all",216121,6.58799999999997,"",""
+"asymmetric_split",33,216120,"varfair","all",216122,3.02799999999996,"",""
+"asymmetric_split",34,216124,"exofair","all",216125,6.01400000000001,"",""
+"asymmetric_split",34,216124,"varfair","all",216126,3.17500000000001,"",""
+"asymmetric_split",35,216128,"exofair","all",216129,5.81200000000001,"",""
+"asymmetric_split",35,216128,"varfair","all",216130,3.178,"",""
+"asymmetric_split",36,216132,"exofair","all",216133,6.394,"",""
+"asymmetric_split",36,216132,"varfair","all",216134,3.803,"",""
+"asymmetric_split",37,216136,"exofair","all",216137,6.11399999999992,"",""
+"asymmetric_split",37,216136,"varfair","all",216138,28.171,"","There were 69 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",38,216140,"exofair","all",216141,6.54399999999998,"",""
+"asymmetric_split",38,216140,"varfair","all",216142,2.96400000000006,"",""
+"asymmetric_split",39,216144,"exofair","all",216145,8.18799999999999,"",""
+"asymmetric_split",39,216144,"varfair","all",216146,55.15,"","There were 61 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",40,216148,"exofair","all",216149,4.95400000000006,"",""
+"asymmetric_split",40,216148,"varfair","all",216150,16.756,"",""
+"asymmetric_split",41,216152,"exofair","all",216153,5.52599999999995,"",""
+"asymmetric_split",41,216152,"varfair","all",216154,5.11199999999997,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",42,216156,"exofair","all",216157,6.66399999999999,"",""
+"asymmetric_split",42,216156,"varfair","all",216158,2.90700000000004,"",""
+"asymmetric_split",43,216160,"exofair","all",216161,13.8829999999999,"",""
+"asymmetric_split",43,216160,"varfair","all",216162,6.947,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",44,216164,"exofair","all",216165,15.24,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",44,216164,"varfair","all",216166,3.61599999999999,"",""
+"asymmetric_split",45,216168,"exofair","all",216169,6.70000000000005,"",""
+"asymmetric_split",45,216168,"varfair","all",216170,3.52099999999996,"",""
+"asymmetric_split",46,216172,"exofair","all",216173,7.95699999999999,"",""
+"asymmetric_split",46,216172,"varfair","all",216174,29.103,"","There were 68 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",47,216176,"exofair","all",216177,7.06899999999996,"",""
+"asymmetric_split",47,216176,"varfair","all",216178,35.524,"","There were 91 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",48,216180,"exofair","all",216181,9.56600000000003,"","There were 7 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_split",48,216180,"varfair","all",216182,31.57,"","There were 49 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",49,216184,"exofair","all",216185,6.30999999999995,"",""
+"asymmetric_split",49,216184,"varfair","all",216186,3.62099999999998,"",""
+"asymmetric_split",50,216188,"exofair","all",216189,19.86,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",50,216188,"varfair","all",216190,7.17200000000003,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_split",51,216192,"exofair","all",216193,39.378,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_split",51,216192,"varfair","all",216194,7.46799999999996,"",""
+"asymmetric_split",52,216196,"exofair","all",216197,7.38900000000001,"",""
+"asymmetric_split",52,216196,"varfair","all",216198,2.84899999999993,"",""
+"asymmetric_split",53,216200,"exofair","all",216201,7.33100000000002,"",""
+"asymmetric_split",53,216200,"varfair","all",216202,2.85000000000002,"",""
+"asymmetric_split",54,216204,"exofair","all",216205,5.96799999999996,"",""
+"asymmetric_split",54,216204,"varfair","all",216206,3.43599999999992,"",""
+"asymmetric_split",55,216208,"exofair","all",216209,17.832,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_split",55,216208,"varfair","all",216210,5.93399999999997,"","There were 12 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",56,216212,"exofair","all",216213,24.647,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_split",56,216212,"varfair","all",216214,27.8,"","There were 49 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_split",57,216216,"exofair","all",216217,5.67899999999997,"",""
+"asymmetric_split",57,216216,"varfair","all",216218,7.84199999999998,"","There were 14 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.18, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",58,216220,"exofair","all",216221,8.68700000000013,"",""
+"asymmetric_split",58,216220,"varfair","all",216222,20.7460000000001,"","There were 38 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",59,216224,"exofair","all",216225,7.84899999999993,"",""
+"asymmetric_split",59,216224,"varfair","all",216226,3.63399999999979,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",60,216228,"exofair","all",216229,10.8610000000001,"",""
+"asymmetric_split",60,216228,"varfair","all",216230,10.586,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",61,216232,"exofair","all",216233,6.91200000000003,"",""
+"asymmetric_split",61,216232,"varfair","all",216234,5.10200000000009,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",62,216236,"exofair","all",216237,6.95899999999983,"",""
+"asymmetric_split",62,216236,"varfair","all",216238,3.72199999999998,"",""
+"asymmetric_split",63,216240,"exofair","all",216241,20.1420000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",63,216240,"varfair","all",216242,10.627,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_split",64,216244,"exofair","all",216245,6.47600000000011,"",""
+"asymmetric_split",64,216244,"varfair","all",216246,2.87999999999988,"",""
+"asymmetric_two_humps",1,225992,"exofair","all",225993,25.205,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",1,225992,"varfair","all",225994,14.486,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",2,225996,"exofair","all",225997,38.304,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",2,225996,"varfair","all",225998,16.459,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",3,226000,"exofair","all",226001,26.413,"","There were 6 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",3,226000,"varfair","all",226002,17.147,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",4,226004,"exofair","all",226005,43.311,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",4,226004,"varfair","all",226006,26.551,"",""
+"asymmetric_two_humps",5,226008,"exofair","all",226009,34.967,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",5,226008,"varfair","all",226010,26.211,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",6,226012,"exofair","all",226013,39.928,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",6,226012,"varfair","all",226014,31.014,"",""
+"asymmetric_two_humps",7,226016,"exofair","all",226017,37.46,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",7,226016,"varfair","all",226018,27.368,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",8,226020,"exofair","all",226021,180.105,"Stan failed to return all requested chains.",""
+"asymmetric_two_humps",8,226020,"varfair","all",226022,43.492,"","There were 33 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",9,226024,"exofair","all",226025,39.192,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",9,226024,"varfair","all",226026,23.315,"",""
+"asymmetric_two_humps",10,226028,"exofair","all",226029,43.114,"",""
+"asymmetric_two_humps",10,226028,"varfair","all",226030,28.783,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",11,226032,"exofair","all",226033,49.078,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_two_humps",11,226032,"varfair","all",226034,26.52,"",""
+"asymmetric_two_humps",12,226036,"exofair","all",226037,79.034,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",12,226036,"varfair","all",226038,23.586,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_two_humps",13,226040,"exofair","all",226041,57.716,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",13,226040,"varfair","all",226042,27.722,"","There were 12 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",14,226044,"exofair","all",226045,52.478,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.54, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",14,226044,"varfair","all",226046,47.81,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.51, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",15,226048,"exofair","all",226049,93.695,"","There were 41 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",15,226048,"varfair","all",226050,42.198,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",16,226052,"exofair","all",226053,49.177,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",16,226052,"varfair","all",226054,27.907,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",17,226056,"exofair","all",226057,65.639,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",17,226056,"varfair","all",226058,78.862,"",""
+"asymmetric_two_humps",18,226060,"exofair","all",226061,66.077,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",18,226060,"varfair","all",226062,44.99,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",19,226064,"exofair","all",226065,43.005,"",""
+"asymmetric_two_humps",19,226064,"varfair","all",226066,14.271,"",""
+"asymmetric_two_humps",20,226068,"exofair","all",226069,37.903,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_two_humps",20,226068,"varfair","all",226070,57.395,"","There were 19 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",21,226072,"exofair","all",226073,89.415,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | There were 17 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",21,226072,"varfair","all",226074,51.659,"",""
+"asymmetric_two_humps",22,226076,"exofair","all",226077,44.516,"",""
+"asymmetric_two_humps",22,226076,"varfair","all",226078,18.782,"",""
+"asymmetric_two_humps",23,226080,"exofair","all",226081,49.742,"","There were 6 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.54, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",23,226080,"varfair","all",226082,21.765,"","There were 20 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",24,226084,"exofair","all",226085,44.97,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | There were 2 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.12, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",24,226084,"varfair","all",226086,22.58,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",25,226088,"exofair","all",226089,51.379,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",25,226088,"varfair","all",226090,28.845,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.28, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",26,226092,"exofair","all",226093,40.147,"",""
+"asymmetric_two_humps",26,226092,"varfair","all",226094,21.322,"",""
+"asymmetric_two_humps",27,226096,"exofair","all",226097,48.868,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",27,226096,"varfair","all",226098,46.587,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",28,226100,"exofair","all",226101,51.546,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",28,226100,"varfair","all",226102,19.92,"",""
+"asymmetric_two_humps",29,226104,"exofair","all",226105,55.251,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_two_humps",29,226104,"varfair","all",226106,23.369,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",30,226108,"exofair","all",226109,180.081,"Stan failed to return all requested chains.",""
+"asymmetric_two_humps",30,226108,"varfair","all",226110,37.021,"",""
+"asymmetric_two_humps",31,226112,"exofair","all",226113,68.495,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",31,226112,"varfair","all",226114,76.0790000000001,"","There were 13 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",32,226116,"exofair","all",226117,22.545,"","There were 8 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",32,226116,"varfair","all",226118,42.6320000000001,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",33,226120,"exofair","all",226121,177.468,"","There were 6 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",33,226120,"varfair","all",226122,46.568,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.21, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",34,226124,"exofair","all",226125,49.573,"","There were 7 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",34,226124,"varfair","all",226126,33.072,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",35,226128,"exofair","all",226129,47.0650000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",35,226128,"varfair","all",226130,22.354,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",36,226132,"exofair","all",226133,47.431,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",36,226132,"varfair","all",226134,28.673,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",37,226136,"exofair","all",226137,47.3019999999999,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",37,226136,"varfair","all",226138,67.6379999999999,"","There were 17 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.32, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",38,226140,"exofair","all",226141,180.205,"Stan failed to return all requested chains.",""
+"asymmetric_two_humps",38,226140,"varfair","all",226142,128.22,"",""
+"asymmetric_two_humps",39,226144,"exofair","all",226145,36.9259999999999,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",39,226144,"varfair","all",226146,27.533,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",40,226148,"exofair","all",226149,73.255,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",40,226148,"varfair","all",226150,23.351,"",""
+"asymmetric_two_humps",41,226152,"exofair","all",226153,45.3280000000001,"","There were 12 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",41,226152,"varfair","all",226154,47.502,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",42,226156,"exofair","all",226157,155.55,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",42,226156,"varfair","all",226158,76.002,"","There were 26 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.51, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",43,226160,"exofair","all",226161,43.6959999999999,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"asymmetric_two_humps",43,226160,"varfair","all",226162,53.65,"","There were 72 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",44,226164,"exofair","all",226165,40.865,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",44,226164,"varfair","all",226166,21.768,"","There were 6 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",45,226168,"exofair","all",226169,60.417,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",45,226168,"varfair","all",226170,55.401,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",46,226172,"exofair","all",226173,55.285,"",""
+"asymmetric_two_humps",46,226172,"varfair","all",226174,45.1899999999999,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",47,226176,"exofair","all",226177,36.9060000000001,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",47,226176,"varfair","all",226178,25.647,"",""
+"asymmetric_two_humps",48,226180,"exofair","all",226181,46.8299999999999,"","There were 6 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",48,226180,"varfair","all",226182,21.8439999999999,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",49,226184,"exofair","all",226185,41.01,"",""
+"asymmetric_two_humps",49,226184,"varfair","all",226186,24.311,"",""
+"asymmetric_two_humps",50,226188,"exofair","all",226189,180.03,"Stan failed to return all requested chains.",""
+"asymmetric_two_humps",50,226188,"varfair","all",226190,70.4370000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",51,226192,"exofair","all",226193,59.8910000000001,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",51,226192,"varfair","all",226194,44.3290000000001,"","The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",52,226196,"exofair","all",226197,56.4250000000001,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",52,226196,"varfair","all",226198,114.223,"","There were 8 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | There were 3 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.42, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",53,226200,"exofair","all",226201,53.8099999999999,"","There were 16 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",53,226200,"varfair","all",226202,26.39,"","There were 14 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",54,226204,"exofair","all",226205,35.3869999999999,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",54,226204,"varfair","all",226206,20.491,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",55,226208,"exofair","all",226209,68.769,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",55,226208,"varfair","all",226210,66.915,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",56,226212,"exofair","all",226213,42.109,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",56,226212,"varfair","all",226214,25.3909999999998,"","There were 36 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",57,226216,"exofair","all",226217,125.874,"","There were 1 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",57,226216,"varfair","all",226218,44.4920000000002,"","There were 44 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.29, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",58,226220,"exofair","all",226221,56.3960000000001,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",58,226220,"varfair","all",226222,83.8049999999998,"","There were 7 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",59,226224,"exofair","all",226225,120.785,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | There were 1 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 12. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",59,226224,"varfair","all",226226,54.2760000000001,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.44, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",60,226228,"exofair","all",226229,58.386,"",""
+"asymmetric_two_humps",60,226228,"varfair","all",226230,27.3599999999999,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",61,226232,"exofair","all",226233,49.558,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",61,226232,"varfair","all",226234,22.1320000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"asymmetric_two_humps",62,226236,"exofair","all",226237,62.239,"",""
+"asymmetric_two_humps",62,226236,"varfair","all",226238,29.1310000000001,"",""
+"asymmetric_two_humps",63,226240,"exofair","all",226241,19.1200000000001,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",63,226240,"varfair","all",226242,41.7919999999999,"","There were 65 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",64,226244,"exofair","all",226245,32.7380000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"asymmetric_two_humps",64,226244,"varfair","all",226246,17.136,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"one_hump",1,185992,"exofair","all",185993,0.85,"",""
+"one_hump",1,185992,"varfair","all",185994,0.886,"",""
+"one_hump",2,185996,"exofair","all",185997,0.881,"",""
+"one_hump",2,185996,"varfair","all",185998,0.929,"",""
+"one_hump",3,186000,"exofair","all",186001,0.895,"",""
+"one_hump",3,186000,"varfair","all",186002,0.877999999999999,"",""
+"one_hump",4,186004,"exofair","all",186005,1.036,"",""
+"one_hump",4,186004,"varfair","all",186006,0.956,"",""
+"one_hump",5,186008,"exofair","all",186009,1.014,"",""
+"one_hump",5,186008,"varfair","all",186010,0.943999999999999,"",""
+"one_hump",6,186012,"exofair","all",186013,1.014,"",""
+"one_hump",6,186012,"varfair","all",186014,1.008,"",""
+"one_hump",7,186016,"exofair","all",186017,1.241,"",""
+"one_hump",7,186016,"varfair","all",186018,1.098,"",""
+"one_hump",8,186020,"exofair","all",186021,1.02,"",""
+"one_hump",8,186020,"varfair","all",186022,0.973999999999997,"",""
+"one_hump",9,186024,"exofair","all",186025,1.107,"",""
+"one_hump",9,186024,"varfair","all",186026,1.01000000000001,"",""
+"one_hump",10,186028,"exofair","all",186029,1.125,"",""
+"one_hump",10,186028,"varfair","all",186030,1.21299999999999,"",""
+"one_hump",11,186032,"exofair","all",186033,1.35899999999999,"",""
+"one_hump",11,186032,"varfair","all",186034,1.256,"",""
+"one_hump",12,186036,"exofair","all",186037,1.48699999999999,"",""
+"one_hump",12,186036,"varfair","all",186038,1.40600000000001,"",""
+"one_hump",13,186040,"exofair","all",186041,1.464,"",""
+"one_hump",13,186040,"varfair","all",186042,1.428,"",""
+"one_hump",14,186044,"exofair","all",186045,1.68699999999998,"",""
+"one_hump",14,186044,"varfair","all",186046,1.36599999999999,"",""
+"one_hump",15,186048,"exofair","all",186049,1.41900000000001,"",""
+"one_hump",15,186048,"varfair","all",186050,1.44399999999999,"",""
+"one_hump",16,186052,"exofair","all",186053,1.32500000000002,"",""
+"one_hump",16,186052,"varfair","all",186054,1.29199999999997,"",""
+"one_hump",17,186056,"exofair","all",186057,1.29499999999999,"",""
+"one_hump",17,186056,"varfair","all",186058,1.245,"",""
+"one_hump",18,186060,"exofair","all",186061,1.30100000000002,"",""
+"one_hump",18,186060,"varfair","all",186062,1.20599999999999,"",""
+"one_hump",19,186064,"exofair","all",186065,1.28700000000001,"",""
+"one_hump",19,186064,"varfair","all",186066,1.30199999999999,"",""
+"one_hump",20,186068,"exofair","all",186069,1.06600000000003,"",""
+"one_hump",20,186068,"varfair","all",186070,1.11500000000001,"",""
+"one_hump",21,186072,"exofair","all",186073,1.04699999999997,"",""
+"one_hump",21,186072,"varfair","all",186074,1.04900000000004,"",""
+"one_hump",22,186076,"exofair","all",186077,1.14100000000002,"",""
+"one_hump",22,186076,"varfair","all",186078,1.00799999999998,"",""
+"one_hump",23,186080,"exofair","all",186081,1.19299999999998,"",""
+"one_hump",23,186080,"varfair","all",186082,1.137,"",""
+"one_hump",24,186084,"exofair","all",186085,1.15300000000002,"",""
+"one_hump",24,186084,"varfair","all",186086,1.03100000000001,"",""
+"one_hump",25,186088,"exofair","all",186089,1.16500000000002,"",""
+"one_hump",25,186088,"varfair","all",186090,1.14600000000002,"",""
+"one_hump",26,186092,"exofair","all",186093,1.226,"",""
+"one_hump",26,186092,"varfair","all",186094,1.05500000000001,"",""
+"one_hump",27,186096,"exofair","all",186097,1.12599999999998,"",""
+"one_hump",27,186096,"varfair","all",186098,1.06799999999998,"",""
+"one_hump",28,186100,"exofair","all",186101,1.15199999999999,"",""
+"one_hump",28,186100,"varfair","all",186102,1.13,"",""
+"one_hump",29,186104,"exofair","all",186105,1.07099999999997,"",""
+"one_hump",29,186104,"varfair","all",186106,1.16000000000003,"",""
+"one_hump",30,186108,"exofair","all",186109,1.30400000000003,"",""
+"one_hump",30,186108,"varfair","all",186110,1.19400000000002,"",""
+"one_hump",31,186112,"exofair","all",186113,1.18800000000005,"",""
+"one_hump",31,186112,"varfair","all",186114,1.21800000000002,"",""
+"one_hump",32,186116,"exofair","all",186117,1.35399999999998,"",""
+"one_hump",32,186116,"varfair","all",186118,1.21600000000001,"",""
+"one_hump",33,186120,"exofair","all",186121,1.23099999999999,"",""
+"one_hump",33,186120,"varfair","all",186122,1.31600000000003,"",""
+"one_hump",34,186124,"exofair","all",186125,1.27499999999998,"",""
+"one_hump",34,186124,"varfair","all",186126,1.12900000000002,"",""
+"one_hump",35,186128,"exofair","all",186129,1.512,"",""
+"one_hump",35,186128,"varfair","all",186130,1.23500000000001,"",""
+"one_hump",36,186132,"exofair","all",186133,1.25400000000002,"",""
+"one_hump",36,186132,"varfair","all",186134,1.25999999999999,"",""
+"one_hump",37,186136,"exofair","all",186137,1.26400000000001,"",""
+"one_hump",37,186136,"varfair","all",186138,1.16700000000003,"",""
+"one_hump",38,186140,"exofair","all",186141,1.31200000000001,"",""
+"one_hump",38,186140,"varfair","all",186142,1.18900000000008,"",""
+"one_hump",39,186144,"exofair","all",186145,1.32499999999993,"",""
+"one_hump",39,186144,"varfair","all",186146,1.38799999999992,"",""
+"one_hump",40,186148,"exofair","all",186149,1.30799999999999,"",""
+"one_hump",40,186148,"varfair","all",186150,1.16800000000001,"",""
+"one_hump",41,186152,"exofair","all",186153,1.24000000000001,"",""
+"one_hump",41,186152,"varfair","all",186154,1.2349999999999,"",""
+"one_hump",42,186156,"exofair","all",186157,1.39499999999998,"",""
+"one_hump",42,186156,"varfair","all",186158,1.34899999999993,"",""
+"one_hump",43,186160,"exofair","all",186161,1.34100000000001,"",""
+"one_hump",43,186160,"varfair","all",186162,1.39600000000007,"",""
+"one_hump",44,186164,"exofair","all",186165,1.21000000000004,"",""
+"one_hump",44,186164,"varfair","all",186166,1.255,"",""
+"one_hump",45,186168,"exofair","all",186169,1.524,"",""
+"one_hump",45,186168,"varfair","all",186170,1.29300000000001,"",""
+"one_hump",46,186172,"exofair","all",186173,1.43400000000008,"",""
+"one_hump",46,186172,"varfair","all",186174,1.31499999999994,"",""
+"one_hump",47,186176,"exofair","all",186177,1.303,"",""
+"one_hump",47,186176,"varfair","all",186178,1.29899999999998,"",""
+"one_hump",48,186180,"exofair","all",186181,1.48299999999995,"",""
+"one_hump",48,186180,"varfair","all",186182,1.41200000000003,"",""
+"one_hump",49,186184,"exofair","all",186185,1.34199999999998,"",""
+"one_hump",49,186184,"varfair","all",186186,1.20400000000006,"",""
+"one_hump",50,186188,"exofair","all",186189,1.21800000000007,"",""
+"one_hump",50,186188,"varfair","all",186190,1.22699999999998,"",""
+"one_hump",51,186192,"exofair","all",186193,1.33100000000002,"",""
+"one_hump",51,186192,"varfair","all",186194,1.21699999999998,"",""
+"one_hump",52,186196,"exofair","all",186197,1.25300000000004,"",""
+"one_hump",52,186196,"varfair","all",186198,1.20600000000002,"",""
+"one_hump",53,186200,"exofair","all",186201,1.18200000000002,"",""
+"one_hump",53,186200,"varfair","all",186202,1.35199999999998,"",""
+"one_hump",54,186204,"exofair","all",186205,1.245,"",""
+"one_hump",54,186204,"varfair","all",186206,1.27199999999993,"",""
+"one_hump",55,186208,"exofair","all",186209,1.27800000000002,"",""
+"one_hump",55,186208,"varfair","all",186210,1.22399999999993,"",""
+"one_hump",56,186212,"exofair","all",186213,1.26499999999999,"",""
+"one_hump",56,186212,"varfair","all",186214,1.22500000000002,"",""
+"one_hump",57,186216,"exofair","all",186217,1.67099999999994,"",""
+"one_hump",57,186216,"varfair","all",186218,1.32600000000002,"",""
+"one_hump",58,186220,"exofair","all",186221,1.38400000000001,"",""
+"one_hump",58,186220,"varfair","all",186222,1.37699999999995,"",""
+"one_hump",59,186224,"exofair","all",186225,1.48199999999997,"",""
+"one_hump",59,186224,"varfair","all",186226,1.32900000000006,"",""
+"one_hump",60,186228,"exofair","all",186229,1.52299999999991,"",""
+"one_hump",60,186228,"varfair","all",186230,1.29500000000007,"",""
+"one_hump",61,186232,"exofair","all",186233,1.49400000000014,"",""
+"one_hump",61,186232,"varfair","all",186234,1.29700000000003,"",""
+"one_hump",62,186236,"exofair","all",186237,1.42599999999993,"",""
+"one_hump",62,186236,"varfair","all",186238,1.36099999999988,"",""
+"one_hump",63,186240,"exofair","all",186241,1.51299999999992,"",""
+"one_hump",63,186240,"varfair","all",186242,1.33199999999988,"",""
+"one_hump",64,186244,"exofair","all",186245,1.28500000000008,"",""
+"one_hump",64,186244,"varfair","all",186246,1.28300000000013,"",""
+"symmetric_split",1,205992,"exofair","all",205993,4.291,"",""
+"symmetric_split",1,205992,"varfair","all",205994,2.502,"",""
+"symmetric_split",2,205996,"exofair","all",205997,3.516,"",""
+"symmetric_split",2,205996,"varfair","all",205998,2.429,"",""
+"symmetric_split",3,206000,"exofair","all",206001,4.127,"",""
+"symmetric_split",3,206000,"varfair","all",206002,2.25,"",""
+"symmetric_split",4,206004,"exofair","all",206005,3.704,"",""
+"symmetric_split",4,206004,"varfair","all",206006,2.247,"",""
+"symmetric_split",5,206008,"exofair","all",206009,3.862,"",""
+"symmetric_split",5,206008,"varfair","all",206010,2.305,"",""
+"symmetric_split",6,206012,"exofair","all",206013,4.511,"",""
+"symmetric_split",6,206012,"varfair","all",206014,2.682,"",""
+"symmetric_split",7,206016,"exofair","all",206017,4.486,"",""
+"symmetric_split",7,206016,"varfair","all",206018,2.617,"",""
+"symmetric_split",8,206020,"exofair","all",206021,4.949,"",""
+"symmetric_split",8,206020,"varfair","all",206022,2.97099999999999,"",""
+"symmetric_split",9,206024,"exofair","all",206025,4.316,"",""
+"symmetric_split",9,206024,"varfair","all",206026,2.44799999999999,"",""
+"symmetric_split",10,206028,"exofair","all",206029,6.19,"",""
+"symmetric_split",10,206028,"varfair","all",206030,3.447,"",""
+"symmetric_split",11,206032,"exofair","all",206033,5.64099999999999,"",""
+"symmetric_split",11,206032,"varfair","all",206034,3.29300000000001,"",""
+"symmetric_split",12,206036,"exofair","all",206037,7.68799999999999,"",""
+"symmetric_split",12,206036,"varfair","all",206038,3.58799999999999,"",""
+"symmetric_split",13,206040,"exofair","all",206041,5.93600000000001,"",""
+"symmetric_split",13,206040,"varfair","all",206042,3.417,"",""
+"symmetric_split",14,206044,"exofair","all",206045,6.00300000000001,"",""
+"symmetric_split",14,206044,"varfair","all",206046,3.35400000000001,"",""
+"symmetric_split",15,206048,"exofair","all",206049,5.39600000000002,"",""
+"symmetric_split",15,206048,"varfair","all",206050,3.19399999999999,"",""
+"symmetric_split",16,206052,"exofair","all",206053,5.726,"",""
+"symmetric_split",16,206052,"varfair","all",206054,3.20599999999999,"",""
+"symmetric_split",17,206056,"exofair","all",206057,5.476,"",""
+"symmetric_split",17,206056,"varfair","all",206058,2.982,"",""
+"symmetric_split",18,206060,"exofair","all",206061,4.833,"",""
+"symmetric_split",18,206060,"varfair","all",206062,2.632,"",""
+"symmetric_split",19,206064,"exofair","all",206065,5.18200000000002,"",""
+"symmetric_split",19,206064,"varfair","all",206066,3.69799999999998,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"symmetric_split",20,206068,"exofair","all",206069,4.71999999999997,"",""
+"symmetric_split",20,206068,"varfair","all",206070,2.79399999999998,"",""
+"symmetric_split",21,206072,"exofair","all",206073,4.90199999999999,"",""
+"symmetric_split",21,206072,"varfair","all",206074,2.596,"",""
+"symmetric_split",22,206076,"exofair","all",206077,5.096,"",""
+"symmetric_split",22,206076,"varfair","all",206078,2.786,"",""
+"symmetric_split",23,206080,"exofair","all",206081,3.815,"",""
+"symmetric_split",23,206080,"varfair","all",206082,2.54200000000003,"",""
+"symmetric_split",24,206084,"exofair","all",206085,4.76300000000003,"",""
+"symmetric_split",24,206084,"varfair","all",206086,2.90199999999999,"",""
+"symmetric_split",25,206088,"exofair","all",206089,5.17200000000003,"",""
+"symmetric_split",25,206088,"varfair","all",206090,6.64699999999999,"",""
+"symmetric_split",26,206092,"exofair","all",206093,4.54199999999997,"",""
+"symmetric_split",26,206092,"varfair","all",206094,3.82400000000001,"",""
+"symmetric_split",27,206096,"exofair","all",206097,4.91900000000004,"",""
+"symmetric_split",27,206096,"varfair","all",206098,2.637,"",""
+"symmetric_split",28,206100,"exofair","all",206101,4.57099999999997,"",""
+"symmetric_split",28,206100,"varfair","all",206102,2.54000000000002,"",""
+"symmetric_split",29,206104,"exofair","all",206105,5.59800000000001,"",""
+"symmetric_split",29,206104,"varfair","all",206106,5.125,"",""
+"symmetric_split",30,206108,"exofair","all",206109,5.73900000000003,"",""
+"symmetric_split",30,206108,"varfair","all",206110,2.81999999999999,"",""
+"symmetric_split",31,206112,"exofair","all",206113,4.75999999999999,"",""
+"symmetric_split",31,206112,"varfair","all",206114,3.382,"",""
+"symmetric_split",32,206116,"exofair","all",206117,5.47000000000003,"",""
+"symmetric_split",32,206116,"varfair","all",206118,3.27500000000003,"",""
+"symmetric_split",33,206120,"exofair","all",206121,5.54900000000004,"",""
+"symmetric_split",33,206120,"varfair","all",206122,3.03700000000003,"",""
+"symmetric_split",34,206124,"exofair","all",206125,4.54700000000003,"",""
+"symmetric_split",34,206124,"varfair","all",206126,3.19900000000001,"",""
+"symmetric_split",35,206128,"exofair","all",206129,5.83299999999997,"",""
+"symmetric_split",35,206128,"varfair","all",206130,5.197,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"symmetric_split",36,206132,"exofair","all",206133,5.673,"",""
+"symmetric_split",36,206132,"varfair","all",206134,3.43200000000002,"",""
+"symmetric_split",37,206136,"exofair","all",206137,5.33199999999999,"",""
+"symmetric_split",37,206136,"varfair","all",206138,3.077,"",""
+"symmetric_split",38,206140,"exofair","all",206141,5.95400000000006,"",""
+"symmetric_split",38,206140,"varfair","all",206142,3.27300000000002,"",""
+"symmetric_split",39,206144,"exofair","all",206145,5.15600000000006,"",""
+"symmetric_split",39,206144,"varfair","all",206146,2.90800000000002,"",""
+"symmetric_split",40,206148,"exofair","all",206149,5.26700000000005,"",""
+"symmetric_split",40,206148,"varfair","all",206150,2.85000000000002,"",""
+"symmetric_split",41,206152,"exofair","all",206153,4.84699999999998,"",""
+"symmetric_split",41,206152,"varfair","all",206154,2.76700000000005,"",""
+"symmetric_split",42,206156,"exofair","all",206157,4.50699999999995,"",""
+"symmetric_split",42,206156,"varfair","all",206158,2.91300000000001,"",""
+"symmetric_split",43,206160,"exofair","all",206161,5.28899999999999,"",""
+"symmetric_split",43,206160,"varfair","all",206162,2.98800000000006,"",""
+"symmetric_split",44,206164,"exofair","all",206165,5.76499999999999,"",""
+"symmetric_split",44,206164,"varfair","all",206166,3.21600000000001,"",""
+"symmetric_split",45,206168,"exofair","all",206169,4.80599999999993,"",""
+"symmetric_split",45,206168,"varfair","all",206170,2.98200000000008,"",""
+"symmetric_split",46,206172,"exofair","all",206173,5.88299999999992,"",""
+"symmetric_split",46,206172,"varfair","all",206174,3.21399999999994,"",""
+"symmetric_split",47,206176,"exofair","all",206177,5.50199999999995,"",""
+"symmetric_split",47,206176,"varfair","all",206178,3.029,"",""
+"symmetric_split",48,206180,"exofair","all",206181,5.43400000000008,"",""
+"symmetric_split",48,206180,"varfair","all",206182,5.96499999999992,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"symmetric_split",49,206184,"exofair","all",206185,5.34300000000007,"",""
+"symmetric_split",49,206184,"varfair","all",206186,2.96499999999992,"",""
+"symmetric_split",50,206188,"exofair","all",206189,5.81000000000006,"",""
+"symmetric_split",50,206188,"varfair","all",206190,2.86200000000008,"",""
+"symmetric_split",51,206192,"exofair","all",206193,5.25900000000001,"",""
+"symmetric_split",51,206192,"varfair","all",206194,2.78099999999995,"",""
+"symmetric_split",52,206196,"exofair","all",206197,5.58500000000004,"",""
+"symmetric_split",52,206196,"varfair","all",206198,2.923,"",""
+"symmetric_split",53,206200,"exofair","all",206201,4.87200000000007,"",""
+"symmetric_split",53,206200,"varfair","all",206202,3.06899999999996,"",""
+"symmetric_split",54,206204,"exofair","all",206205,5.22700000000009,"",""
+"symmetric_split",54,206204,"varfair","all",206206,3.06900000000007,"",""
+"symmetric_split",55,206208,"exofair","all",206209,6.10699999999997,"",""
+"symmetric_split",55,206208,"varfair","all",206210,3.40300000000002,"",""
+"symmetric_split",56,206212,"exofair","all",206213,5.14499999999998,"",""
+"symmetric_split",56,206212,"varfair","all",206214,3.11599999999999,"",""
+"symmetric_split",57,206216,"exofair","all",206217,6.22199999999998,"",""
+"symmetric_split",57,206216,"varfair","all",206218,3.40699999999993,"",""
+"symmetric_split",58,206220,"exofair","all",206221,6.09199999999998,"",""
+"symmetric_split",58,206220,"varfair","all",206222,3.32400000000007,"",""
+"symmetric_split",59,206224,"exofair","all",206225,5.34799999999996,"",""
+"symmetric_split",59,206224,"varfair","all",206226,3.24699999999984,"",""
+"symmetric_split",60,206228,"exofair","all",206229,6.47800000000007,"",""
+"symmetric_split",60,206228,"varfair","all",206230,3.31700000000001,"",""
+"symmetric_split",61,206232,"exofair","all",206233,6.14799999999991,"",""
+"symmetric_split",61,206232,"varfair","all",206234,3.29199999999992,"",""
+"symmetric_split",62,206236,"exofair","all",206237,6.29999999999995,"",""
+"symmetric_split",62,206236,"varfair","all",206238,3.67599999999993,"",""
+"symmetric_split",63,206240,"exofair","all",206241,5.9849999999999,"",""
+"symmetric_split",63,206240,"varfair","all",206242,3.327,"",""
+"symmetric_split",64,206244,"exofair","all",206245,5.61799999999994,"",""
+"symmetric_split",64,206244,"varfair","all",206246,3.11099999999988,"",""
+"two_humps",1,195992,"exofair","all",195993,1.453,"",""
+"two_humps",1,195992,"varfair","all",195994,1.539,"",""
+"two_humps",2,195996,"exofair","all",195997,1.519,"",""
+"two_humps",2,195996,"varfair","all",195998,3.291,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.32, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",3,196000,"exofair","all",196001,6.152,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",3,196000,"varfair","all",196002,8.149,"",""
+"two_humps",4,196004,"exofair","all",196005,4.8,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",4,196004,"varfair","all",196006,6.437,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",5,196008,"exofair","all",196009,3.61,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",5,196008,"varfair","all",196010,9.445,"",""
+"two_humps",6,196012,"exofair","all",196013,2.241,"",""
+"two_humps",6,196012,"varfair","all",196014,6.272,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",7,196016,"exofair","all",196017,1.849,"",""
+"two_humps",7,196016,"varfair","all",196018,1.823,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",8,196020,"exofair","all",196021,4.218,"","The largest R-hat is 1.05, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",8,196020,"varfair","all",196022,3.77100000000001,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.07, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",9,196024,"exofair","all",196025,4.53,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",9,196024,"varfair","all",196026,6.151,"",""
+"two_humps",10,196028,"exofair","all",196029,2.229,"",""
+"two_humps",10,196028,"varfair","all",196030,8.895,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",11,196032,"exofair","all",196033,4.14999999999999,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",11,196032,"varfair","all",196034,8.19,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",12,196036,"exofair","all",196037,4.614,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",12,196036,"varfair","all",196038,10.256,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",13,196040,"exofair","all",196041,10.015,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",13,196040,"varfair","all",196042,10.354,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",14,196044,"exofair","all",196045,14.93,"",""
+"two_humps",14,196044,"varfair","all",196046,10.452,"",""
+"two_humps",15,196048,"exofair","all",196049,6.101,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",15,196048,"varfair","all",196050,11.046,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",16,196052,"exofair","all",196053,4.102,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",16,196052,"varfair","all",196054,7.03199999999998,"","The largest R-hat is 1.15, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",17,196056,"exofair","all",196057,3.738,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",17,196056,"varfair","all",196058,10.82,"",""
+"two_humps",18,196060,"exofair","all",196061,8.18700000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",18,196060,"varfair","all",196062,6.42499999999998,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",19,196064,"exofair","all",196065,2.56399999999999,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",19,196064,"varfair","all",196066,7.38700000000003,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",20,196068,"exofair","all",196069,1.88600000000002,"",""
+"two_humps",20,196068,"varfair","all",196070,4.86900000000003,"","The largest R-hat is 1.07, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",21,196072,"exofair","all",196073,2.20300000000003,"",""
+"two_humps",21,196072,"varfair","all",196074,1.85199999999998,"",""
+"two_humps",22,196076,"exofair","all",196077,9.35299999999995,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",22,196076,"varfair","all",196078,7.94,"",""
+"two_humps",23,196080,"exofair","all",196081,8.125,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",23,196080,"varfair","all",196082,7.31099999999998,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",24,196084,"exofair","all",196085,1.92500000000001,"",""
+"two_humps",24,196084,"varfair","all",196086,4.35300000000001,"","The largest R-hat is 1.06, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",25,196088,"exofair","all",196089,1.85399999999998,"",""
+"two_humps",25,196088,"varfair","all",196090,1.60599999999999,"",""
+"two_humps",26,196092,"exofair","all",196093,3.27199999999999,"","There were 8 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",26,196092,"varfair","all",196094,4.77100000000002,"","The largest R-hat is 1.07, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",27,196096,"exofair","all",196097,2.12200000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",27,196096,"varfair","all",196098,10.495,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",28,196100,"exofair","all",196101,2.757,"",""
+"two_humps",28,196100,"varfair","all",196102,4.66799999999995,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.26, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",29,196104,"exofair","all",196105,3.01500000000004,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",29,196104,"varfair","all",196106,2.33200000000005,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",30,196108,"exofair","all",196109,2.42000000000002,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",30,196108,"varfair","all",196110,2.161,"","There were 10 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.15, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",31,196112,"exofair","all",196113,2.38999999999999,"",""
+"two_humps",31,196112,"varfair","all",196114,3.35900000000004,"","There were 4 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",32,196116,"exofair","all",196117,4.67000000000002,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",32,196116,"varfair","all",196118,4.40899999999999,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",33,196120,"exofair","all",196121,2.488,"",""
+"two_humps",33,196120,"varfair","all",196122,4.38499999999999,"","There were 93 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | There were 1 chains where the estimated Bayesian Fraction of Missing Information was low. See
+https://mc-stan.org/misc/warnings.html#bfmi-low | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.7, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",34,196124,"exofair","all",196125,2.12700000000001,"",""
+"two_humps",34,196124,"varfair","all",196126,7.858,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",35,196128,"exofair","all",196129,2.16800000000001,"",""
+"two_humps",35,196128,"varfair","all",196130,1.99699999999996,"",""
+"two_humps",36,196132,"exofair","all",196133,3.46100000000001,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",36,196132,"varfair","all",196134,10.0070000000001,"",""
+"two_humps",37,196136,"exofair","all",196137,2.37900000000002,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",37,196136,"varfair","all",196138,6.90800000000002,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",38,196140,"exofair","all",196141,3.27099999999996,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",38,196140,"varfair","all",196142,11.076,"",""
+"two_humps",39,196144,"exofair","all",196145,7.29900000000009,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",39,196144,"varfair","all",196146,10.145,"",""
+"two_humps",40,196148,"exofair","all",196149,5.73500000000001,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",40,196148,"varfair","all",196150,7.70399999999995,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",41,196152,"exofair","all",196153,2.93000000000006,"",""
+"two_humps",41,196152,"varfair","all",196154,6.05399999999997,"","There were 97 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.56, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",42,196156,"exofair","all",196157,2.97199999999998,"",""
+"two_humps",42,196156,"varfair","all",196158,6,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",43,196160,"exofair","all",196161,2.89100000000008,"",""
+"two_humps",43,196160,"varfair","all",196162,2.36000000000001,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",44,196164,"exofair","all",196165,4.98800000000006,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",44,196164,"varfair","all",196166,6.50599999999997,"","There were 5 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.11, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",45,196168,"exofair","all",196169,2.04899999999998,"",""
+"two_humps",45,196168,"varfair","all",196170,2.76799999999992,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",46,196172,"exofair","all",196173,3.48599999999999,"",""
+"two_humps",46,196172,"varfair","all",196174,1.92400000000009,"",""
+"two_humps",47,196176,"exofair","all",196177,2.40800000000002,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",47,196176,"varfair","all",196178,3.32000000000005,"","There were 7 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.08, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",48,196180,"exofair","all",196181,2.13900000000001,"",""
+"two_humps",48,196180,"varfair","all",196182,2.11700000000008,"",""
+"two_humps",49,196184,"exofair","all",196185,4.06500000000005,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",49,196184,"varfair","all",196186,7.96399999999994,"","The largest R-hat is 1.07, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",50,196188,"exofair","all",196189,5.68799999999999,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",50,196188,"varfair","all",196190,6.80600000000004,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",51,196192,"exofair","all",196193,4.22000000000003,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",51,196192,"varfair","all",196194,1.8660000000001,"",""
+"two_humps",52,196196,"exofair","all",196197,4.37099999999998,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",52,196196,"varfair","all",196198,5.92500000000007,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",53,196200,"exofair","all",196201,11.2619999999999,"",""
+"two_humps",53,196200,"varfair","all",196202,8.62900000000002,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+"two_humps",54,196204,"exofair","all",196205,2.91899999999998,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",54,196204,"varfair","all",196206,9.14099999999996,"","The largest R-hat is 1.07, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",55,196208,"exofair","all",196209,5.79899999999998,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",55,196208,"varfair","all",196210,5.6149999999999,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",56,196212,"exofair","all",196213,4.81100000000004,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",56,196212,"varfair","all",196214,4.25400000000002,"","There were 22 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",57,196216,"exofair","all",196217,3.49099999999999,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",57,196216,"varfair","all",196218,7.68700000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",58,196220,"exofair","all",196221,7.05599999999993,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",58,196220,"varfair","all",196222,6.51999999999998,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",59,196224,"exofair","all",196225,10.8430000000001,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",59,196224,"varfair","all",196226,12.2470000000001,"",""
+"two_humps",60,196228,"exofair","all",196229,3.98900000000003,"",""
+"two_humps",60,196228,"varfair","all",196230,2.74099999999999,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",61,196232,"exofair","all",196233,3.87100000000009,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",61,196232,"varfair","all",196234,6.596,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",62,196236,"exofair","all",196237,8.69100000000003,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"
+"two_humps",62,196236,"varfair","all",196238,10.8030000000001,"",""
+"two_humps",63,196240,"exofair","all",196241,5.19499999999994,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",63,196240,"varfair","all",196242,10.1759999999999,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+"two_humps",64,196244,"exofair","all",196245,2.39300000000003,"",""
+"two_humps",64,196244,"varfair","all",196246,12.5500000000002,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess"

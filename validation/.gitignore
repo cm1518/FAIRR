@@ -1,0 +1,6 @@
+results/mc/checkpoints/
+corrected/results/*/checkpoints/
+!corrected/slides/fairr.pdf
+!corrected/slides/figures/recovery.pdf
+!factor_fair/slides/factor_fair.pdf
+!factor_fair/slides/figures/*.pdf

@@ -1,0 +1,3 @@
+"design","method","side","target","truth","matched","mean_estimate_corrected","bias_mcse_corrected","rmse_original","rmse_corrected","delta_rmse","delta_rmse_mcse","coverage_corrected_across_horizons","coverage_mcse_corrected_across_horizons","abs_bias_at_most_0.10","lower_peak_rmse","curve_coverage_at_least_0.90"
+"asymmetric_split","exofair","negative","h6",-0.6,64,-0.530297765268512,0.0187380277330762,0.642369539124366,0.164251525338647,-0.478118013785719,0.0156032735320766,0.882211538461538,0.0290220901501038,TRUE,TRUE,FALSE
+"asymmetric_split","exofair","positive","h3",1,64,0.949707485556141,0.0162039523349518,0.328991919040083,0.138098245822709,-0.190893673217374,0.0134999984872746,0.912259615384615,0.0209031085345001,TRUE,TRUE,TRUE

@@ -6,7 +6,7 @@
 \alias{FAIRR-package}
 \title{FAIRR: Functional Approximation of Impulse Responses}
 \description{
-Implementation of the Functional Approximation of Impulse Responses (FAIR) methodology. This package allows for the estimation of symmetric and asymmetric impulse response functions by approximating them as a linear combination of Gaussian basis functions using Stan.
+Estimate symmetric and sign-dependent impulse responses with Gaussian basis functions. Fit single-outcome models conditional on observed or recursively identified shocks using Stan, or fit a dynamic factor model with observed and latent common shocks using a blocked posterior sampler.
 
 Functional Approximation of Impulse Responses as linear combination of Gaussian basis functions.
 }

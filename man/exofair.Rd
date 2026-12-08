@@ -2,7 +2,7 @@
 % Please edit documentation in R/exofair.R
 \name{exofair}
 \alias{exofair}
-\title{Estimate FAIR_G(K) Models with Exogenous Shocks}
+\title{Estimate Gaussian FAIR models with observed shocks}
 \usage{
 exofair(
   Y,
@@ -22,51 +22,48 @@ exofair(
 )
 }
 \arguments{
-\item{Y}{A numeric vector or matrix. The dependent variable.}
+\item{Y}{A finite univariate numeric outcome.}
 
-\item{Z}{A numeric vector or matrix. The exogenous shock variable.}
+\item{Z}{A finite univariate numeric shock, aligned by date with Y.}
 
-\item{H}{Integer. Specifies the horizon of the IRF.}
+\item{H}{Positive integer. Maximum lag, including the impact at horizon zero.}
 
-\item{K}{Integer (1 or 2). Specifies the number of basis functions used.}
+\item{K}{Number of Gaussian basis functions, either one or two.}
 
-\item{priorvec}{A numeric vector of length 3*K containing priors.
-\itemize{
-\item If \code{K=1}: \code{c(a, b, c)}
-\item If \code{K=2}: \code{c(a1, b1, c1, a2, b2, c2)}
-}}
+\item{priorvec}{Finite prior centers in the order a, b, c for each basis
+function. Both signed slopes use these centers in an asymmetric fit.}
 
-\item{detrend}{Integer (0, 1, or 2). Controls data transformation:
-\itemize{
-\item \code{0}: No trend removed.
-\item \code{1}: Log-difference (\code{diff(log(Y))}).
-\item \code{2}: Linear time trend removed (residuals of \code{lm(Y ~ time)}).
-}}
+\item{detrend}{Use 0 for levels, 1 for log differences, or 2 for an intercept
+and linear trend. Log differences use shocks dated at the end of each
+difference. The trend is partialled from both outcome and lag regressors
+on the complete likelihood sample.}
 
-\item{asym}{Logical. If \code{TRUE}, fits separate IRFs for positive and negative shocks. If \code{FALSE}, fits a single symmetric IRF.}
+\item{asym}{If TRUE, jointly fit positive and negative signed shock lags.}
 
-\item{sdpar}{Numeric. Standard deviation of the Normal prior for parameters b and c.}
+\item{sdpar}{Positive prior standard deviation for Gaussian centers and widths.}
 
-\item{cores}{Integer. Number of CPU cores for Stan. If greater than \code{chains}, defaults to \code{chains}.}
+\item{cores}{Number of sampling cores, limited by the number of chains.}
 
-\item{chains}{Integer. Number of Markov chains (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{chains}{Number of Stan chains.}
 
-\item{iter}{Integer. Number of iterations per chain (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{iter}{Total iterations per chain, including warmup.}
 
-\item{adapt_delta}{Numeric. Target average acceptance probability (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{adapt_delta}{Stan target acceptance probability.}
 
-\item{max_treedepth}{Integer. Maximum tree depth (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{max_treedepth}{Maximum Stan tree depth.}
 
-\item{timeout}{Numeric. Maximum seconds allowed for the Stan run.}
+\item{timeout}{Time limit in seconds for sampling.}
 }
 \value{
-A list containing:
-\describe{
-\item{fair}{Posterior draws of the FAIR coefficients and corresponding IRF.}
-\item{stan}{Summary of the Stan model fit.}
-\item{data}{The processed data used for estimation.}
-}
+A list with posterior means and pointwise 95 percent intervals in
+\code{fair}, a Stan summary in \code{stan}, and the transformed series in \code{data}.
+An asymmetric fit returns \code{fair$positive} and \code{fair$negative} with
+coefficient and signed-slope summaries. Each contains \code{unit_response} for
+the effect of a +1 or -1 shock, respectively. \code{fair$asymmetry$psi} is the
+positive minus negative slope. For K=1, \code{fair$asymmetry$peak} gives the
+mean and 90 percent interval of the paired amplitude difference. The
+summaries in \code{positive.stan} and \code{negative.stan} refer to the same fit.
 }
 \description{
-Functional Approximation of Impulse Responses (FAIR) using Gaussian basis functions using shocks that are already considered exogenous.
+Estimates a conditional distributed-lag model at horizons zero through H.
 }

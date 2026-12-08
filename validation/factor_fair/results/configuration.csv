@@ -1,0 +1,2 @@
+"stage","T","P","r","H","K","asym","replications","chains","iter","warmup","thin","package","R"
+"report",200,12,2,12,1,TRUE,64,4,200000,80000,120,"1.0.1.9001","R version 4.5.1 (2025-06-13)"

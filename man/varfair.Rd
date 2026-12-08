@@ -2,7 +2,7 @@
 % Please edit documentation in R/varfair.R
 \name{varfair}
 \alias{varfair}
-\title{Estimate FAIR_G(K) Models}
+\title{Estimate Gaussian FAIR models with a recursively identified VAR shock}
 \usage{
 varfair(
   Y,
@@ -25,47 +25,51 @@ varfair(
 )
 }
 \arguments{
-\item{Y}{A numeric vector or matrix. The dependent variable.}
+\item{Y}{A finite univariate numeric outcome.}
 
-\item{Z}{A numeric vector or matrix. The shock variable.}
+\item{Z}{A finite univariate numeric shock, aligned by date with Y.}
 
-\item{H}{Integer. Specifies the horizon of the IRF.}
+\item{X}{Optional finite numeric control matrix with one row per date.
+FAIR adjusts for an intercept and these controls. Without X, it adjusts
+for an intercept and a linear time trend.}
 
-\item{K}{Integer (1 or 2). Specifies the number of basis functions used.}
+\item{H}{Positive integer. Maximum lag, including the impact at horizon zero.}
 
-\item{asym}{Logical. If \code{TRUE}, fits separate IRFs for positive and negative shocks. If \code{FALSE}, fits a single symmetric IRF.}
+\item{K}{Number of Gaussian basis functions, either one or two.}
 
-\item{maxvarlag}{Integer. Maximum number of lags for the VAR used to identify orthogonal shocks.}
+\item{asym}{If TRUE, jointly fit positive and negative signed shock lags.}
 
-\item{varci}{Logical. Compute the VAR's IRF confidence intervals? Defaults to \code{FALSE}.}
+\item{maxvarlag}{Maximum candidate VAR lag order.}
 
-\item{varboot}{Numeric. If \code{varci = TRUE}, specifying the runs for the bootstrap (passed to \code{\link[vars:irf]{vars::irf}}).}
+\item{varci}{Compute bootstrap intervals for the VAR impulse response.}
 
-\item{spanloess}{Numeric. Smoothing parameter for the VAR IRF prior (see \code{\link[stats:loess]{loess}}).}
+\item{varboot}{Number of VAR bootstrap replications when varci is TRUE.}
 
-\item{sdpar}{Numeric. Standard deviation of the Normal prior for parameters b and c.}
+\item{spanloess}{Positive smoothing span for the VAR prior. Short IRFs use
+observed ordinates when a local quadratic fit is underdetermined. For K=2
+the prior requires two distinct signed extrema, including eligible ends.}
 
-\item{cores}{Integer. Number of CPU cores for Stan. If greater than \code{chains}, defaults to \code{chains}.}
+\item{sdpar}{Positive prior standard deviation for Gaussian centers and widths.}
 
-\item{chains}{Integer. Number of Markov chains (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{cores}{Number of sampling cores, limited by the number of chains.}
 
-\item{iter}{Integer. Number of iterations per chain (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{chains}{Number of Stan chains.}
 
-\item{adapt_delta}{Numeric. Target average acceptance probability (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{iter}{Total iterations per chain, including warmup.}
 
-\item{max_treedepth}{Integer. Maximum tree depth (see \code{\link[rstan:stan]{rstan::stan}}).}
+\item{adapt_delta}{Stan target acceptance probability.}
 
-\item{timeout}{Numeric. Maximum seconds allowed for the Stan run.}
+\item{max_treedepth}{Maximum Stan tree depth.}
+
+\item{timeout}{Time limit in seconds for sampling.}
 }
 \value{
-A list containing:
-\describe{
-\item{fair}{Posterior draws of the FAIR coefficients and corresponding IRF.}
-\item{var}{IRF and shocks from the VAR estimated.}
-\item{stan}{Summary of the Stan model fit.}
-\item{data}{The data used for estimation.}
-}
+The FAIR and Stan summaries described in \code{\link[=exofair]{exofair()}}, together with
+\code{var} containing the orthogonalized IRF, its optional 95 percent bootstrap
+limits, identified shocks and prior centers. \code{data} holds the input series.
 }
 \description{
-Functional Approximation of Impulse Responses (FAIR) using Gaussian basis functions by setting up a VAR(p) and extracting orthogonal shocks and an IRF to set priors.
+Fits a trend-only VAR ordered Z, X (if supplied), Y, with lag length
+selected by AIC. The FAIR likelihood conditions on the estimated shocks
+and on Gaussian prior centers estimated from the VAR response.
 }

@@ -1,0 +1,83 @@
+"replication","data_seed","fit_seed","sdpar","error","warnings"
+1,215992,215993,4,"",""
+2,215996,215997,4,"",""
+3,216000,216001,4,"",""
+4,216004,216005,4,"",""
+5,216008,216009,4,"",""
+6,216012,216013,4,"",""
+7,216016,216017,4,"",""
+8,216020,216021,4,"",""
+9,216024,216025,4,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+10,216028,216029,4,"",""
+11,216032,216033,4,"",""
+12,216036,216037,4,"",""
+13,216040,216041,4,"",""
+14,216044,216045,4,"",""
+15,216048,216049,4,"",""
+16,216052,216053,4,"",""
+17,216056,216057,4,"",""
+18,216060,216061,4,"",""
+19,216064,216065,4,"",""
+20,216068,216069,4,"",""
+21,216072,216073,4,"",""
+22,216076,216077,4,"",""
+23,216080,216081,4,"",""
+24,216084,216085,4,"",""
+25,216088,216089,4,"",""
+26,216092,216093,4,"",""
+27,216096,216097,4,"",""
+28,216100,216101,4,"",""
+29,216104,216105,4,"",""
+30,216108,216109,4,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+31,216112,216113,4,"",""
+32,216116,216117,4,"",""
+33,216120,216121,4,"",""
+34,216124,216125,4,"",""
+35,216128,216129,4,"",""
+36,216132,216133,4,"",""
+37,216136,216137,4,"","There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+38,216140,216141,4,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+39,216144,216145,4,"",""
+40,216148,216149,4,"",""
+41,216152,216153,4,"",""
+42,216156,216157,4,"",""
+43,216160,216161,4,"",""
+44,216164,216165,4,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+45,216168,216169,4,"",""
+46,216172,216173,4,"",""
+47,216176,216177,4,"",""
+48,216180,216181,4,"","There were 6 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+"
+49,216184,216185,4,"",""
+50,216188,216189,4,"","Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess"
+51,216192,216193,4,"",""
+52,216196,216197,4,"",""
+53,216200,216201,4,"",""
+54,216204,216205,4,"",""
+55,216208,216209,4,"",""
+56,216212,216213,4,"",""
+57,216216,216217,4,"",""
+58,216220,216221,4,"",""
+59,216224,216225,4,"",""
+60,216228,216229,4,"",""
+61,216232,216233,4,"",""
+62,216236,216237,4,"",""
+63,216240,216241,4,"",""
+64,216244,216245,4,"",""

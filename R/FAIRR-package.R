@@ -9,7 +9,10 @@
 #' @useDynLib FAIRR, .registration = TRUE
 #' @import methods
 #' @import Rcpp
+#' @importFrom RcppParallel RcppParallelLibs
+#' @importFrom rstantools rstan_config
 #' @importFrom rstan sampling
+#' @importFrom utils head tail
 #'
 #' @references
 #' \itemize{
