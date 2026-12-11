@@ -116,6 +116,8 @@ The priors use the supplied units. Free loadings and Gaussian amplitudes have st
 
 ## Validation of the free-impact sampler
 
+The [December 2026 sampler audit](audit/README.md) repeated the archived tests and added checks of the default recursive prior, unrestricted dense orientation, two estimated proxy reliabilities and a small asymmetric posterior computed independently. The audit also documents a numerical correction to fixed-path proposals in recursive and dense mode.
+
 A joint-distribution test crossed recursive or dense impacts, symmetric or asymmetric responses, and observed or proxied targets. Each of the eight cells used 1,024 independent prior-predictive panels, a correlated Gaussian impact prior restricted by signs and support, and four posterior sweeps. **0 of 208 moment tests rejected** at 5% after Holm adjustment. Reversing the observed shock dates in 384 independent dense asymmetric panels made **9 of 25** tests reject. A separate deterministic check compares dated convolutions, shock-sign probabilities, the mixed-column inverses, and the numerical Jacobian with independent calculations. These checks test the implementation. They do not measure finite-sample recovery or convergence on a large panel. [Moment estimates, Monte Carlo errors and adjusted p-values](results/impact_geweke.csv) · [Geweke experiment](impact_geweke.R) · [Numerical regression](../../tests/factor-impact.R) · [Public API regression](../../tests/factor-impact-api.R)
 
 Run `Rscript --vanilla validation/factor_fair/impact_geweke.R 4` from the repository root with this checkout installed to reproduce the moment table.

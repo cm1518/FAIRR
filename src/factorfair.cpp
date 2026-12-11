@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -357,12 +358,14 @@ public:
   // cutoff bounds the negative log innovation density plus log impact determinant.
   // The early exit is exact because future squared innovations are nonnegative and
   // their log determinants have a known lower bound over all sign assignments.
-  int invert(const MatrixXd& target, MatrixXd& recovered, double cutoff,
-             double& cost, double& logdet) const {
-    if(target.rows()!=n || target.cols()!=r || !target.allFinite())
+  // In a fixed-path proposal the new shocks can be solved as increments
+  // around U. The input then gives the change in factors still needed after
+  // the proposed coefficients have already been evaluated at the current U.
+  int invert(MatrixXd remainder, MatrixXd& recovered, double cutoff,
+             double& cost, double& logdet, bool increments=false) const {
+    if(remainder.rows()!=n || remainder.cols()!=r || !remainder.allFinite())
       Rcpp::stop("Invalid factor path in inversion.");
-    MatrixXd remainder = target;
-    for(int s=0;s<S;++s) for(int i=0;i<r;++i) {
+    if (!increments) for(int s=0;s<S;++s) for(int i=0;i<r;++i) {
       remainder.col(i) -= a(i,s*J)*filtered(0,s,b(i,s*J),c(i,s*J));
       if (!prior.legacy()) remainder.col(i) -= target_impact(i,s)*X[s*J].col(0);
     }
@@ -376,29 +379,57 @@ public:
       int q=s*J+j+1;
       for(int h=1;h<=H;++h) for(int i=0;i<r;++i)
         path(i,h)=a(i,q)*gaussian(h,b(i,q),c(i,q));
-      if(S==2) remainder.rowwise() += (s==0 ? half_mean : -half_mean)*path.rowwise().sum().transpose();
+      if(!increments && S==2) remainder.rowwise() += (s==0 ? half_mean : -half_mean)*path.rowwise().sum().transpose();
     }
     double min_det = prior.dense() ? dense.min_logdet : log_diag.rowwise().minCoeff().sum();
     recovered.resize(n+H,r);
     recovered.topRows(H)=U.topRows(H);
     cost=0; logdet=0;
-    VectorXd draw(r);
-    for(int date=0;date<n+H;++date) {
+    VectorXd draw(r), change(r);
+    auto branch = [&](double value) { return S==2 && value<0 ? 1 : 0; };
+    for(int date=increments ? H : 0;date<n+H;++date) {
       int t=date-H;
       if(t>=0) {
         if (prior.dense()) {
-          size_t mask;
-          if (!dense.solve(remainder.row(t),draw,mask)) { ++solve_failures; return 2; }
+          size_t mask=0;
+          if (increments) {
+            mask=dense.mask_for(U.row(date));
+            change.noalias()=dense.branches[mask].inverse*remainder.row(t).transpose();
+            draw=U.row(date).transpose()+change;
+          }
+          if (!increments || dense.mask_for(draw)!=mask) {
+            // At a sign change, recover the levels from the new branch.
+            if (increments) for (int j=0;j<r;++j)
+              remainder.row(t)+=U(date,j)*impact.col(branch(U(date,j))*r+j).transpose();
+            if (!dense.solve(remainder.row(t),draw,mask)) { ++solve_failures; return 2; }
+            if (increments) change=draw-U.row(date).transpose();
+          }
           recovered.row(date)=draw.transpose();
           logdet+=dense.branches[mask].logdet;
           cost+=0.5*draw.squaredNorm()+dense.branches[mask].logdet;
-        } else for(int j=0;j<r;++j) {
-          double component=remainder(t,j);
-          int s=(S==2 && component<0) ? 1 : 0;
+        } else if (!increments) for(int j=0;j<r;++j) {
+          int s=branch(remainder(t,j));
           const MatrixXd& path=paths[s*r+j];
-          double value=component/path(j,0);
+          double value=remainder(t,j)/path(j,0);
           recovered(date,j)=value;
           for(int i=j+1;i<r;++i) remainder(t,i)-=path(i,0)*value;
+          cost+=0.5*value*value+log_diag(j,s);
+          logdet+=log_diag(j,s);
+        } else for(int j=0;j<r;++j) {
+          const double old=U(date,j);
+          const int origin=branch(old);
+          const MatrixXd& from=paths[origin*r+j];
+          change[j]=remainder(t,j)/from(j,0);
+          double value=old+change[j];
+          const int s=branch(value);
+          const MatrixXd& path=paths[s*r+j];
+          if (origin!=s) {
+            value=(remainder(t,j)+from(j,0)*old)/path(j,0);
+            change[j]=value-old;
+          }
+          recovered(date,j)=value;
+          for(int i=j+1;i<r;++i)
+            remainder(t,i)-=(origin==s ? path(i,0)*change[j] : path(i,0)*value-from(i,0)*old);
           cost+=0.5*value*value+log_diag(j,s);
           logdet+=log_diag(j,s);
         }
@@ -406,12 +437,15 @@ public:
         if(cost+(n-t-1)*min_det>cutoff) return 1;
       }
       for(int j=0;j<r;++j) {
-        double value=recovered(date,j);
-        int s=(S==2 && value<0) ? 1 : 0;
+        const double value=recovered(date,j);
+        const int s=branch(value), origin=increments ? branch(U(date,j)) : s;
         const MatrixXd& path=paths[s*r+j];
+        const double delta=increments ? change[j] : value;
         int first=std::max(1,-t), last=std::min(H,n-1-t);
-        for(int i=0;i<r;++i) for(int h=first;h<=last;++h)
-          remainder(t+h,i)-=path(i,h)*value;
+        for(int i=0;i<r;++i) for(int h=first;h<=last;++h) {
+          if (origin==s) remainder(t+h,i)-=path(i,h)*delta;
+          else remainder(t+h,i)-=path(i,h)*value-paths[origin*r+j](i,h)*U(date,j);
+        }
       }
     }
     return 0;
@@ -570,6 +604,20 @@ private:
     apply_factor_change(i,(next-old)*x);
   }
 
+  // At current innovations, a change to one impulse slope shifts only
+  // the receiving factor. X can be stale for background shocks following
+  // reflection or interweaving, so evaluate their histories from U.
+  MatrixXd path_remainder(int i,int q,const VectorXd& delta) const {
+    MatrixXd out=MatrixXd::Zero(n,r);
+    if (q%J==0) out.col(i).noalias()=-X[q]*delta;
+    else {
+      const VectorXd history=latent_history(q%J-1,q/J);
+      for (int h=0;h<=H;++h) if (delta[h]!=0)
+        out.col(i)-=delta[h]*history.segment(H-h,n);
+    }
+    return out;
+  }
+
   // Change a free impact while keeping the factor path fixed. The resulting
   // innovation density and inverse-map Jacobian enter the acceptance ratio.
   int fixed_impact_move(double step,double& old_cost) {
@@ -593,7 +641,9 @@ private:
     const double cutoff=old_cost+ratio-std::log(R::runif(0,1));
     MatrixXd candidate;
     double cost,logdet;
-    int status=invert(F,candidate,cutoff,cost,logdet);
+    VectorXd delta=VectorXd::Zero(H+1);
+    delta[0]=next-old;
+    int status=invert(path_remainder(i,j+s*J,delta),candidate,cutoff,cost,logdet,true);
     if (!status && cost<=cutoff) {
       U.swap(candidate);
       prior.deviation[free]=next-prior.mean[free];
@@ -627,7 +677,8 @@ private:
     const double old_a=a(i,q), old_b=b(i,q), old_c=c(i,q), old_impact=impact(i,s*r+j);
     double prior_diff=0;
     VectorXd alpha_new=alpha;
-    MatrixXd target=F;
+    MatrixXd target;
+    double shift=0;
     if(kind==0) {
       a(i,q)+=step*normal();
       prior_diff=-0.5*(a(i,q)*a(i,q)-old_a*old_a);
@@ -645,17 +696,36 @@ private:
       impact(i,s*r+j)=value;
       prior_diff=-0.5*(value*value-old_impact*old_impact)+(i==j ? log_step : 0);
     } else {
-      double shift=step*normal();
-      target.col(i).array()+=shift;
+      shift=step*normal();
       alpha_new-=shift*L.col(i);
       prior_diff=-0.5*(alpha_new-alpha).dot(alpha_new+alpha)/25.0;
     }
     double cutoff=old_cost+prior_diff-std::log(R::runif(0,1));
     double cost, logdet;
     MatrixXd candidate;
-    int status=invert(target,candidate,cutoff,cost,logdet);
+    // Keep the historical path arithmetic for exact legacy replication.
+    if (prior.legacy()) {
+      target=F;
+      if (kind==3) target.col(i).array()+=shift;
+    } else if (kind==3) {
+      target=MatrixXd::Zero(n,r);
+      target.col(i).setConstant(shift);
+    } else {
+      VectorXd delta=VectorXd::Zero(H+1);
+      for (int h=1;h<=H;++h) {
+        const double g0=gaussian(h,old_b,old_c);
+        delta[h]=kind==0 ? (a(i,q)-old_a)*g0 :
+                          old_a*(gaussian(h,b(i,q),c(i,q))-g0);
+      }
+      target=path_remainder(i,q,delta);
+    }
+    int status=invert(std::move(target),candidate,cutoff,cost,logdet,!prior.legacy());
     if(!status && cost<=cutoff) {
-      U.swap(candidate); F.swap(target); alpha.swap(alpha_new);
+      U.swap(candidate);
+      if (kind==3) {
+        F.col(i).array()+=shift;
+        alpha.swap(alpha_new);
+      }
       old_cost=cost;
       return 0;
     }
@@ -794,13 +864,17 @@ private:
       for(int h=0;h<=H;++h) X[s*J].col(h)=path.segment(H-h,n);
     }
   }
+  VectorXd latent_history(int j,int s) const {
+    VectorXd innovation=U.col(j);
+    if(S==2) {
+      if(s==0) innovation=(innovation.cwiseMax(0.0).array()-half_mean).matrix();
+      else innovation=(innovation.cwiseMin(0.0).array()+half_mean).matrix();
+    }
+    return innovation;
+  }
   void latent_inputs() {
     for(int j=1;j<J;++j) for(int s=0;s<S;++s) {
-      VectorXd innovation=U.col(j-1);
-      if(S==2) {
-        if(s==0) innovation=(innovation.cwiseMax(0.0).array()-half_mean).matrix();
-        else innovation=(innovation.cwiseMin(0.0).array()+half_mean).matrix();
-      }
+      const VectorXd innovation=latent_history(j-1,s);
       for(int h=0;h<=H;++h) X[s*J+j].col(h)=innovation.segment(H-h,n);
     }
   }

@@ -193,3 +193,27 @@ near(invert(Y3,Z3,st3,F3,FALSE,impact_spec=spec3)$u,st3$u)
 check3 <- chain(Y3,Z3,diag(3),1L,0L,0L,1L,FALSE,st3,impact_spec=spec3)
 near(check3$final_factor,F3)
 stopifnot(check3$impact_diagnostics[["dense_branches"]]==4L)
+
+# A target observed only at the final date can change only the final
+# innovation in a fixed-path impact move. Long unstable inversions used
+# to corrupt earlier shocks even though the implied change was zero.
+n <- 160L
+set.seed(419)
+u <- rnorm(n+1L)
+Y <- matrix(.1*u[-1] + 1.3*u[-length(u)], n)
+Z <- embed(c(rep(0, n), .01), 2L)
+st <- list(alpha=0, variance=.02, loadings=matrix(1), u=matrix(u),
+           a=array(c(0,1.3), c(1,2,1)), b=array(1,c(1,2,1)), c=array(1,c(1,2,1)),
+           impact=array(.1,c(1,1,1)), target_impact=matrix(.1))
+for (mode in c("recursive","dense")) {
+  spec <- list(mode=mode, fixed=matrix(c(NA_real_,.1),1), sign=matrix(c(0,1),1),
+               mean=0, precision=matrix(1))
+  set.seed(72)
+  ans <- chain(Y,Z,st$loadings,1L,100L,0L,1L,TRUE,st,TRUE,impact_spec=spec)
+  stopifnot(ans$interweaving["impact","accepted"] > 75L)
+  f <- ans$draws
+  beta <- f$a[1,2,1,]*exp(-.5*((1-f$b[1,2,1,])/f$c[1,2,1,])^2)
+  path <- .1*f$u[-1,1,]+sweep(f$u[1:n,1,],2,beta,"*")
+  path[n,] <- path[n,]+.01*f$target_impact[1,1,]
+  stopifnot(min(abs(beta)) > .13, max(abs(path - f$factor[,1,])) < 1e-10)
+}

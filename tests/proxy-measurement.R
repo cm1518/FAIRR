@@ -28,6 +28,26 @@ rescaled <- fair_proxy_moment(y, altered, H = 3)
 near(check$estimate, rescaled$estimate)
 near(check$lo1, rescaled$lo1)
 
+# Extreme common changes of proxy units used to overflow the discriminant
+# or silently turn a disjoint confidence set into the entire real line.
+set.seed(311)
+panel <- matrix(rnorm(120), 40)
+readings <- matrix(rnorm(80), 40)
+baseline <- fair_proxy_moment(panel, readings, 2)
+stopifnot("disjoint" %in% baseline$set)
+for (unit in c(1e40, 1e-50)) {
+  changed <- fair_proxy_moment(panel, unit*readings, 2)
+  stopifnot(identical(changed$set, baseline$set),
+            identical(changed$weak_denominator, baseline$weak_denominator))
+  for (key in c("estimate", "lo1", "hi1", "lo2", "hi2")) near(changed[[key]], baseline[[key]])
+  for (key in c("numerator", "denominator", "se_numerator", "se_denominator")) {
+    near(changed[[key]]/unit^2, baseline[[key]])
+  }
+  near(changed$cov_num_den/unit^4, baseline$cov_num_den)
+}
+extreme <- fair_proxy_moment(y, proxy, 0, level = 1-.Machine$double.eps/2)
+stopifnot(extreme$set == "bounded", !extreme$weak_denominator)
+
 # Independent finite-difference covariance of centered sample moments under
 # perturbation of observation weights. Missing dates make the calendar HAC
 # differ from a HAC on adjacent complete rows.

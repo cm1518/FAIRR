@@ -38,7 +38,7 @@ fair_proxy_moment <- function(Y, Z, H, level = .95, bandwidth = NULL) {
   names_y <- colnames(y)
   if (is.null(names_y)) names_y <- if (ncol(y) == 1L) "Y" else paste0("Y", seq_len(ncol(y)))
   grid <- expand.grid(series = names_y, horizon = 0:H, stringsAsFactors = FALSE)
-  cutoff <- stats::qnorm((1+level)/2)
+  cutoff <- stats::qnorm((1-level)/2, lower.tail = FALSE)
   convert <- 2/sqrt(2/pi)
   rows <- lapply(seq_len(nrow(grid)), function(i) {
     j <- (i-1L) %% ncol(y)+1L
@@ -54,9 +54,13 @@ fair_proxy_moment <- function(Y, Z, H, level = .95, bandwidth = NULL) {
                       hi2 = NA_real_, level = level, stringsAsFactors = FALSE)
     if (n < 4L) return(out)
     z <- scale(triples[ok, , drop = FALSE], center = TRUE, scale = FALSE)
-    a <- z[, 1L]
-    b <- z[, 2L]
-    c_y <- z[, 3L]
+    # The Fieller discriminant is eighth order in a common proxy scale.
+    # Work in bounded units through the HAC calculation and the inversion.
+    units <- apply(abs(z), 2L, max)
+    units[units == 0] <- 1
+    a <- z[, 1L]/units[1L]
+    b <- z[, 2L]/units[2L]
+    c_y <- z[, 3L]/units[3L]
     numerator <- mean(a*b*c_y)
     denominator <- mean(a*b)
     # Account for estimation of all three means. Retain the calendar distance
@@ -74,16 +78,20 @@ fair_proxy_moment <- function(Y, Z, H, level = .95, bandwidth = NULL) {
     }
     V <- V/n^2
     fieller <- fair_fieller(numerator, denominator, V, cutoff)
+    # Both proxy scales cancel from the ratio. Restore the original units
+    # of the empirical moments and of the outcome in the confidence set.
+    se_denominator <- sqrt(max(0, V[2L, 2L]))
+    ratio_scale <- convert*units[3L]
     out$bandwidth <- lag_count
-    out$numerator <- numerator
-    out$denominator <- denominator
-    out$se_numerator <- sqrt(max(0, V[1L, 1L]))
-    out$se_denominator <- sqrt(max(0, V[2L, 2L]))
-    out$cov_num_den <- V[1L, 2L]
-    if (denominator != 0) out$estimate <- convert*numerator/denominator
-    out$weak_denominator <- abs(denominator) <= cutoff*out$se_denominator
+    out$numerator <- numerator*units[1L]*units[2L]*units[3L]
+    out$denominator <- denominator*units[1L]*units[2L]
+    out$se_numerator <- sqrt(max(0, V[1L, 1L]))*units[1L]*units[2L]*units[3L]
+    out$se_denominator <- se_denominator*units[1L]*units[2L]
+    out$cov_num_den <- V[1L, 2L]*units[1L]*units[2L]*units[1L]*units[2L]*units[3L]
+    if (denominator != 0) out$estimate <- ratio_scale*numerator/denominator
+    out$weak_denominator <- abs(denominator) <= cutoff*se_denominator
     out$set <- fieller$type
-    out[c("lo1", "hi1", "lo2", "hi2")] <- as.list(convert*fieller$limits)
+    out[c("lo1", "hi1", "lo2", "hi2")] <- as.list(ratio_scale*fieller$limits)
     out
   })
   cbind(grid, do.call(rbind, rows))
