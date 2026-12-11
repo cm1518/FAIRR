@@ -3,4 +3,8 @@ corrected/results/*/checkpoints/
 !corrected/slides/fairr.pdf
 !corrected/slides/figures/recovery.pdf
 !factor_fair/slides/factor_fair.pdf
+!factor_fair/slides/identification/factor_identification.pdf
 !factor_fair/slides/figures/*.pdf
+!proxy_fair/slides/proxy_fair.pdf
+!proxy_fair/slides/figures/*.pdf
+proxy_fair/results/checkpoints/

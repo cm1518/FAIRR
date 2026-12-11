@@ -1,0 +1,17 @@
+"family","method","design","fits","chains","postwarmup","divergences","treedepth_hits","fits_divergent","fits_depth_hit","chains_low_ebfmi"
+"scalar","one_strong_estimated","asymmetric",64,256,204800,344,0,32,0,6
+"scalar","one_strong_estimated","symmetric",64,256,204800,83,0,6,0,9
+"scalar","one_strong_fixed","asymmetric",64,256,204800,732,0,28,0,0
+"scalar","one_strong_fixed","symmetric",64,256,204800,8,0,4,0,0
+"scalar","one_weak_estimated","asymmetric",64,256,204800,1076,0,48,0,20
+"scalar","one_weak_estimated","symmetric",64,256,204800,117,0,23,0,48
+"scalar","one_weak_fixed","asymmetric",64,256,204800,485,0,44,0,17
+"scalar","one_weak_fixed","symmetric",64,256,204800,218,0,28,0,42
+"scalar","one_weak_prior_high","asymmetric",8,32,25600,75,0,7,0,0
+"scalar","one_weak_prior_high","symmetric",8,32,25600,26,0,5,0,1
+"scalar","one_weak_prior_low","asymmetric",8,32,25600,50,0,7,0,3
+"scalar","one_weak_prior_low","symmetric",8,32,25600,60,0,4,0,8
+"scalar","two_weak_estimated","asymmetric",64,256,204800,782,0,37,0,8
+"scalar","two_weak_estimated","symmetric",64,256,204800,62,0,15,0,11
+"scalar","two_weak_fixed","asymmetric",64,256,204800,720,0,33,0,8
+"scalar","two_weak_fixed","symmetric",64,256,204800,312,0,12,0,11

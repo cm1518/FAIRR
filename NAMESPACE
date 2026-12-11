@@ -2,6 +2,9 @@
 
 export(exofair)
 export(factorfair)
+export(fair_impact)
+export(fair_proxy)
+export(fair_proxy_moment)
 export(varfair)
 import(Rcpp)
 import(methods)

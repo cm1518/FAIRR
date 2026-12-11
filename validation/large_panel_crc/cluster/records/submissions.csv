@@ -1,0 +1,7 @@
+"stage","job_id","submission_utc","started_utc","slots_per_task","array_tasks","concurrency_limit"
+"dependency_build",1921827,"2026-12-10T16:21:24Z","2026-12-10T16:21:25Z",4,1,1
+"initial_pilots",1921901,"","2026-12-10T16:24:53Z",4,12,12
+"extended_pilots",1921952,"2026-12-10T16:28:55Z","2026-12-10T16:28:57Z",4,4,4
+"proxy_sensitivity",1922165,"2026-12-10T16:42:30Z","2026-12-10T16:42:32Z",4,2,2
+"production",1923517,"2026-12-10T18:20:02Z","2026-12-10T18:20:05Z",4,208,16
+"reduction",1923815,"2026-12-10T18:30:02Z","",1,1,1

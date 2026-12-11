@@ -1,0 +1,12 @@
+#!/bin/bash
+#$ -N fair_i_pilot
+#$ -q long
+#$ -pe smp 4
+#$ -l h_rt=03:20:00
+#$ -t 1-12
+#$ -tc 12
+#$ -cwd
+#$ -j y
+#$ -o logs
+set -eo pipefail
+exec bash validation/impact_crc/cluster/worker.sh pilot "$1"

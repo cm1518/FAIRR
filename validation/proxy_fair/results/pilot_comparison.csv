@@ -1,0 +1,199 @@
+"stage","family","T","H","p","r","K","chains","iter","warmup","thin","R","package","method","design","replication","data_seed","fit_seed","elapsed","returned","error","warning","rhat","ess_bulk","ess_tail","adapt_delta","divergences","treedepth_hits","library_md5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","naive_weak","asymmetric",1,32108001,34406010,1.615,TRUE,"","There were 47 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00384813069205,570.500255058942,1126.19169168271,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","naive_weak","asymmetric",2,32108002,34406020,1.273,TRUE,"","There were 7 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00257647515564,1006.98797709349,1452.32373793759,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","naive_weak","symmetric",1,32108001,34356010,1.07,TRUE,"","There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+",1.00686500170426,610.435858565771,1084.33503231549,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","naive_weak","symmetric",2,32108002,34356020,1.815,TRUE,"","There were 107 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.08, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.0207231694466,217.309324894485,672.918455856835,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","oracle","asymmetric",1,32108001,34402010,0.652,TRUE,"","",1.00486347102543,944.564323166561,1316.91318692045,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","oracle","asymmetric",2,32108002,34402020,0.787,TRUE,"","",1.0016705116765,927.771866506562,1205.61139468359,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","oracle","symmetric",1,32108001,34352010,0.541,TRUE,"","",1.00232129172506,1422.00889896833,1463.21101950871,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","scalar",96,5,1,NA,1,4,1200,600,1,"4.5.1","1.0.1.9001","oracle","symmetric",2,32108002,34352020,0.706,TRUE,"","",1.00339481520391,843.129608428707,1063.13783638038,0.9,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","naive_weak","asymmetric",1,32108001,34606010,2.032,TRUE,"","",1.06416219979563,46.1155022218311,136.01109791669,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","naive_weak","asymmetric",2,32108002,34606020,2.177,TRUE,"","",1.17020550927211,18.3387719171885,93.0133787410995,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","naive_weak","symmetric",1,32108001,34556010,2.019,TRUE,"","",1.16025967713877,20.1813013154519,44.7389908732496,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","naive_weak","symmetric",2,32108002,34556020,2.089,TRUE,"","",1.40319428280849,8.72599103659114,16.0885348276209,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","oracle","asymmetric",1,32108001,34602010,2.168,TRUE,"","",1.03303392136395,87.6465661839896,322.416194965119,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","oracle","asymmetric",2,32108002,34602020,2.105,TRUE,"","",1.57144008681583,7.10419144401119,29.044534882462,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","oracle","symmetric",1,32108001,34552010,2.119,TRUE,"","",1.02512369517169,196.384372466846,436.389778431353,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,12000,6000,10,"4.5.1","1.0.1.9001","oracle","symmetric",2,32108002,34552020,2.141,TRUE,"","",1.00897587908852,222.277995346279,512.544453010402,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","naive_weak","asymmetric",1,32108001,34606010,20.016,TRUE,"","",1.02667874462387,209.7219974148,550.725142028366,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","naive_weak","asymmetric",2,32108002,34606020,22.302,TRUE,"","",1.00638139546939,324.266621483575,1341.66233514913,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","naive_weak","symmetric",1,32108001,34556010,20.773,TRUE,"","",1.07499886291201,59.1603795476598,267.192158352336,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","naive_weak","symmetric",2,32108002,34556020,21.408,TRUE,"","",1.20914280246916,13.8624159761027,14.7702630294719,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","oracle","asymmetric",1,32108001,34602010,21.239,TRUE,"","",1.00360045797254,858.227744173662,1799.53558860478,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","oracle","asymmetric",2,32108002,34602020,23.074,TRUE,"","",1.52591625230069,7.35694955472258,34.4342756872525,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","oracle","symmetric",1,32108001,34552010,20.839,TRUE,"","",1.00476269957246,1044.02544809766,2252.81813227069,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9001","oracle","symmetric",2,32108002,34552020,22.351,TRUE,"","",1.00341410877791,1548.63595871663,1571.51515681836,NA,NA,NA,"c18075a76aa1754e0e9617033f7787d5"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_strong_fixed","asymmetric",1,32108001,34608010,14.215,TRUE,"","",1.04119701283167,160.404023691935,400.43550304231,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_strong_fixed","asymmetric",2,32108002,34608020,18.76,TRUE,"","",1.02916166766025,106.22185305761,230.787766159885,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_strong_fixed","symmetric",1,32108001,34558010,15.614,TRUE,"","",1.01145141784596,274.98495387809,646.14298804569,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_strong_fixed","symmetric",2,32108002,34558020,21.077,TRUE,"","",1.02163067953154,178.898012374102,275.869645801069,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",1,32108001,34614010,14.313,TRUE,"","",1.16704008422637,18.0433837306664,143.952507963115,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",2,32108002,34614020,19.076,TRUE,"","",1.15400445834065,22.931225087403,137.585102100148,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",1,32108001,34564010,15.287,TRUE,"","",1.29833107642536,10.9184553160533,26.669021577438,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",2,32108002,34564020,20.69,TRUE,"","",1.15007563402018,29.1827663819026,109.645377431276,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",1,32108001,34618010,14.413,TRUE,"","",1.26312274838799,13.132318488892,94.6935550341695,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",2,32108002,34618020,20.087,TRUE,"","",1.06442365573482,75.7529562448319,152.465533269375,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",1,32108001,34568010,15.453,TRUE,"","",1.13997544882274,20.8670785459415,181.032727632458,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,40000,20000,40,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",2,32108002,34568020,21.276,TRUE,"","",1.54088691260811,7.27443399765509,33.3530825844632,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",1,32108001,34614010,48.785,TRUE,"","",1.13060375092094,25.9348368528256,91.4651644641002,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",2,32108002,34614020,75.8,TRUE,"","",1.01434494371951,134.742528808601,434.323802181057,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",1,32108001,34564010,54.922,TRUE,"","",1.02724532811444,107.948269328159,215.148733260803,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",2,32108002,34564020,54.115,TRUE,"","",1.05673029471145,59.1117754215246,62.6602148236063,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",1,32108001,34618010,49.177,TRUE,"","",1.06414984390124,48.0897292247189,109.50992117989,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",2,32108002,34618020,76.382,TRUE,"","",1.04226920999568,141.531046133527,330.82926294683,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",1,32108001,34568010,55.649,TRUE,"","",1.03664490588561,81.3488566801589,419.536379924092,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","factor",96,5,6,1,1,4,120000,60000,75,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",2,32108002,34568020,55.912,TRUE,"","",1.02847729506497,152.121689866284,407.653822149131,NA,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_strong_fixed","asymmetric",1,32108001,34408010,12.802,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00506971098182,249.616990477095,375.589524407659,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_strong_fixed","asymmetric",2,32108002,34408020,24.676,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess",1.00484827673401,666.194226757593,827.056641800934,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_strong_fixed","symmetric",1,32108001,34358010,14.394,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00407525471011,361.960056141055,495.220251967581,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_strong_fixed","symmetric",2,32108002,34358020,25.204,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess",1.00153256662613,631.377249130278,602.086788723046,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",1,32108001,34414010,18.692,TRUE,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.07, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.02079692269881,133.876571245716,195.281801492287,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",2,32108002,34414020,29.129,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.01680360694256,258.027291586281,295.628219749291,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",1,32108001,34364010,19.807,TRUE,"","The largest R-hat is 1.05, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.01211890360911,148.859066059384,235.345884994174,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",2,32108002,34364020,25.234,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.01820473345238,321.14684840243,407.297807230846,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",1,32108001,34418010,22.21,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.02125644224769,147.638036570002,442.917624518421,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",2,32108002,34418020,31.532,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.04158825816094,166.394079834778,364.333958663623,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",1,32108001,34368010,20.492,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.02593479976246,173.194459514317,466.420504678463,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,600,300,1,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",2,32108002,34368020,29.864,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00331409749044,290.363723820838,525.195722049554,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",1,32108001,34414010,32.158,TRUE,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00435716993219,346.624346613583,837.152267065229,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",2,32108002,34414020,67.872,TRUE,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess",1.00860382074088,666.471923534516,466.898378060288,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",1,32108001,34364010,44.921,TRUE,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.04650345337981,88.230705158964,25.262739148134,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",2,32108002,34364020,45.221,TRUE,"","",1.00172207812402,651.894109588584,1161.80831113692,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",1,32108001,34418010,40.683,TRUE,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess",1.0230588976943,247.566043674498,864.670718064396,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","two_weak_estimated","asymmetric",2,32108002,34418020,73.638,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00254536390554,526.511467876802,804.218907279638,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",1,32108001,34368010,48.653,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.02103701348888,273.074688454639,281.180983205982,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1400,700,1,"4.5.1","1.0.1.9002","two_weak_estimated","symmetric",2,32108002,34368020,47.901,TRUE,"","",1.00446840067233,534.267553471001,841.710002040895,0.9,NA,NA,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1600,800,1,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",1,32108001,34414010,85.352,TRUE,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+ | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.01138272246943,368.910792300183,586.603726820943,0.95,1,0,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1600,800,1,"4.5.1","1.0.1.9002","one_weak_estimated","asymmetric",2,32108002,34414020,103.633,TRUE,"","Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.00682175199751,643.989354506131,580.404900675599,0.95,0,0,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1600,800,1,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",1,32108001,34364010,128.635,TRUE,"","There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | There were 1 chains where the estimated Bayesian Fraction of Missing Information was low. See
+https://mc-stan.org/misc/warnings.html#bfmi-low | Examine the pairs() plot to diagnose sampling problems
+ | The largest R-hat is 1.11, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat | Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess | Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess",1.12655276858514,22.3999147130508,19.702890470935,0.95,1,0,"8a649fc041c5445ad0020c068572946a"
+"pilot","scalar",96,5,1,NA,1,4,1600,800,1,"4.5.1","1.0.1.9002","one_weak_estimated","symmetric",2,32108002,34364020,105.158,TRUE,"","",1.0002618345386,862.651920233009,1355.71577556404,0.95,0,0,"8a649fc041c5445ad0020c068572946a"

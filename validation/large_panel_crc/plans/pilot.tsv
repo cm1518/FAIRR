@@ -1,0 +1,13 @@
+task_id	truth	method	replication	iter	warmup	thin	cores	reserve_seconds
+1	symmetric	oracle	1	8000	4000	10	4	14400
+2	asymmetric	oracle	1	8000	4000	10	4	14400
+3	symmetric	two_weak_estimated	1	8000	4000	10	4	14400
+4	asymmetric	two_weak_estimated	1	8000	4000	10	4	14400
+5	symmetric	oracle	1	24000	12000	30	4	14400
+6	asymmetric	oracle	1	24000	12000	30	4	14400
+7	symmetric	two_weak_estimated	1	24000	12000	30	4	14400
+8	asymmetric	two_weak_estimated	1	24000	12000	30	4	14400
+9	symmetric	oracle	1	200000	100000	250	4	64800
+10	asymmetric	oracle	1	200000	100000	250	4	64800
+11	symmetric	two_weak_estimated	1	200000	100000	250	4	64800
+12	asymmetric	two_weak_estimated	1	200000	100000	250	4	64800

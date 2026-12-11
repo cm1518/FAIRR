@@ -1,0 +1,5 @@
+"budget","design","method","result","fits"
+"report","asymmetric","oracle","returned",52
+"report","asymmetric","two_weak_estimated","returned",52
+"report","symmetric","oracle","returned",52
+"report","symmetric","two_weak_estimated","returned",52

@@ -1,0 +1,47 @@
+R version 4.5.2 (2025-10-31)
+Platform: x86_64-pc-linux-gnu
+Running under: Red Hat Enterprise Linux 9.7 (Plow)
+
+Matrix products: default
+BLAS:   /software/r/R/4.5.2/gcc/11.5.0/lib64/R/lib/libRblas.so 
+LAPACK: /software/r/R/4.5.2/gcc/11.5.0/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.1
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.2
+               Package          Version     
+abind          "abind"          "1.4-8"     
+backports      "backports"      "1.5.1"     
+checkmate      "checkmate"      "2.3.4"     
+cli            "cli"            "3.6.6"     
+distributional "distributional" "0.9.0"     
+FAIRR          "FAIRR"          "1.0.1.9002"
+generics       "generics"       "0.1.4"     
+glue           "glue"           "1.8.1"     
+lifecycle      "lifecycle"      "1.0.5"     
+magrittr       "magrittr"       "2.0.5"     
+matrixStats    "matrixStats"    "1.5.0"     
+numDeriv       "numDeriv"       "2016.8-1.1"
+pillar         "pillar"         "1.11.1"    
+pkgconfig      "pkgconfig"      "2.0.3"     
+posterior      "posterior"      "1.8.1"     
+Rcpp           "Rcpp"           "1.1.2"     
+RcppEigen      "RcppEigen"      "0.5.0.1-1" 
+rlang          "rlang"          "1.3.0"     
+tensorA        "tensorA"        "0.36.2.1"  
+tibble         "tibble"         "3.3.1"     
+utf8           "utf8"           "1.2.6"     
+vctrs          "vctrs"          "0.7.3"     

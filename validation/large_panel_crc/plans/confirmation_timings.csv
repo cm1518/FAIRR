@@ -1,0 +1,5 @@
+"truth","method","rep","elapsed","cpu_seconds","job_id","task_id","host","iter","thin","checkpoint","md5"
+"asymmetric","oracle",1,644.976,2423.726,"1921952","2","d32cepyc129.crc.nd.edu",1000000,1250,"asymmetric-oracle-001.rds","e67a1ee2292e78696e70d22689a1fbc2"
+"symmetric","oracle",1,645.539,2424.509,"1921952","1","d32cepyc129.crc.nd.edu",1000000,1250,"symmetric-oracle-001.rds","b4bea5dfe902055643167f6c9b49be65"
+"asymmetric","two_weak_estimated",1,5160.855,19753.632,"1922165","2","d12chas336.crc.nd.edu",4000000,5000,"asymmetric-two_weak_estimated-001.rds","6839a2b5fefbd6cd9c3a4fddb6847134"
+"symmetric","two_weak_estimated",1,5092.294,19694.582,"1922165","1","d12chas336.crc.nd.edu",4000000,5000,"symmetric-two_weak_estimated-001.rds","35410b89653f6dfdec8a1345c64bd315"

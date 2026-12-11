@@ -1,0 +1,11 @@
+#!/bin/bash
+#$ -N fair_lp_reduce
+#$ -q long
+#$ -l h_rt=01:00:00
+#$ -hold_jid 1923517
+#$ -cwd
+#$ -j y
+#$ -o logs
+set -eo pipefail
+printf '%s\n' 'a815a36bcf5d2bb57cb5e8e1d8430389  validation/large_panel_crc/plans/production.tsv' '734d86e5d3e63351ec393e6b70a3292b  validation/large_panel_crc/plans/budget.csv' 'b3dd7b5385d8612afa6e23f203abcd7f  validation/large_panel_crc/summarize.R' '6738918fc97cf6b0700c6496d09e80e6  validation/large_panel_crc/verify.R' 'ebacee10c03cfd7891c14b52a92b8705  validation/large_panel_crc/report.R' '5b55db343b27d2552f833d5163904dcf  validation/large_panel_crc/design.R' '7df9495f0f3eeec720ca394cc3944148  validation/large_panel_crc/run.R' '9486c7bedb61ff1648b3126a4d800bcc  validation/large_panel_crc/score.R' 'bc4f0df0ba9ff87660fa715578782ac1  validation/large_panel_crc/cluster/reduce.sh' '0fffa9c4875c4a45718478da86a489ba  validation/large_panel_crc/cluster/resources.R' '367c551775ebe815d54a18df19e06d58  validation/factor_fair/mc_design.R' | md5sum -c -
+exec bash validation/large_panel_crc/cluster/reduce.sh validation/large_panel_crc/plans/production.tsv 1923517 2026-12-13T16:15:00Z 2026-12-10T18:20:02Z

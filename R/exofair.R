@@ -1,8 +1,11 @@
-#' Estimate Gaussian FAIR models with observed shocks
+#' Estimate Gaussian FAIR models with observed or proxy-measured shocks
 #'
 #' Estimates a conditional distributed-lag model at horizons zero through H.
 #' @param Y A finite univariate numeric outcome.
-#' @param Z A finite univariate numeric shock, aligned by date with Y.
+#' @param Z A finite univariate numeric shock aligned by date with Y, or a
+#'   [fair_proxy()] specification for one standardized latent shock. The
+#'   proxy likelihood uses the signed latent innovations and jointly estimates
+#'   uncertainty about their signs, measurement scales and FAIR responses.
 #' @param H Positive integer. Maximum lag, including the impact at horizon zero.
 #' @param K Number of Gaussian basis functions, either one or two.
 #' @param priorvec Finite prior centers in the order a, b, c for each basis
@@ -19,6 +22,8 @@
 #' @param adapt_delta Stan target acceptance probability.
 #' @param max_treedepth Maximum Stan tree depth.
 #' @param timeout Time limit in seconds for sampling.
+#' @param keep_draws Include the post-warmup FAIR parameter and curve draws
+#'   as an array indexed by iteration, chain and Stan parameter.
 #' @return A list with posterior means and pointwise 95 percent intervals in
 #'   `fair`, a Stan summary in `stan`, and the transformed series in `data`.
 #'   An asymmetric fit returns `fair$positive` and `fair$negative` with
@@ -27,14 +32,25 @@
 #'   positive minus negative slope. For K=1, `fair$asymmetry$peak` gives the
 #'   mean and 90 percent interval of the paired amplitude difference. The
 #'   summaries in `positive.stan` and `negative.stan` refer to the same fit.
+#'   Proxy fits also return `proxy` with the shock history in standard
+#'   deviation units, sign probabilities and measurement summaries. The
+#'   asymmetric proxy fit includes pointwise 90 percent slope-difference
+#'   limits in `fair$asymmetry$psi` and per-horizon chain diagnostics.
 #' @export
 #' @import rstan
 #' @importFrom R.utils withTimeout
 #' @importMethodsFrom rstan extract
 exofair <- function(Y, Z, H, K = 1, priorvec = c(1, 1, 1), detrend = 0,
                     asym = FALSE, sdpar = 20, cores = NA, chains = 4, iter = 2000,
-                    adapt_delta = 0.95, max_treedepth = 12, timeout = 180) {
+                    adapt_delta = 0.95, max_treedepth = 12, timeout = 180,
+                    keep_draws = FALSE) {
   start_time <- Sys.time()
+  if (!is.logical(keep_draws) || length(keep_draws) != 1L || is.na(keep_draws))
+    stop("keep_draws must be TRUE or FALSE.")
+  if (inherits(Z, "fair_proxy")) {
+    return(fair_exo_proxy(Y, Z, H, K, priorvec, detrend, asym, sdpar, cores,
+                          chains, iter, adapt_delta, max_treedepth, timeout, keep_draws))
+  }
   y <- fair_series(Y, "Y")
   shock <- fair_series(Z, "Z")
   fair_validate(y, shock, H, K, asym, sdpar)
@@ -56,6 +72,7 @@ exofair <- function(Y, Z, H, K = 1, priorvec = c(1, 1, 1), detrend = 0,
   out$data <- if (asym) list(Y = y_report, neg.Z = pmin(shock, 0), pos.Z = pmax(shock, 0)) else
     list(Y = y_report, Z = shock)
   if (asym) out <- out[c("fair", "negative.stan", "positive.stan", "data", "stan")]
+  if (keep_draws) out$draws <- fair_scalar_draws(fit)
   message("Estimation completed in ", round(as.numeric(difftime(Sys.time(), start_time, units = "secs")), 2), " seconds.")
   out
 }

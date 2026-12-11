@@ -164,7 +164,7 @@ Latent shock & Path correlation & Sign accuracy (\%) & Coverage (\%)\\
 \begin{beamercolorbox}[sep=.19cm]{codebox}
 \begin{lstlisting}
 fit <- FAIRR::factorfair(Y, Z, r = 2, H = 12,
-         anchors = c("series01", "series02"), asym = TRUE)
+         anchors = c("series01", "series02"), asym = TRUE, impact = "legacy")
 neg <- fit$irf$unit_response
 neg$mean["series03", "observed", "negative", "3"]
 \end{lstlisting}
@@ -268,7 +268,7 @@ source("validation/factor_fair/mc_design.R")
 d <- factor_mc_data("asymmetric", 1L)
 cfg <- read.csv("validation/factor_fair/results/configuration.csv")
 fit <- FAIRR::factorfair(d$Y, d$Z, r = 2, anchors = 1:2, H = 12,
-         asym = TRUE, chains = cfg$chains, iter = cfg$iter,
+         impact = "legacy", chains = cfg$chains, iter = cfg$iter,
          warmup = cfg$warmup, thin = cfg$thin, seed = d$fit_seed)
 fit$irf$unit_response$mean["series03", "observed", "negative", "3"]
 fit$innovations$prob_positive[, "latent1"]

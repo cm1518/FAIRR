@@ -5,15 +5,19 @@
 #' measurement errors are independent. A signed observed shock and r
 #' independent standard normal latent innovations drive the factor histories.
 #' Latent positive and negative parts are centered by their known expectations.
-#' Latent impact matrices are lower triangular with positive diagonals.
-#' Their entries at positive horizons and the entire observed-shock response
-#' use a single Gaussian per factor, shock and sign.
+#' By default each shock has its own contemporaneous impact coefficient per
+#' factor and sign. Positive horizons use one Gaussian per factor, shock and
+#' sign. Background impacts are recursive by default. Dense background impacts
+#' with a unique inverse and the historical tied target impact are available
+#' through [fair_impact()]. R calls a custom C++ Gibbs--Metropolis sampler.
 #'
 #' @param Y Finite numeric matrix with dates in rows and measured series in
 #'   columns. Distinct column names identify the returned responses. Supply
 #'   stationary series in the desired measurement units.
-#' @param Z Finite numeric vector or one-column matrix, aligned with the rows
-#'   of Y. A unit response is to one unit of this observed shock.
+#' @param Z Finite numeric vector or one-column matrix of observed shocks, or
+#'   a [fair_proxy()] object with one or two noisy measurements. Rows align with
+#'   Y. With a proxy, unit responses refer to a one-standard-deviation latent
+#'   target shock and the receiving shock label is `target`.
 #' @param r Positive integer number of factors and latent shocks.
 #' @param anchors Distinct column names or one-based column indices in Y, one
 #'   per factor. Their order identifies the factors and recursive latent shocks.
@@ -31,11 +35,18 @@
 #'   integer seeds. The returned data record all seeds.
 #' @param keep_draws Return a list of posterior draws for each chain. In each
 #'   array the draw index is last. Measured-series rows follow the input order.
-#' @details All parameters use the supplied measurement units. The intercept
+#'   In proxy fits, raw `proxy_mean` and `proxy_omega` draws are in the reference
+#'   units defined by [fair_proxy()]. The `proxy$measurement` summary uses
+#'   the original proxy units.
+#' @param impact A [fair_impact()] specification or its mode name. The default
+#'   estimates separate target impacts and recursive background impacts.
+#'   Use `"legacy"` to reproduce the earlier tied target impact.
+#' @details Panel parameters use the supplied outcome units. The intercept
 #'   has a zero-mean normal prior with standard deviation 5. Free loadings,
-#'   Gaussian amplitudes, and free off-diagonal impacts have independent
-#'   standard normal priors. Diagonal impacts have half-normal priors with
-#'   scale one. Measurement variances have inverse-gamma priors with shape 3
+#'   Gaussian amplitudes, and default free impacts have independent standard
+#'   normal priors, restricted to the chosen support. Recursive background
+#'   diagonals therefore have half-normal priors with scale one. Measurement
+#'   variances have inverse-gamma priors with shape 3
 #'   and scale 2. Centers have normal priors with mean H/2 and standard
 #'   deviation max(1,H/3); log widths have normal priors with mean
 #'   log(max(1,H/4)) and standard deviation 0.55.
@@ -48,21 +59,41 @@
 #'   `intercept`, and `variance` contain posterior means and pointwise 95
 #'   percent intervals. `innovations$prob_positive` gives posterior sign
 #'   probabilities on all T dates. `parameters` summarizes the factor response
-#'   parameters. `diagnostics` contains rank-normalized split R-hat and bulk
+#'   parameters. `parameters$impact` retains the background-only block.
+#'   `impact$factor` and `impact$measured` summarize signed contemporaneous
+#'   slopes for the target and all background shocks in factor and series
+#'   units. With retained draws, `full_impact` and `measured_impact` include
+#'   the draw axis last. The first shock label is `observed` for a supplied
+#'   shock and `target` for proxy data. Symmetric impacts have one `shared`
+#'   branch. `diagnostics$impact` records native proposal and numerical
+#'   diagnostics per chain for separate-impact fits. In dense fits,
+#'   `diagnostics$orientation` gives the negative determinant fraction and the
+#'   number of orientation changes between consecutive retained draws per chain.
+#'   `diagnostics` contains rank-normalized split R-hat and bulk
 #'   and tail effective sample sizes, within-chain summaries, shape-proposal
 #'   acceptance rates, and per-chain interweaving proposal counts and tuning.
 #'   `data` identifies the likelihood rows, anchors and seeds.
+#'   In proxy fits, `proxy` reports the target path on all dates, sign
+#'   probabilities, measurement parameters in the original proxy units, and
+#'   diagnostics for each target response contrast. With two readings,
+#'   `proxy$moment` compares the fitted contrasts to cross-product moments.
 #' @export
 factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
                        iter = 2000L, warmup = floor(iter / 2), thin = 1L,
                        cores = 1L, seed = sample.int(.Machine$integer.max, 1L),
-                       keep_draws = FALSE) {
+                       keep_draws = FALSE, impact = fair_impact()) {
   Y <- as.matrix(Y)
   if (!is.numeric(Y) || !nrow(Y) || !ncol(Y) || any(!is.finite(Y))) {
     stop("Y must be a nonempty finite numeric panel.")
   }
-  Z <- fair_series(Z, "Z")
-  if (length(Z) != nrow(Y)) stop("Y and Z must cover the same dates.")
+  proxy <- NULL
+  if (inherits(Z, "fair_proxy")) {
+    proxy <- fair_proxy_prepare(Z)
+    if (nrow(proxy$m) != nrow(Y)) stop("Y and the proxy readings must cover the same dates.")
+  } else {
+    Z <- fair_series(Z, "Z")
+    if (length(Z) != nrow(Y)) stop("Y and Z must cover the same dates.")
+  }
   r <- fair_integer(r, "r", 1L, ncol(Y))
   H <- fair_integer(H, "H", 1L)
   if (H >= nrow(Y)) stop("The panel must contain more than H dates.")
@@ -81,6 +112,8 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
     stop("anchors must name or index exactly r distinct columns of Y.")
   }
   anchors <- as.integer(anchors)
+  if (is.character(impact) && length(impact) == 1L) impact <- fair_impact(impact)
+  impact_spec <- fair_impact_prepare(impact, r, asym)
   chains <- fair_integer(chains, "chains", 1L)
   iter <- fair_integer(iter, "iter", 2L)
   warmup <- fair_integer(warmup, "warmup", 0L, iter - 1L)
@@ -93,7 +126,7 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   permutation <- c(anchors, setdiff(seq_len(ncol(Y)), anchors))
   rows <- seq.int(H + 1L, nrow(Y))
   panel <- Y[rows, permutation, drop = FALSE]
-  Zlags <- stats::embed(Z, H + 1L)
+  Zlags <- if (is.null(proxy)) stats::embed(Z, H + 1L) else matrix(0, length(rows), H + 1L)
   # Anchor regressions initialize free loadings; the identity restrictions
   # refer directly to measurement units. Ridge regularization is only for starts.
   centered <- scale(panel, center = TRUE, scale = FALSE)
@@ -103,6 +136,8 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   sampler_args <- list(Y = unname(panel), Zlags = unname(Zlags), Linit = unname(Linit),
                        H = H, iter = iter, warmup = warmup, thin = thin,
                        symmetric = !asym, initial = list(), save_states = TRUE)
+  if (!is.null(proxy)) sampler_args$proxy <- proxy
+  if (impact_spec$mode != "legacy") sampler_args$impact_spec <- impact_spec
   if (cores == 1L) {
     fit <- lapply(chain_seed, fair_factor_one_chain, args = sampler_args)
   } else if (.Platform$OS.type == "windows") {
@@ -118,13 +153,20 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   }
 
   dates <- rownames(Y)
+  if (is.null(dates) && !is.null(proxy)) dates <- rownames(proxy$m)
   if (is.null(dates)) dates <- as.character(seq_len(nrow(Y)))
   labels <- list(series = series, factor = paste0("factor", seq_len(r)),
-                 shock = c("observed", paste0("latent", seq_len(r))),
+                 shock = c(if (is.null(proxy)) "observed" else "target", paste0("latent", seq_len(r))),
                  sign = if (asym) c("positive", "negative") else "shared",
                  horizon = as.character(0:H), date = dates)
+  if (!is.null(proxy)) labels$proxy <- colnames(proxy$m)
   draws <- lapply(fit, function(chain) fair_factor_names(chain$draws, order(permutation), labels, rows))
   curves <- lapply(draws, fair_factor_irfs, labels = labels, H = H)
+  for (j in seq_along(draws)) {
+    zero <- curves[[j]][, , seq_along(labels$sign), 1L, , drop = FALSE]
+    dimnames(zero)$sign <- labels$sign
+    draws[[j]]$measured_impact <- array(zero, dim(zero)[-4L], dimnames(zero)[-4L])
+  }
   estimates <- function(field) fair_factor_intervals(lapply(draws, "[[", field))
   signed <- fair_factor_intervals(curves)
   unit <- signed
@@ -140,19 +182,69 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   n_draw <- vapply(draws, function(d) dim(d$u)[3L], integer(1))
   signs <- lapply(draws, function(d) apply(d$u > 0, c(1L, 2L), sum))
   innovations$prob_positive <- Reduce("+", signs) / sum(n_draw)
-  info <- fair_factor_diagnostics(draws, curves, anchors, H)
+  fixed <- array(impact_spec$fixed, c(r, r + 1L, length(labels$sign)))
+  info <- fair_factor_diagnostics(draws, curves, anchors, H, fixed)
   info$acceptance <- lapply(fit, "[[", "acceptance")
   info$proposal_scale <- lapply(fit, "[[", "proposal_scale")
   info$interweaving <- lapply(fit, "[[", "interweaving")
   names(info$acceptance) <- names(info$proposal_scale) <- names(info$interweaving) <- paste0("chain", seq_along(fit))
+  if (impact_spec$mode != "legacy") {
+    info$impact <- stats::setNames(lapply(fit, "[[", "impact_diagnostics"), names(info$acceptance))
+  }
+  if (impact_spec$mode == "dense") {
+    orientation <- lapply(draws, function(chain) {
+      # All mixed determinants have the same sign, so one branch suffices.
+      bg <- chain$impact
+      signs <- vapply(seq_len(dim(bg)[4L]), function(i) {
+        determinant(matrix(bg[, , 1L, i], r, r), logarithm = TRUE)$sign
+      }, integer(1))
+      c(negative_fraction = mean(signs < 0), switches = sum(diff(signs) != 0))
+    })
+    info$orientation <- as.data.frame(do.call(rbind, orientation))
+    rownames(info$orientation) <- names(info$acceptance)
+  }
   pnames <- c("a", "b", "c", "impact")
+  if (impact_spec$mode != "legacy") pnames <- c(pnames, "target_impact")
   params <- stats::setNames(lapply(pnames, estimates), pnames)
   out <- list(irf = list(unit_response = unit, signed_slope = signed, asymmetry = contrast),
+              impact = list(factor = estimates("full_impact"), measured = estimates("measured_impact"),
+                            specification = impact),
               factors = estimates("factor"), innovations = innovations, loadings = estimates("loadings"),
               intercept = estimates("alpha"), variance = estimates("variance"), parameters = params,
               diagnostics = info, data = list(likelihood_rows = rows, anchors = series[anchors],
                 anchor_indices = anchors, series = series, shocks = labels$shock, chain_seeds = chain_seed,
-                H = H, r = r, symmetric = !asym, iter = iter, warmup = warmup, thin = thin))
+                H = H, r = r, symmetric = !asym, impact_mode = impact_spec$mode,
+                iter = iter, warmup = warmup, thin = thin))
+  if (!is.null(proxy)) {
+    field <- function(name) lapply(draws, "[[", name)
+    out$proxy <- fair_proxy_summary(field("target"), field("proxy_mean"), field("proxy_omega"),
+                                    field("proxy_rho"), proxy, dates)
+    grid <- expand.grid(series = series, horizon = 0:H, KEEP.OUT.ATTRS = FALSE,
+                        stringsAsFactors = FALSE)
+    if (asym) {
+      # A known anchor contrast, or a zero factor contrast at every anchor,
+      # has no MCMC sampling variation on impact.
+      target_delta <- fixed[, 1L, 1L] - fixed[, 1L, 2L]
+      free <- rep(TRUE, nrow(grid))
+      free[anchors] <- is.na(target_delta)
+      if (all(!is.na(target_delta) & target_delta == 0)) free[grid$horizon == 0L] <- FALSE
+      traces <- lapply(differences, function(d) {
+        matrix(d[, 1L, , , drop = FALSE], nrow = nrow(grid))[free, , drop = FALSE]
+      })
+      metrics <- c("rhat", "ess_bulk", "ess_tail")
+      diagnostics <- fair_proxy_chain_diagnostics(traces, paste(grid$series[free], grid$horizon[free]))
+      grid[metrics] <- NA_real_
+      grid[free, metrics] <- diagnostics[metrics]
+    } else {
+      # The contrast is fixed at zero by the model and has no sampling variance.
+      grid$rhat <- grid$ess_bulk <- grid$ess_tail <- NA_real_
+    }
+    out$proxy$contrast_diagnostics <- grid
+    if (ncol(proxy$m) == 2L) {
+      colnames(Y) <- series
+      out$proxy$moment <- fair_proxy_moment(Y, Z, H)
+    }
+  }
   if (keep_draws) out$draws <- stats::setNames(draws, paste0("chain", seq_along(draws)))
   out
 }
@@ -166,16 +258,18 @@ fair_factor_names <- function(d, restore, labels, rows) {
   d$alpha <- d$alpha[restore, , drop = FALSE]
   d$variance <- d$variance[restore, , drop = FALSE]
   d$loadings <- d$loadings[restore, , , drop = FALSE]
-  p <- length(labels$series)
-  r <- length(labels$factor)
-  q <- r + 1L
-  s <- length(labels$sign)
   n <- dim(d$alpha)[2L]
   axis <- list(series = labels$series, factor = labels$factor, shock = labels$shock,
                sign = labels$sign, latent = labels$shock[-1L], date = labels$date, draw = NULL)
   dims <- list(alpha = c("series", "draw"), variance = c("series", "draw"),
                loadings = c("series", "factor", "draw"), factor = c("date", "factor", "draw"),
                u = c("date", "latent", "draw"), impact = c("factor", "latent", "sign", "draw"))
+  if (!is.null(d$target_impact)) dims$target_impact <- c("factor", "sign", "draw")
+  if (!is.null(labels$proxy)) {
+    axis$proxy <- labels$proxy
+    dims$target <- c("date", "draw")
+    for (key in c("proxy_mean", "proxy_omega", "proxy_rho")) dims[[key]] <- c("proxy", "draw")
+  }
   for (nm in c("a", "b", "c")) dims[[nm]] <- c("factor", "shock", "sign", "draw")
   for (nm in names(dims)) {
     keys <- dims[[nm]]
@@ -187,12 +281,23 @@ fair_factor_names <- function(d, restore, labels, rows) {
     }
     dimnames(d[[nm]]) <- nm_axes
   }
+  d$full_impact <- fair_factor_full_impact(d)
   d
 }
 
-# For each posterior draw, construct factor responses and transform through
-# the loading matrix from the same draw. The first latent ordinate is a free
-# triangular impact; positive horizons use the lagged Gaussian kernels.
+fair_factor_full_impact <- function(d) {
+  full <- d$a
+  if (is.null(d$target_impact)) {
+    # Saved legacy draws carry the Gaussian parameters for the target at zero.
+    full[, 1L, , ] <- d$a[, 1L, , ] * exp(-0.5 * (d$b[, 1L, , ] / d$c[, 1L, , ])^2)
+  } else {
+    full[, 1L, , ] <- d$target_impact
+  }
+  full[, -1L, , ] <- d$impact
+  full
+}
+
+# Transform factor responses through the loading matrix from the same draw.
 fair_factor_irfs <- function(d, labels, H) {
   nr <- dim(d$a)[1L]
   nq <- dim(d$a)[2L]
@@ -200,10 +305,10 @@ fair_factor_irfs <- function(d, labels, H) {
   nd <- dim(d$a)[4L]
   np <- length(labels$series)
   kernel <- array(0, c(nr, nq, ns, H + 1L, nd))
-  for (h in 0:H) {
+  kernel[, , , 1L, ] <- if (is.null(d$full_impact)) fair_factor_full_impact(d) else d$full_impact
+  for (h in seq_len(H)) {
     kernel[, , , h + 1L, ] <- d$a * exp(-0.5 * ((h - d$b) / d$c)^2)
   }
-  kernel[, -1L, , 1L, ] <- d$impact
   curves <- array(0, c(np, nq, ns, H + 1L, nd))
   for (i in seq_len(nd)) {
     L <- matrix(d$loadings[, , i], nrow = np, ncol = nr)
@@ -232,8 +337,8 @@ fair_factor_intervals <- function(chains, probs = c(.025, .975), limits = c("low
 
 # Diagnose free scalar parameters, loading-transformed responses on selected
 # horizons, and representative dates for both inferred paths. Exclude entries
-# fixed by the anchor and triangular restrictions.
-fair_factor_diagnostics <- function(draws, curves, anchors, H) {
+# fixed by the measurement and impact restrictions.
+fair_factor_diagnostics <- function(draws, curves, anchors, H, fixed) {
   template <- draws[[1L]]
   nd <- dim(template$a)[4L]
   nchain <- length(draws)
@@ -256,15 +361,16 @@ fair_factor_diagnostics <- function(draws, curves, anchors, H) {
       matrix(a, ncol = nd)[idx, , drop = FALSE]
     })
   }
-  for (field in c("alpha", "variance", "loadings", "a", "b", "c", "impact", "factor", "u")) {
+  fields <- c("alpha", "variance", "loadings", "a", "b", "c", "impact", "factor", "u")
+  if (!is.null(template$target_impact)) fields <- c(fields, "target_impact")
+  for (field in fields) {
     category <- switch(field, alpha = "intercept", variance = "variance", loadings = "loading",
-                       impact = "impact", factor = "factor", u = "innovation", "kernel")
+                       impact = "impact", target_impact = "impact", factor = "factor", u = "innovation", "kernel")
     dims <- dim(template[[field]])
     mask <- array(TRUE, utils::head(dims, -1L))
     if (field == "loadings") mask[anchors, ] <- FALSE
-    if (field == "impact") {
-      for (s in seq_len(dim(mask)[3L])) mask[, , s] <- lower.tri(matrix(0, dims[1L], dims[2L]), diag = TRUE)
-    }
+    if (field == "impact") mask[] <- is.na(fixed[, -1L, , drop = FALSE])
+    if (field == "target_impact") mask[] <- is.na(fixed[, 1L, , drop = FALSE])
     if (field %in% c("factor", "u")) {
       mask[] <- FALSE
       mask[unique(c(1L, ceiling(dims[1L] / 2), dims[1L])), ] <- TRUE
@@ -274,10 +380,11 @@ fair_factor_diagnostics <- function(draws, curves, anchors, H) {
   dims <- dim(curves[[1L]])
   irf_mask <- array(FALSE, dims[1:4])
   irf_mask[, , seq_len(dim(template$a)[3L]), unique(c(1L, floor(H / 2) + 1L, H + 1L))] <- TRUE
-  if (length(anchors) > 1L) {
-    for (i in seq_len(length(anchors) - 1L)) {
-      irf_mask[anchors[i], seq.int(i + 2L, length(anchors) + 1L), , 1L] <- FALSE
-    }
+  for (s in seq_len(dim(fixed)[3L])) {
+    # Fixed factor impacts also fix the corresponding anchor's response.
+    irf_mask[anchors, , s, 1L] <- is.na(fixed[, , s, drop = FALSE])
+    zero_columns <- apply(fixed[, , s, drop = FALSE], 2L, function(x) all(!is.na(x) & x == 0))
+    irf_mask[, zero_columns, s, 1L] <- FALSE
   }
   add("psi", "irf", curves, irf_mask)
   per_chain <- lapply(seq_len(nchain), function(i) do.call(rbind, lapply(traces, "[[", i)))

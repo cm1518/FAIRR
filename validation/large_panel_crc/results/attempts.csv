@@ -1,0 +1,5 @@
+"budget","design","method","planned","returned","failed","missing","other_unreturned","tasks_with_scheduler_record","scheduler_attempts","prior_or_terminal_fit_errors","warned","median_elapsed"
+"report","asymmetric","oracle",52,52,0,0,0,52,52,0,0,1184.0295
+"report","asymmetric","two_weak_estimated",52,52,0,0,0,52,52,0,0,4491.493
+"report","symmetric","oracle",52,52,0,0,0,52,52,0,0,1188.2655
+"report","symmetric","two_weak_estimated",52,52,0,0,0,52,52,0,0,4903.64

@@ -1,0 +1,15 @@
+\begin{frame}{Interim recovery on complete matched panels}
+CRC job 1934368 has returned all twelve fits for 2 of 23 planned matched datasets. The table shows the two-reading specification.\par\medskip
+\centering\small\begin{tabular}{llrrrr}\toprule
+Truth & Estimator & Target $h=0$ & Gap $h=3$ & Cross $h=0$ & Passed \\
+\midrule
+recursive & legacy & 0.10 & 0.21 & 0.00 & 0/2 \\
+recursive & recursive & 0.05 & 0.29 & 0.00 & 0/2 \\
+recursive & dense & 0.04 & 0.28 & 0.27 & 1/2 \\
+dense & legacy & 0.07 & 0.16 & 0.48 & 0/2 \\
+dense & recursive & 0.08 & 0.25 & 0.48 & 0/2 \\
+dense & dense & 0.11 & 0.22 & 0.08 & 1/2 \\
+\bottomrule\end{tabular}\par\medskip\raggedright\footnotesize
+Columns give RMSE for the positive target impact, lag-three target sign contrast and positive background cross-impact. Passed counts fits meeting the predeclared mixing thresholds.\par
+Interim estimates use every complete twelve-cell replication. The report includes paired Monte Carlo standard errors.
+\end{frame}

@@ -70,8 +70,16 @@ fair_sample <- function(sdata, chains, cores, iter, adapt_delta, max_treedepth, 
   side_matrix <- function(v) matrix(rep(v, each = sdata$S), sdata$S, sdata$K)
   init <- list(a = side_matrix(sdata$prior_a), b = side_matrix(init_b),
                c = side_matrix(pmax(sdata$prior_c, 0.5)), sigma = 1)
+  model <- stanmodels$FAIRjoint
+  if (!is.null(sdata$n_free)) {
+    model <- stanmodels$FAIRproxy
+    init$proxy_mean <- array(0, sdata$J)
+    init$log_omega <- array(0, sdata$J)
+    init$rho_free <- array(sdata$shape1 / (sdata$shape1 + sdata$shape2), sdata$n_free)
+    init$shock_raw <- numeric(sdata$T)
+  }
   fit <- R.utils::withTimeout(rstan::sampling(
-    stanmodels$FAIRjoint, data = sdata, chains = chains, cores = cores, iter = iter,
+    model, data = sdata, chains = chains, cores = cores, iter = iter,
     init = rep(list(init), chains), refresh = 0,
     control = list(adapt_delta = adapt_delta, max_treedepth = max_treedepth)),
     timeout = timeout, onTimeout = "error")
@@ -105,8 +113,11 @@ fair_stan_view <- function(joint, columns) {
 }
 
 fair_output <- function(fit, sdata) {
-  draws <- as.matrix(fit)
-  joint <- summary(fit)
+  # The proxy fit also contains two coordinates per shock date. Its paths and
+  # measurement diagnostics are summarized separately in the public output.
+  pars <- c("a", "b", "c", "sigma", "psi", "lp__")
+  draws <- as.matrix(fit, pars = pars)
+  joint <- if (is.null(sdata$n_free)) summary(fit) else summary(fit, pars = pars)
   columns <- lapply(seq_len(sdata$S), fair_columns, K = sdata$K, H = sdata$H)
   irfs <- lapply(columns, function(cols) {
     unname(draws[, cols[startsWith(names(cols), "psi[")], drop = FALSE])

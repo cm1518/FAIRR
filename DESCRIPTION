@@ -1,12 +1,15 @@
 Package: FAIRR
 Title: Functional Approximation of Impulse Responses
-Version: 1.0.1.9001
+Version: 1.0.1.9003
 Authors@R: 
     person("Gauthier", "Serres", email = "gauthierserres@outlook.fr", role = c("aut", "cre"))
 Description: Estimate symmetric and sign-dependent impulse responses with Gaussian
     basis functions. Fit single-outcome models conditional on observed or
     recursively identified shocks using Stan, or fit a dynamic factor model
-    with observed and latent common shocks using a blocked posterior sampler.
+    using a C++ blocked posterior sampler with separate contemporaneous impacts
+    and recursive or dense background shocks. Both estimators can infer a target
+    innovation from one or two noisy measurements with calibrated or estimated
+    reliability.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

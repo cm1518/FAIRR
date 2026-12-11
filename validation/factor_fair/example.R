@@ -10,7 +10,7 @@ settings <- record$config
 fit <- if ("--refit" %in% args) {
   FAIRR::factorfair(Y=input$Y,Z=input$Z,r=2,anchors=c("series01","series02"),H=12,K=1,asym=TRUE,
                     chains=settings$chains,iter=settings$iter,warmup=settings$warmup,thin=settings$thin,
-                    cores=1,seed=input$fit_seed)
+                    cores=1,seed=input$fit_seed,impact="legacy")
 } else record$fit
 if ("--refit" %in% args) stopifnot(isTRUE(all.equal(fit$irf,record$fit$irf,tolerance=1e-12)))
 response <- fit$irf$unit_response

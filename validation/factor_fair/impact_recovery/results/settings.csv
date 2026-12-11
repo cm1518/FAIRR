@@ -1,0 +1,2 @@
+"replications","dates","H","chains","iter","warmup","thin","indicators","factors","package","R"
+24,144,5,4,16000,6000,10,4,1,"1.0.1.9003","R version 4.5.1 (2025-06-13)"

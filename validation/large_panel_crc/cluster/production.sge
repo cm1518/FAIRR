@@ -1,0 +1,14 @@
+#!/bin/bash
+#$ -N fair_lp_report
+#$ -q long
+#$ -pe smp 4
+#$ -t 1-208
+#$ -tc 16
+#$ -l h_rt=06:30:06
+#$ -cwd
+#$ -j y
+#$ -o logs
+set -eo pipefail
+printf '%s\n' '367c551775ebe815d54a18df19e06d58  validation/factor_fair/mc_design.R' '7df9495f0f3eeec720ca394cc3944148  validation/large_panel_crc/run.R' '9486c7bedb61ff1648b3126a4d800bcc  validation/large_panel_crc/score.R' '5b55db343b27d2552f833d5163904dcf  validation/large_panel_crc/design.R' 'ee15ed4e7f185bc15c62bd33e0fd33bf  validation/large_panel_crc/cluster/fit_task.sh' 'e466985c967e68a34dd61084b5662f42  validation/large_panel_crc/cluster/memory_sample.sh' | md5sum --status -c -
+sha256sum --status --check runtime/source.sha256
+exec bash validation/large_panel_crc/cluster/fit_task.sh report validation/large_panel_crc/plans/production.tsv a815a36bcf5d2bb57cb5e8e1d8430389 2026-12-13T16:15:00Z

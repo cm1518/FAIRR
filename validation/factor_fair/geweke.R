@@ -32,6 +32,7 @@ reference_factor <- function(z, state, H) {
       width <- state$c[k,j+1L,s]
       psi <- state$a[k,j+1L,s] * exp(dnorm(0:H,b,width,log=TRUE)-dnorm(b,b,width,log=TRUE))
       if (j>0L) psi[1L] <- state$impact[k,j,s]
+      if (j==0L && !is.null(state$target_impact)) psi[1L] <- state$target_impact[k,s]
       F[,k] <- F[,k] + as.numeric(tail(stats::filter(v, psi, sides=1),n))
     }
   }

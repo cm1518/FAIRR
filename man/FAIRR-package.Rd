@@ -6,7 +6,7 @@
 \alias{FAIRR-package}
 \title{FAIRR: Functional Approximation of Impulse Responses}
 \description{
-Estimate symmetric and sign-dependent impulse responses with Gaussian basis functions. Fit single-outcome models conditional on observed or recursively identified shocks using Stan, or fit a dynamic factor model with observed and latent common shocks using a blocked posterior sampler.
+Estimate symmetric and sign-dependent impulse responses with Gaussian basis functions. Fit single-outcome models conditional on observed or recursively identified shocks using Stan, or fit a dynamic factor model using a C++ blocked posterior sampler with separate contemporaneous impacts and recursive or dense background shocks. Both estimators can infer a target innovation from one or two noisy measurements with calibrated or estimated reliability.
 
 Functional Approximation of Impulse Responses as linear combination of Gaussian basis functions.
 }

@@ -4,7 +4,15 @@
 
 [Presentation (PDF)](slides/factor_fair.pdf) · [Editable Beamer source](slides/factor_fair.tex) · [R interface](../../R/factorfair.R) · [Compiled sampler](../../src/factorfair.cpp)
 
-## Monte Carlo results
+The current sampler gives every target and background shock a separate impact on each factor. The analyst can fix an impact at zero while estimating a delayed response with a FAIR curve. The methods deck works through background sign recovery, priors on impact, and the distinction between observed and proxied targets. [Identification and sampler slides (PDF)](slides/identification/factor_identification.pdf) · [Editable Beamer source](slides/identification/factor_identification.tex) · [New FRED-QD-sized comparison](../impact_crc/README.md)
+
+## What changes when the target impact is free?
+
+In 24 paired one-factor panels, the target left the anchor unchanged on impact and produced a +1.30 response to a positive unit shock at quarter three. The free-impact model estimated the positive impact with bias +0.008 and RMSE 0.127. Constraining it to lie on the lag Gaussian gave bias +0.332 and RMSE 0.338. The paired RMSE reduction was 0.211 (Monte Carlo standard error 0.020). For negative unit shocks, impact coverage rose from 4/24 to 23/24 while RMSE rose from 0.108 to 0.132. [Design, estimates and mixing checks](impact_recovery/README.md)
+
+## Monte Carlo results for the legacy specification
+
+These 128 fits use the historical recursive background and a target Gaussian that includes horizon zero. The reproduction code selects `impact = "legacy"`.
 
 <!-- BEGIN GENERATED FACTOR RESULTS -->
 At the observed shock's two true peak horizons, the mean responses on the first anchor were **0.797** for a +1 shock (truth 0.850) and **-0.300** for a −1 shock (truth -0.350). At horizon 3 the signed-slope difference excluded zero in **62/64 asymmetric panels** and **9/64 symmetric panels**. The chains met the mixing thresholds for this contrast in 23/64 asymmetric panels.
@@ -50,7 +58,7 @@ With 1,024 independent prior-predictive paths per specification, 0/54 production
 
 ## Model
 
-For a panel of $p$ series and $r$ factors, the measurement equation is $y_t=\alpha+\Lambda f_t+e_t$, with independent Gaussian measurement errors of variance $D=\mathrm{diag}(d_1,\ldots,d_p)$. The scalar series $z_t$ contains the observed innovation. The $r$ latent innovations $u_t$ are independent standard normals across shocks and dates, independent of $z$ and the measurement errors. The model conditions on the supplied $z$ path. A proxy measured with error would require its own measurement equation.
+For a panel of $p$ series and $r$ factors, the measurement equation is $y_t=\alpha+\Lambda f_t+e_t$, with independent Gaussian measurement errors of variance $D=\mathrm{diag}(d_1,\ldots,d_p)$. The scalar series $z_t$ is the target innovation. The $r$ latent innovations $u_t$ are independent standard normals across shocks and dates, independent of $z$ and the measurement errors. An observed target conditions the likelihood on the supplied path. With one or two noisy readings, the sampler draws the latent target path jointly with the panel parameters. [Proxy specification and checks](../proxy_fair/README.md)
 
 Write $x^+=\max(x,0)$ and $x^-=\min(x,0)$, component by component. With $m=1/\sqrt{2\pi}$, a latent innovation has centered signed parts $v_t^+=u_t^+-m$ and $v_t^-=u_t^-+m$. Centering gives a zero mean for the latent common component even if the two slopes differ. The factor dynamics are
 
@@ -59,11 +67,19 @@ $$
  B_h^+v_{t-h}^+ + B_h^-v_{t-h}^-\right).
 $$
 
-Each $g_h^s$ is an $r$-vector. Each $B_h^s$ is an $r\times r$ matrix, with the receiving factor in the row and the originating shock in the column. For each sign, each entry follows a single curve $a\exp[-(h-b)^2/(2c^2)]$ with $c>0$. An observed-shock curve spans horizons $0$ through $H$. For a latent innovation the Gaussian applies at horizons $1$ through $H$ and the impact is estimated separately. This lets an innovation have zero impact on another factor today and a nonzero effect on it next period. Setting `asym = FALSE` shares each curve and impact coefficient across signs.
+Each $g_h^s$ is an $r$-vector. Each $B_h^s$ is an $r\times r$ matrix, with the receiving factor in the row and the originating shock in the column. At horizons $1,\ldots,H$, each entry follows one curve $a\exp[-(h-b)^2/(2c^2)]$ with $c>0$. At horizon zero, `factorfair()` separately estimates every target and background slope allowed by the restrictions. The observed and proxied target use the same parameterization. Setting `asym=FALSE` shares slopes across signs at each horizon. In `impact="legacy"`, the target impact is $g^s(0)$ from the lag curve.
 
 ### Identification and interpretation
 
-The user selects $r$ anchor series in order. Their loading rows form the identity. Each factor is the common component of its anchor in that series' units, and the anchor has measurement error. Both latent impact matrices are lower triangular with positive diagonal elements. Their diagonal magnitudes can differ by sign. The anchor and recursive ordering are substantive assumptions. A finite moving-average process can have observationally equivalent dynamic representations even after these restrictions. The historical innovations and their responses have the interpretation implied by the chosen model and priors.
+The ordered anchors have identity loading rows and retain their own measurement errors. In default `recursive` mode, both background impact matrices are lower triangular with positive diagonals. In `dense` mode all background entries can move. For a candidate vector of signs $s$, form $M_s$ by selecting column $j$ from $B_0^{s_j}$. Every $M_s$ must be nonsingular and all determinants must have the same sign. With one switching column this is Barnichon and Matthes’s two-determinant condition. With several switching columns, checking just the all-positive and all-negative matrices can admit conflicting shock histories. The general test is equivalent to the P-matrix condition for the associated linear complementarity problem. [Barnichon and Matthes, online appendix, §4](https://cm1518.github.io/files/FAIR_OnlineAppendix.pdf#page=10) · [Murty (1972)](https://www.sciencedirect.com/science/article/pii/0024379572900195)
+
+To see the connection, subtract the target, earlier shocks and centering terms from the factor observation and call the remainder $w$. Write $x=\max(u,0)$ and $y=\max(-u,0)$. Then $w=B_0^+x-B_0^-y$, with $x,y\geq 0$ and $x_j y_j=0$. Set $A=(B_0^-)^{-1}B_0^+$. Replacing the columns of $B_0^-$ indexed by $S$ with their positive-branch columns gives determinant $\det(B_0^-)\det(A_{SS})$. Thus checking the common determinant sign is exactly checking that all principal minors of $A$ are positive. For two asymmetric background shocks, the sampler checks four column combinations. It caches the resulting inverses and log determinants. If only $k$ columns switch, there are $2^k$ distinct matrices to check. This cost grows with the number of asymmetric background shocks. A larger panel with the same factor count increases measurement work while leaving the number of sign combinations unchanged.
+
+Given the factor path, target path, presample background shocks and parameters, this condition recovers the background signs and magnitudes one date at a time. Factor measurement error and proxy noise leave uncertainty about those paths. An analyst who wants a particular dense column to stand for a particular economic shock must supply labeling restrictions or informative priors. In particular, a unique inverse for given matrices does not resolve observational equivalence across parameter draws.
+
+A dense sweep also proposes all free background entries jointly. When restrictions permit a sign reversal, the sampler can reflect a whole background shock and swap its signed responses. These moves allow transitions between determinant orientations. Finite chains can still mix slowly. `fit$diagnostics$orientation` reports the fraction of retained draws with negative determinants and the number of switches between retained draws in each chain.
+
+Use `fair_impact(fixed=..., sign=..., mean=..., covariance=...)` to restrict impact slopes in anchor units. Named covariance blocks can couple signs, shocks, and factors. A restriction on a nonanchor response generally also involves its loadings. The implementation supports restrictions on entries of factor impact matrices. Multi-horizon, long-run and narrative restrictions would require additional code. [API and prior examples](../../man/fair_impact.Rd)
 
 For a $+1$ observed shock relative to zero, series $i$ responds by $\lambda_i'g_h^+$. For a $-1$ observed shock its response is $-\lambda_i'g_h^-$. For latent shock $j$, replace $g_h^s$ with column $j$ of $B_h^s$. A horizon-specific asymmetry contrast subtracts the two *signed slopes*. It equals the sum of the actual $+1$ and $-1$ responses and vanishes under symmetry. The origin used to center the latent split cancels in these interventions.
 
@@ -78,7 +94,7 @@ source("validation/factor_fair/mc_design.R")
 d <- factor_mc_data("asymmetric", 1L)
 cfg <- read.csv("validation/factor_fair/results/configuration.csv")
 fit <- FAIRR::factorfair(d$Y, d$Z, r = 2, anchors = c("series01", "series02"),
-                        H = 12, K = 1, asym = TRUE, seed = d$fit_seed,
+                        H = 12, K = 1, asym = TRUE, seed = d$fit_seed, impact = "legacy",
                         chains = cfg$chains, iter = cfg$iter,
                         warmup = cfg$warmup, thin = cfg$thin)
 fit$irf$unit_response$mean["series03", "observed", "negative", "3"]
@@ -93,12 +109,18 @@ fit$innovations$prob_positive[, "latent1"]
 1. Conditional on the innovations and response curves, compute every factor by convolution. Update the intercepts, free loadings, and measurement variances using their Gaussian and inverse-gamma conditional distributions.
 2. For each latent innovation $u_{jt}$, use all observations it affects. At any such date the panel mean equals the fitted mean at $u_{jt}=0$ plus $G_h^s u_{jt}$, where $G_h^s=\Lambda B_{h,\cdot j}^s$ on sign branch $s$. If $r_h$ is the residual at zero, set $A_s=1+\sum_h(G_h^s)'D^{-1}G_h^s$ and $b_s=\sum_h(G_h^s)'D^{-1}r_h$. The branch is normal with mean $b_s/A_s$, variance $1/A_s$, truncated to its half-line. Its probability is proportional to $A_s^{-1/2}\exp[b_s^2/(2A_s)]\Phi(s b_s/\sqrt{A_s})$ with $s=+1,-1$. Integrating over each half-line accounts for uncertainty about the innovation's sign.
 3. Conditional on both shock histories, draw amplitudes and impacts using the signed designs. Use a Metropolis step for each Gaussian center and log width.
-4. Hold the factor path and presample innovations fixed and propose changes to the curve parameters or impact coefficients. Recover the innovations from the factor equation in date order, solving the lower-triangular impact system within each date. The log density in factor coordinates includes $-\sum_{t=H+1}^T\sum_j \log B_{0,jj}^{s_{jt}}$, where $s_{jt}$ is the recovered sign. Another proposal translates a factor and offsets the measurement intercepts. A joint scale proposal rescales one latent shock branch, compensating its coefficients and the mean shift from centering. Proposal scales adapt during warmup.
+4. Hold the factor path and presample innovations fixed and propose changes to the curve parameters or impact coefficients. Recover the innovations from the factor equation in date order. Recursive mode uses triangular substitution. Dense mode solves $M_s u_t=w_t$ using cached inverses and keeps the sign-consistent solution. The log density in factor coordinates includes $-\sum_{t=H+1}^T\log|\det M_{s_t}|$. Another proposal translates a factor and offsets the measurement intercepts. A joint scale proposal rescales one latent shock branch, compensating its coefficients and the mean shift from centering. Proposal scales adapt during warmup.
 5. In each retained draw, multiply the factor responses by that draw's loadings to obtain series responses. Compare the chains at the series, sign and horizon of interest. The `diagnostics$interweaving` tables record acceptance and nonfinite proposals. Chronological inversion can amplify small perturbations for some filters, which makes holding the factor path fixed a poor way to move between those parameter values.
 
-The priors use the supplied units. Free loadings, Gaussian amplitudes and free off-diagonal impact entries have independent standard-normal priors. Own impacts have standard half-normal priors. Intercepts have normal standard deviation 5. Measurement variances have inverse-gamma shape 3 and scale 2. A center has prior mean $H/2$ and standard deviation $\max(1,H/3)$; a width has lognormal prior with log-location $\log\max(1,H/4)$ and log-scale 0.55.
+The priors use the supplied units. Free loadings and Gaussian amplitudes have standard-normal priors. The default impact prior has zero means and identity covariance on the free entries, restricted to the specified signs and admissible background matrices. This gives positive half-normal own impacts in recursive mode. Analysts can change the means and covariance or fix entries exactly. Intercepts have normal standard deviation 5. Measurement variances have inverse-gamma shape 3 and scale 2. A center has prior mean $H/2$ and standard deviation $\max(1,H/3)$; a width has lognormal prior with log-location $\log\max(1,H/4)$ and log-scale 0.55.
 
-## Study design and numerical validation
+## Validation of the free-impact sampler
+
+A joint-distribution test crossed recursive or dense impacts, symmetric or asymmetric responses, and observed or proxied targets. Each of the eight cells used 1,024 independent prior-predictive panels, a correlated Gaussian impact prior restricted by signs and support, and four posterior sweeps. **0 of 208 moment tests rejected** at 5% after Holm adjustment. Reversing the observed shock dates in 384 independent dense asymmetric panels made **9 of 25** tests reject. A separate deterministic check compares dated convolutions, shock-sign probabilities, the mixed-column inverses, and the numerical Jacobian with independent calculations. These checks test the implementation. They do not measure finite-sample recovery or convergence on a large panel. [Moment estimates, Monte Carlo errors and adjusted p-values](results/impact_geweke.csv) · [Geweke experiment](impact_geweke.R) · [Numerical regression](../../tests/factor-impact.R) · [Public API regression](../../tests/factor-impact-api.R)
+
+Run `Rscript --vanilla validation/factor_fair/impact_geweke.R 4` from the repository root with this checkout installed to reproduce the moment table.
+
+## Legacy study design and numerical validation
 
 The two designs share each replication's standard-normal shocks and measurement noise. There are 12 indicators, 200 dates, two latent innovations, one observed innovation and 12 lags. The first two rows of the loading matrix are the anchors. Series 3 loads $(0.90,0.45)$, and series 4 loads $(-0.35,1)$. Both models are fit with asymmetric curves. Recovery is scored in the declared anchor orientation. Rows within one dataset share shocks, parameters and draws; Monte Carlo standard errors use the independent dataset as the sampling unit. [Data-generating parameters and prespecified contrasts](mc_design.R)
 
@@ -108,7 +130,7 @@ An independent forward convolution tests dates, centering and signs. One-dimensi
 
 ## Reproduction
 
-The source tarball passed all three regression scripts during `R CMD check --no-manual --no-vignettes` on arm64 with R 4.5.1. The check reported zero errors, zero notes and one compilation warning. Apple clang ignored a diagnostic group named in R's installed `R_ext/Boolean.h`.
+The free-impact source package (1.0.1.9003) passed all eight regression scripts in `R CMD check --no-manual --no-vignettes` on arm64 with R 4.5.1. The check reported zero errors, zero notes and one warning from Apple clang about a diagnostic group in R’s installed `R_ext/Boolean.h`. An explicit legacy refit reproduced the archived four-chain worked example at a tolerance of $10^{-12}$.
 
 From the repository root, install FAIRR with its declared dependencies and a C++17 toolchain. The study uses four chains per fit. Reporting seeds are distinct from pilot seeds; each latent-shock score uses the orientation specified in the design. The archived fit on the first asymmetric reporting dataset can be inspected directly or refit with its archived sampling seed and controls.
 

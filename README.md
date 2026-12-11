@@ -1,6 +1,6 @@
 # FAIRR
 
-FAIRR estimates Gaussian approximations to impulse responses. Use `exofair()` when the shock series is observed and `varfair()` when a recursive VAR supplies the shock series and prior centers.
+FAIRR estimates Gaussian approximations to impulse responses. Use `exofair()` for one outcome or `factorfair()` for a panel driven by common factors. Both estimators accept an observed shock or noisy measurements of a latent shock. Use `varfair()` when a recursive VAR supplies the shock series and prior centers.
 
 For an asymmetric response, let $Z_t^+ = \max(Z_t,0)$ and $Z_t^- = \min(Z_t,0)$. The two signed shock histories enter a single conditional mean with a common Gaussian disturbance.
 
@@ -10,7 +10,7 @@ Y_t = \sum_{h=0}^H (Z_{t-h}^+\psi_h^+ + Z_{t-h}^-\psi_h^-) + \epsilon_t,
 \psi_h^s = \sum_{k=1}^K a_{sk}\exp\!\left(-\frac{(h-b_{sk})^2}{2c_{sk}^2}\right).
 $$
 
-The package supports one or two components per curve. The width $c$ here is the Gaussian standard deviation. To use the width in Barnichon and Matthes's Gaussian formula, divide their width by $\sqrt{2}$. The symmetric specification uses one curve for the full signed shock. [Barnichon and Matthes (2018), *Functional Approximation of Impulse Responses*](https://doi.org/10.1016/j.jmoneco.2018.04.013)
+The scalar estimators support one or two components per curve. The factor estimator uses one component. The width $c$ here is the Gaussian standard deviation. To use the width in Barnichon and Matthes's Gaussian formula, divide their width by $\sqrt{2}$. The symmetric specification uses one curve for the full signed shock. [Barnichon and Matthes (2018), *Functional Approximation of Impulse Responses*](https://doi.org/10.1016/j.jmoneco.2018.04.013)
 
 ## Installation and estimation
 
@@ -33,7 +33,7 @@ The corrected estimator and its Monte Carlo results are documented in the [valid
 
 ## A panel with latent factors
 
-`factorfair()` fits a panel with an observed shock and latent common innovations. Each factor has sign-specific FAIR responses to all shocks. The anchor series set the factors' units and the order of the recursive impact restrictions. For a panel matrix `Y` with named columns and a date-aligned observed innovation `Z`, a two-factor fit is
+`factorfair()` fits a panel with an observed shock and latent common innovations. Every shock has a separate impact coefficient on each factor and a FAIR curve from horizon 1 onward. The anchors set the factors’ units. By default their order makes the background impact matrices lower triangular with positive diagonals. For a panel matrix `Y` with named columns and a date-aligned observed innovation `Z`, a two-factor fit is
 
 ```r
 fit <- FAIRR::factorfair(Y, Z, r = 2, anchors = c("activity", "prices"),
@@ -42,4 +42,35 @@ fit$irf$unit_response$mean["activity", "observed", "negative", "3"]
 subset(fit$diagnostics$summary, group == "irf")
 ```
 
-The default run is a starting point. The simulated two-factor panels required much longer chains, and mixing varied by response. The study documents the sampling settings, a reproducible fit, the sampler checks and the recovery results. [Factor-model study](validation/factor_fair/README.md) · [Research slides](validation/factor_fair/slides/factor_fair.pdf)
+To let both background shocks move activity and prices on impact while imposing a one-quarter delay on the target’s activity response, use `fair_impact()`. The target can still move prices on impact and activity at later horizons.
+
+```r
+timing <- FAIRR::fair_impact("dense",
+  fixed = c("factor1:target:positive" = 0, "factor1:target:negative" = 0),
+  sign = c("factor1:latent1:positive" = 1, "factor1:latent1:negative" = 1))
+fit <- FAIRR::factorfair(Y, Z, r = 2, anchors = c("activity", "prices"),
+                         H = 8, impact = timing)
+fit$impact$factor$mean       # signed slopes on the anchored factors
+fit$impact$measured$mean     # loadings times impacts in each posterior draw
+fit$diagnostics$impact       # proposal and numerical diagnostics by chain
+```
+
+The impact prior accepts exact values, sign restrictions and a named joint Gaussian covariance on the free entries. Dense asymmetric draws require a common nonzero determinant sign across all combinations of background columns. This recovers a unique background shock vector conditional on the factors, target, presample shocks and parameters. The analyst supplies the economic labels. With noisy readings, the target sign has a posterior probability at each date. The factor sampler runs in C++ through Rcpp. The scalar estimators use Stan. [Identification and sampler slides](validation/factor_fair/slides/identification/factor_identification.pdf) · [Impact prior reference](man/fair_impact.Rd)
+
+A matched one-factor experiment isolates the change in the target impact, with a true zero response on impact and a peak three quarters later. [Recovery estimates, mixing and Monte Carlo errors](validation/factor_fair/impact_recovery/README.md)
+
+The current large-panel comparison fits the legacy, free recursive, and free dense models to the same simulated 245 indicators over 271 quarters. The earlier studies used `impact = "legacy"`, which evaluates the target’s lag curve at zero. Those simulations required long chains and mixing varied by response. [Free-impact CRC comparison](validation/impact_crc/README.md) · [Earlier large-panel CRC study](validation/large_panel_crc/README.md) · [Earlier factor results and slides](validation/factor_fair/README.md)
+
+## A shock measured with error
+
+Supply one or two date-aligned measurements in `fair_proxy()` when the shock sign and magnitude must be inferred. Reliability is the share of a proxy's variance attributable to the target shock. It can be calibrated or estimated with a Beta prior. A +1 intervention is one standard deviation of the underlying shock. Positive and negative proxy readings can each arise from either sign of the shock.
+
+```r
+p <- FAIRR::fair_proxy(cbind(narrative, surprise), reliability_prior = c(1, 1))
+scalar <- FAIRR::exofair(y, p, H = 5, asym = TRUE)
+panel  <- FAIRR::factorfair(Y, p, r = 2, anchors = c("activity", "prices"), H = 5)
+head(scalar$proxy$shock)
+panel$irf$unit_response$mean["activity", "target", "negative", "2"]
+```
+
+Missing readings are allowed. The joint estimator assumes that the proxies' measurement errors are independent of one another and of the structural shocks. The research materials compare calibrated and estimated reliability, historical shock signs, and asymmetric responses in both estimators. [Proxy study and reproducible examples](validation/proxy_fair/README.md) · [Research slides](validation/proxy_fair/slides/proxy_fair.pdf)

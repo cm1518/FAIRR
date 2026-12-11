@@ -2,7 +2,7 @@
 % Please edit documentation in R/exofair.R
 \name{exofair}
 \alias{exofair}
-\title{Estimate Gaussian FAIR models with observed shocks}
+\title{Estimate Gaussian FAIR models with observed or proxy-measured shocks}
 \usage{
 exofair(
   Y,
@@ -18,13 +18,17 @@ exofair(
   iter = 2000,
   adapt_delta = 0.95,
   max_treedepth = 12,
-  timeout = 180
+  timeout = 180,
+  keep_draws = FALSE
 )
 }
 \arguments{
 \item{Y}{A finite univariate numeric outcome.}
 
-\item{Z}{A finite univariate numeric shock, aligned by date with Y.}
+\item{Z}{A finite univariate numeric shock aligned by date with Y, or a
+\code{\link[=fair_proxy]{fair_proxy()}} specification for one standardized latent shock. The
+proxy likelihood uses the signed latent innovations and jointly estimates
+uncertainty about their signs, measurement scales and FAIR responses.}
 
 \item{H}{Positive integer. Maximum lag, including the impact at horizon zero.}
 
@@ -53,6 +57,9 @@ on the complete likelihood sample.}
 \item{max_treedepth}{Maximum Stan tree depth.}
 
 \item{timeout}{Time limit in seconds for sampling.}
+
+\item{keep_draws}{Include the post-warmup FAIR parameter and curve draws
+as an array indexed by iteration, chain and Stan parameter.}
 }
 \value{
 A list with posterior means and pointwise 95 percent intervals in
@@ -63,6 +70,10 @@ the effect of a +1 or -1 shock, respectively. \code{fair$asymmetry$psi} is the
 positive minus negative slope. For K=1, \code{fair$asymmetry$peak} gives the
 mean and 90 percent interval of the paired amplitude difference. The
 summaries in \code{positive.stan} and \code{negative.stan} refer to the same fit.
+Proxy fits also return \code{proxy} with the shock history in standard
+deviation units, sign probabilities and measurement summaries. The
+asymmetric proxy fit includes pointwise 90 percent slope-difference
+limits in \code{fair$asymmetry$psi} and per-horizon chain diagnostics.
 }
 \description{
 Estimates a conditional distributed-lag model at horizons zero through H.

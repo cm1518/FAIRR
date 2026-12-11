@@ -1,0 +1,2 @@
+"as_of_utc","deadline_utc","remaining_hours","queue_and_collection_reserve_hours","pilot_max_seconds","task_allowance_seconds","concurrent_fit_limit","concurrent_fits_budgeted","planned_compute_hours","replications_per_cell","fits","worst_case_mcse"
+"2026-12-10T18:17:12Z","2026-12-13T16:15:00Z",69.9631443644232,12,5160.855,7802,16,8,56.3477777777778,52,208,0.0693375245281536

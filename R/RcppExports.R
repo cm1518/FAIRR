@@ -5,15 +5,15 @@ fair_factor_site_cpp <- function(precision, linear) {
     .Call(`_FAIRR_fair_factor_site_cpp`, precision, linear)
 }
 
-fair_factor_conditional_cpp <- function(Y, Zlags, state, symmetric, date, shock) {
-    .Call(`_FAIRR_fair_factor_conditional_cpp`, Y, Zlags, state, symmetric, date, shock)
+fair_factor_conditional_cpp <- function(Y, Zlags, state, symmetric, date, shock, proxy = NULL, impact_spec = NULL) {
+    .Call(`_FAIRR_fair_factor_conditional_cpp`, Y, Zlags, state, symmetric, date, shock, proxy, impact_spec)
 }
 
-fair_factor_invert_cpp <- function(Y, Zlags, state, factors, symmetric) {
-    .Call(`_FAIRR_fair_factor_invert_cpp`, Y, Zlags, state, factors, symmetric)
+fair_factor_invert_cpp <- function(Y, Zlags, state, factors, symmetric, proxy = NULL, impact_spec = NULL) {
+    .Call(`_FAIRR_fair_factor_invert_cpp`, Y, Zlags, state, factors, symmetric, proxy, impact_spec)
 }
 
-fair_factor_chain_cpp <- function(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial = NULL, save_states = TRUE) {
-    .Call(`_FAIRR_fair_factor_chain_cpp`, Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states)
+fair_factor_chain_cpp <- function(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial = NULL, save_states = TRUE, proxy = NULL, impact_spec = NULL) {
+    .Call(`_FAIRR_fair_factor_chain_cpp`, Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec)
 }
 

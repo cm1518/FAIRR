@@ -1,0 +1,270 @@
+% From the repository root: Rscript --vanilla validation/proxy_fair/report.R
+% Then compile in this directory: tectonic proxy_fair.tex
+\documentclass[aspectratio=169,11pt,usepdftitle=false]{beamer}
+\usepackage{lmodern,booktabs,listings}
+\usefonttheme{professionalfonts}
+\definecolor{ink}{HTML}{11343C}
+\definecolor{teal}{HTML}{00796F}
+\definecolor{rust}{HTML}{A64F32}
+\definecolor{muted}{HTML}{496369}
+\definecolor{mist}{HTML}{EFF5F3}
+\definecolor{lightteal}{HTML}{91D6C7}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{footline}{fg=muted}
+\setbeamercolor{codebox}{bg=mist,fg=ink}
+\setbeamercolor{cover}{fg=white,bg=ink}
+\setbeamersize{text margin left=.82cm,text margin right=.82cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vspace{.30cm}\nointerlineskip
+  {\fontsize{8}{10}\selectfont\color{teal}\bfseries\insertsectionhead\par}
+  \vspace{.12cm}{\rmfamily\fontsize{19}{21}\selectfont\insertframetitle\par}
+  \vspace{.09cm}}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace{.82cm}{\fontsize{7.4}{9}\selectfont\color{muted}FAIRR\enspace$\cdot$\enspace Noisy measurements of shocks}
+  \hfill{\color{muted}\fontsize{7.4}{9}\selectfont\insertframenumber}\hspace{.82cm}}\vspace{.2cm}}
+\hypersetup{pdftitle={Can noisy proxies reveal asymmetric responses?},
+ pdfsubject={Joint estimation of scalar and factor FAIR models and Monte Carlo evidence},
+ pdfdisplaydoctitle=true,colorlinks=false}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+\lstset{basicstyle=\ttfamily\footnotesize\color{ink},columns=fullflexible,keepspaces=true,
+ showstringspaces=false,upquote=true,aboveskip=0pt,belowskip=0pt}
+\newcommand{\lead}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\subnote}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\jump}[2]{\hyperlink{#1}{\textcolor{teal}{\footnotesize #2\,\(\rightarrow\)}}}
+\newcommand{\citeurl}[2]{\href{#1}{\textcolor{teal}{#2}}}
+\input{results.tex}
+\begin{document}
+
+{
+\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain]
+\vspace{.30cm}
+{\color{lightteal}\bfseries FAIRR\quad/\quad External instruments}\par
+\vspace{.65cm}
+{\color{white}\rmfamily\fontsize{29}{32}\selectfont Can noisy proxies reveal\\asymmetric responses?\par}
+\vspace{.45cm}
+{\color{white}\large Scalar and factor moving averages with a latent target shock}\par
+\vspace{.72cm}
+{\color{lightteal}\small Package update \enspace$\cdot$\enspace December 2026}
+\end{frame}
+}
+
+\section{The structural shock}
+\begin{frame}[label=measure]{How reliable is a reading of the shock?}
+A positive market surprise can accompany a negative policy innovation. Let $s_t\sim N(0,1)$ be the underlying shock. Proxy $j$ measures it as
+\[
+ m_{jt}=\mu_j+\kappa_j s_t+\nu_{jt},\qquad
+ \nu_{jt}\sim N(0,\tau_j^2),\qquad
+ \rho_j=\frac{\kappa_j^2}{\kappa_j^2+\tau_j^2}.
+\]
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\linewidth}
+\lead{Units and orientation}\par\smallskip
+\small A unit shock is one structural standard deviation. Supply the direction of each loading from the way its reading is constructed.
+\end{column}
+\begin{column}{.49\linewidth}
+\lead{Reliability and exclusions}\par\smallskip
+\small Each reading has a constant signal share $\rho_j$. Fix it or estimate it under a Beta prior. Assume independent measurement errors across readings, dates and structural shocks.
+\end{column}
+\end{columns}
+\vspace{.19cm}
+\subnote{A single proxy's variance identifies total variation. Separating signal and noise requires additional information. \citeurl{https://doi.org/10.1257/mac.20170294}{Caldara and Herbst.}}
+\end{frame}
+
+\begin{frame}[label=slope]{The linear proxy moment averages the two slopes}
+At horizon $h$, let $\psi_h^+$ and $\psi_h^-$ be the slopes on $\max(s_t,0)$ and $\min(s_t,0)$. Under a $-1$ intervention the response is $-\psi_h^-$.
+\[
+ A_h=\tfrac12(\psi_h^++\psi_h^-),\qquad
+ D_h=\tfrac12(\psi_h^+-\psi_h^-).
+\]
+\small Up to a constant, the shock contributes $A_h s_t+D_h(|s_t|-E|s_t|)$ to $y_{t+h}$. With a classical proxy and independent other shocks,
+\[
+ \operatorname{Cov}(m_{jt},y_{t+h})=\kappa_j A_h.
+\]
+The slope pairs $(1,1)$ and $(2,0)$ produce exactly the same covariance. Their sign differences are zero and two, respectively.\hfill\jump{cross}{A second moment for the sign difference}
+\end{frame}
+
+\begin{frame}[label=models]{One shock drives a scalar outcome or a panel}
+\small
+\lead{One outcome}\par
+For $s^+=\max(s,0)$ and $s^-=\min(s,0)$, the conditional mean includes
+\[
+  \sum_{h=0}^{H}\bigl[\psi_h^+s_{t-h}^+ +\psi_h^-s_{t-h}^-\bigr],\qquad
+  \psi_h^v=\sum_{k=1}^K a_{vk}\exp\!\left[-\tfrac12((h-b_{vk})/c_{vk})^2\right].
+\]
+The scalar estimator allows one or two Gaussian components per sign $v$. Height, peak timing and persistence can all differ across signs.
+\par\medskip
+\lead{Many outcomes}\par
+In $y_{it}=\alpha_i+\lambda_i'f_t+e_{it}$, each factor responds to the same target and to background innovations. The panel's signed slopes are $\lambda_i'g_h^+$ and $\lambda_i'g_h^-$. Anchor loadings set factor units. Recursive impacts distinguish the background innovations. Each sign-specific factor lag profile uses one Gaussian component.
+\par\smallskip\jump{sampler}{How the two samplers use the proxies}
+\end{frame}
+
+\section{Monte Carlo evidence}
+\begin{frame}[label=curves]{Two weak readings recover more of each response}
+\small Each simulated sample has 96 dates. The scalar outcome and the first of six panel series share the same true response to the target. The panel also responds to a background shock.
+\par\smallskip
+{\centering\includegraphics[width=.98\linewidth,height=.51\paperheight,keepaspectratio]{figures/irf_recovery.pdf}\par}
+\subnote{Lines average posterior mean responses to $+1$ and $-1$ shocks under asymmetric truth. Each reading has true reliability $0.25$.}
+\end{frame}
+
+\begin{frame}[label=detection]{Detecting asymmetry is harder in the panel}
+\small Detection means that the central 90\% posterior interval for $\Delta_2=\psi_2^+-\psi_2^-$ excludes zero. At horizon 2 the true contrast is zero under symmetry and approximately $0.79$ under asymmetry.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Scalar outcome}&\multicolumn{2}{c}{Panel anchor}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Shock information & Symmetric & Asymmetric & Symmetric & Asymmetric\\
+\midrule
+\PrimaryRows \\
+\bottomrule
+\end{tabular*}\end{center}
+\subnote{Entries give detections per tested dataset. Each pair of designs shares its underlying shocks and measurement errors.}\jump{design}{Design and comparisons}
+\end{frame}
+
+\begin{frame}[label=signs]{A second weak reading improves sign prediction}
+\small Each point compares predicted and realized positive shocks in one probability bin.
+\par\smallskip
+{\centering\includegraphics[width=.98\linewidth,height=.51\paperheight,keepaspectratio]{figures/sign_calibration.pdf}\par}
+\subnote{Mean Brier scores fall from \ScalarBrier{} for the scalar outcome and from \FactorBrier{} for the panel. Both fits estimate reliability. The diagonal indicates perfect calibration.}
+\end{frame}
+
+\section{An observable check on the sign contrast}
+\begin{frame}[label=cross]{Two independent readings isolate the sign difference}
+\small Center both readings and write $m_{jt}=\kappa_j s_t+\nu_{jt}$. For the same outcome and horizon as the response curve,
+\[
+ \frac{\operatorname{Cov}(m_{1t}m_{2t},y_{t+h})}
+      {\operatorname{Cov}(m_{1t},m_{2t})}
+  = \sqrt{2/\pi}\;\frac{\Delta_h}{2},\qquad \Delta_h=\psi_h^+-\psi_h^-.
+\]
+Both moments contain $\kappa_1\kappa_2$. Their ratio eliminates the unknown loadings. For a standard normal shock, $\operatorname{Cov}(s_t^2,|s_t|)=\sqrt{2/\pi}$.
+\par\medskip
+\lead{Economic assumptions}\par
+Both reading errors must be independent of the structural innovations, the outcome errors and each other. The two series must measure the same dated shock on representative overlap. Shared announcement news can invalidate this calculation.
+\end{frame}
+
+\begin{frame}[label=fieller]{Unbounded sets occur in \FiellerUnbounded{} of \FiellerTested{} scalar samples}
+\small Two weak readings have a population covariance of $0.25$ in these simulations. The table uses the horizon-2 contrast under asymmetric truth. A 95\% Fieller set allows for estimation error in both sample moments.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Outcome & Bounded sets & Sets covering truth & Median proxy covariance\\
+\midrule
+\FiellerRows \\
+\bottomrule
+\end{tabular*}\end{center}
+\subnote{Counts use tested datasets as the denominator and include unbounded sets in the coverage calculation. A weak denominator can produce two disjoint intervals or the entire real line. High coverage can coexist with little precision.}
+\end{frame}
+
+\section{Using FAIRR}
+\begin{frame}[fragile,label=usage]{Supply the same proxy specification to either estimator}
+\small With aligned readings \texttt{m1} and \texttt{m2}, the example estimates both reliability shares using uniform priors.
+\vspace{.15cm}
+\begin{beamercolorbox}[sep=.18cm]{codebox}
+\begin{lstlisting}
+z <- FAIRR::fair_proxy(cbind(m1, m2), reliability_prior = c(1, 1))
+one <- FAIRR::exofair(y, z, H = 5, K = 1, asym = TRUE)
+panel <- FAIRR::factorfair(Y, z, r = 1, anchors = "series01",
+                           H = 5, asym = TRUE)
+panel$proxy$shock                  # dated sign probabilities
+one$proxy$measurement              # reliability and noise scale
+panel$proxy$moment                 # two-reading moment check
+\end{lstlisting}
+\end{beamercolorbox}
+\vspace{.15cm}
+\small Use \texttt{reliability = 0.25} for a calibrated signal share. Supply \texttt{NA} for an unavailable reading. A recorded zero contributes to the likelihood. Numeric \texttt{Z} supplies an exactly observed shock.
+\end{frame}
+
+\begin{frame}[label=conclusion]{How much can we learn from a noisy shock series?}
+\small
+\lead{Reliability determines what a reading tells us}\par
+Classical measurement error permits an explicit probability for each historical sign. Separate error sources give two readings an additional moment for checking the sign contrast.
+\par\medskip
+\lead{Check how well the chains explore each response contrast}\par
+\StudyN{} of \AttemptsN{} attempted fits returned. With two weak proxies and estimated reliabilities, the horizon-2 contrast triggered a mixing flag in \textbf{\ScalarFlag} scalar fits and \textbf{\FactorFlag} panel fits under asymmetric truth.\par
+\smallskip
+A flag means split $\widehat R\geq1.01$, bulk or tail effective sample size below 400, or a nonfinite diagnostic for that contrast.
+\par\smallskip\jump{validation}{Sampler validation}\qquad\jump{sources}{Related literature}
+\end{frame}
+
+\appendix
+\section{Technical appendix}
+\begin{frame}[label=prior]{With one weak reading, the reliability prior matters}
+\small We refit the same eight asymmetric datasets under three priors on the reliability of a single reading. The true signal share is $\rho=0.25$ and the true signed-slope difference is $\Delta_2=0.79$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Scalar outcome}&\multicolumn{2}{c}{Panel anchor}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Prior for $\rho$ & $\rho$ & $\Delta_2$ & $\rho$ & $\Delta_2$\\
+\midrule
+\PriorRows \\
+\bottomrule
+\end{tabular*}\end{center}
+\subnote{Entries average posterior means across matched samples. The priors put their means at $0.25$, $0.50$ and $0.75$. The first and third have the same concentration.}
+\end{frame}
+
+\begin{frame}[label=sampler]{Every reading contributes to the same shock date}
+\small Conditional on the measurement parameters, a date's available readings add
+\[
+ \sum_j\kappa_j^2/\tau_j^2\quad\text{to the precision of }s_t,\qquad
+ \sum_j\kappa_j(m_{jt}-\mu_j)/\tau_j^2\quad\text{to its linear score}.
+\]
+\lead{Scalar FAIR}\par
+Stan samples the target path and curve parameters jointly. It reparameterizes the path using the Gaussian distribution conditional on the readings. The signed target at date $t$ enters each affected outcome through horizon $H$.
+\par\medskip
+\lead{Factor FAIR}\par
+The scalar conditional at a single date is Gaussian on each half-line. Integrating both branches gives its sign probability. The algorithm samples the signed innovation using measurements and panel residuals, and updates the loadings, curves and background innovations.
+\par\smallskip\jump{models}{Model equations}
+\end{frame}
+
+\begin{frame}[label=validation]{Can a sampler preserve the joint distribution?}
+\small A Geweke check starts from draws of parameters, latent shocks, proxies and outcomes from their joint model. With the data held fixed, posterior transitions should preserve the unconditional distribution across these paths.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule & Correctly dated readings & Deliberately mistimed readings\\
+\midrule
+ Scalar FAIR & \ScalarGW & \ScalarControl\\
+ Factor FAIR & \FactorGW & \FactorControl\\
+\bottomrule
+\end{tabular*}\end{center}
+\small Entries count rejected paired tests after Holm adjustment at 5\%. The scalar check recorded \ScalarGWDiv{} divergences in \ScalarGWSteps{} transitions under the fitted model. Separate numerical checks recover the sign conditional and the symmetric Gaussian posterior.
+\par\smallskip\jump{conclusion}{Interpret the study}
+\end{frame}
+
+\begin{frame}[label=design]{Matched datasets separate noise from sampling variation}
+\small
+\lead{Economic responses}\par
+The positive unit shock has a peak of $0.95$ at $h=2$. Under asymmetry the negative-side slope has height $0.50$ at $h=3.5$ in continuous horizon. Under symmetry the two signed slopes coincide. The fit estimates both sides on every dataset.
+\par\medskip
+\lead{Readings and samples}\par
+Each of 64 reporting seeds supplies one matched pair of 96-date datasets per outcome model, one scalar series or six measurements of one factor. All fits use $H=5$. Weak and strong readings have signal shares $0.25$ and $0.75$.
+\par\medskip
+\lead{Comparisons}\par
+The known-shock fit supplies the true target. The naive fit uses one reading as the target. Joint fits fix or estimate reliability. Two independent weak readings and one-reading prior sensitivity checks complete the design.
+\par\smallskip\jump{detection}{Detection counts}
+\end{frame}
+
+\begin{frame}[label=sources]{References}
+\small
+\citeurl{https://doi.org/10.1016/j.jmoneco.2018.04.013}{Barnichon and Matthes.}
+Functional Approximation of Impulse Responses. \emph{Journal of Monetary Economics}.\par\smallskip
+\citeurl{https://doi.org/10.1257/mac.20170294}{Caldara and Herbst.}
+Monetary Policy, Real Activity, and Credit Spreads. \emph{American Economic Journal: Macroeconomics}.\par\smallskip
+\citeurl{https://doi.org/10.1002/jae.70054}{Amir-Ahmadi, Matthes and Wang.}
+High-Frequency Instruments With Time-Varying Reliability. \emph{Journal of Applied Econometrics}.\par\smallskip
+\citeurl{https://doi.org/10.1080/07350015.2025.2539478}{Kolesár and Plagborg-Møller.}
+Dynamic Causal Effects in a Nonlinear World. \emph{Journal of Business \& Economic Statistics}.\par\smallskip
+\citeurl{https://doi.org/10.3982/QE2548}{Forni, Franconi, Gambetti and Sala.}
+Asymmetric Transmission of Oil Supply News. \emph{Quantitative Economics}.\par\smallskip
+\citeurl{https://doi.org/10.1198/016214504000001132}{Geweke.}
+Getting It Right. \emph{Journal of the American Statistical Association}.
+\par\smallskip\jump{conclusion}{Interpret the study}
+\end{frame}
+\end{document}

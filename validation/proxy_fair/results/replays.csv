@@ -1,0 +1,6 @@
+"example","family","reference","reference_md5","compared","tolerance","max_absolute_error","matched","installed_library_md5"
+"historical corrected scalar","exofair","worked_example_estimates.csv","881263ca9ed947b60147bf9192b1f341","both unit responses, h0-h12, means and 95% limits",1e-12,4.9960036108132e-16,TRUE,"8a649fc041c5445ad0020c068572946a"
+"historical corrected scalar","varfair","worked_example_estimates.csv","881263ca9ed947b60147bf9192b1f341","both unit responses, h0-h12, means and 95% limits",1e-12,4.9960036108132e-16,TRUE,"8a649fc041c5445ad0020c068572946a"
+"historical factor","factorfair","worked_example.rds","7d7f0db6a8f4e1eef8503d98ab309dd9","full posterior IRF summaries",1e-12,NA,TRUE,"8a649fc041c5445ad0020c068572946a"
+"asymmetric two estimated weak proxies","scalar","example-scalar.rds","966ca1f23855c138387610830dc97795","full posterior IRF, measurement, shock and diagnostic summaries",1e-10,NA,TRUE,"8a649fc041c5445ad0020c068572946a"
+"asymmetric two estimated weak proxies","factor","example-factor.rds","3d38c0c9d09835ec5a8ae9238feddb53","full posterior IRF, measurement, shock and diagnostic summaries",1e-10,NA,TRUE,"8a649fc041c5445ad0020c068572946a"

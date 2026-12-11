@@ -1,0 +1,13 @@
+\begin{frame}{Longer chains on the full-size pilot panel}
+\small Two weak readings measure one shock. True target impact is zero, and the true quarter-three slope contrast is 0.743.\par\medskip
+\centering\begin{tabular}{llrrrr}\toprule
+Truth & Fit & Sweeps (M) & Target impact & Lag-3 contrast & Cross-impact \\ \midrule
+recursive & legacy & 4.0 & 0.08 & 0.64 & 0.00 \\
+recursive & recursive & 2.4 & -0.16 & 0.63 & 0.00 \\
+recursive & dense & 2.4 & -0.17 & 0.66 & 0.16 \\
+dense & legacy & 2.4 & 0.09 & 0.71 & 0.00 \\
+dense & recursive & 2.4 & -0.15 & 0.65 & 0.00 \\
+dense & dense & 2.4 & -0.16 & 0.57 & 0.56 \\
+\bottomrule\end{tabular}\par\medskip\raggedright
+2 of six proxy fits and 6 of six observed-target fits passed all mixing checks. True cross-impact is zero under recursive truth and 0.48 under dense truth. All estimates use one matched dataset.
+\end{frame}

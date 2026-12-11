@@ -27,7 +27,7 @@ varfair(
 \arguments{
 \item{Y}{A finite univariate numeric outcome.}
 
-\item{Z}{A finite univariate numeric shock, aligned by date with Y.}
+\item{Z}{Finite observed series ordered first in the recursive VAR.}
 
 \item{X}{Optional finite numeric control matrix with one row per date.
 FAIR adjusts for an intercept and these controls. Without X, it adjusts

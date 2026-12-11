@@ -18,7 +18,8 @@ factorfair(
   thin = 1L,
   cores = 1L,
   seed = sample.int(.Machine$integer.max, 1L),
-  keep_draws = FALSE
+  keep_draws = FALSE,
+  impact = fair_impact()
 )
 }
 \arguments{
@@ -26,8 +27,10 @@ factorfair(
 columns. Distinct column names identify the returned responses. Supply
 stationary series in the desired measurement units.}
 
-\item{Z}{Finite numeric vector or one-column matrix, aligned with the rows
-of Y. A unit response is to one unit of this observed shock.}
+\item{Z}{Finite numeric vector or one-column matrix of observed shocks, or
+a \code{\link[=fair_proxy]{fair_proxy()}} object with one or two noisy measurements. Rows align with
+Y. With a proxy, unit responses refer to a one-standard-deviation latent
+target shock and the receiving shock label is \code{target}.}
 
 \item{r}{Positive integer number of factors and latent shocks.}
 
@@ -56,7 +59,14 @@ impulses in a common factor path. If FALSE, the slopes coincide.}
 integer seeds. The returned data record all seeds.}
 
 \item{keep_draws}{Return a list of posterior draws for each chain. In each
-array the draw index is last. Measured-series rows follow the input order.}
+array the draw index is last. Measured-series rows follow the input order.
+In proxy fits, raw \code{proxy_mean} and \code{proxy_omega} draws are in the reference
+units defined by \code{\link[=fair_proxy]{fair_proxy()}}. The \code{proxy$measurement} summary uses
+the original proxy units.}
+
+\item{impact}{A \code{\link[=fair_impact]{fair_impact()}} specification or its mode name. The default
+estimates separate target impacts and recursive background impacts.
+Use \code{"legacy"} to reproduce the earlier tied target impact.}
 }
 \value{
 A list. \code{irf$signed_slope} and \code{irf$unit_response} contain means
@@ -68,10 +78,24 @@ minus negative signed slopes. \code{factors}, \code{innovations}, \code{loadings
 \code{intercept}, and \code{variance} contain posterior means and pointwise 95
 percent intervals. \code{innovations$prob_positive} gives posterior sign
 probabilities on all T dates. \code{parameters} summarizes the factor response
-parameters. \code{diagnostics} contains rank-normalized split R-hat and bulk
+parameters. \code{parameters$impact} retains the background-only block.
+\code{impact$factor} and \code{impact$measured} summarize signed contemporaneous
+slopes for the target and all background shocks in factor and series
+units. With retained draws, \code{full_impact} and \code{measured_impact} include
+the draw axis last. The first shock label is \code{observed} for a supplied
+shock and \code{target} for proxy data. Symmetric impacts have one \code{shared}
+branch. \code{diagnostics$impact} records native proposal and numerical
+diagnostics per chain for separate-impact fits. In dense fits,
+\code{diagnostics$orientation} gives the negative determinant fraction and the
+number of orientation changes between consecutive retained draws per chain.
+\code{diagnostics} contains rank-normalized split R-hat and bulk
 and tail effective sample sizes, within-chain summaries, shape-proposal
 acceptance rates, and per-chain interweaving proposal counts and tuning.
 \code{data} identifies the likelihood rows, anchors and seeds.
+In proxy fits, \code{proxy} reports the target path on all dates, sign
+probabilities, measurement parameters in the original proxy units, and
+diagnostics for each target response contrast. With two readings,
+\code{proxy$moment} compares the fitted contrasts to cross-product moments.
 }
 \description{
 The measurement equation is Y = alpha + L F + e. The selected anchor rows
@@ -79,16 +103,19 @@ of L form the identity in the order supplied. Series-specific Gaussian
 measurement errors are independent. A signed observed shock and r
 independent standard normal latent innovations drive the factor histories.
 Latent positive and negative parts are centered by their known expectations.
-Latent impact matrices are lower triangular with positive diagonals.
-Their entries at positive horizons and the entire observed-shock response
-use a single Gaussian per factor, shock and sign.
+By default each shock has its own contemporaneous impact coefficient per
+factor and sign. Positive horizons use one Gaussian per factor, shock and
+sign. Background impacts are recursive by default. Dense background impacts
+with a unique inverse and the historical tied target impact are available
+through \code{\link[=fair_impact]{fair_impact()}}. R calls a custom C++ Gibbs--Metropolis sampler.
 }
 \details{
-All parameters use the supplied measurement units. The intercept
+Panel parameters use the supplied outcome units. The intercept
 has a zero-mean normal prior with standard deviation 5. Free loadings,
-Gaussian amplitudes, and free off-diagonal impacts have independent
-standard normal priors. Diagonal impacts have half-normal priors with
-scale one. Measurement variances have inverse-gamma priors with shape 3
+Gaussian amplitudes, and default free impacts have independent standard
+normal priors, restricted to the chosen support. Recursive background
+diagonals therefore have half-normal priors with scale one. Measurement
+variances have inverse-gamma priors with shape 3
 and scale 2. Centers have normal priors with mean H/2 and standard
 deviation max(1,H/3); log widths have normal priors with mean
 log(max(1,H/4)) and standard deviation 0.55.

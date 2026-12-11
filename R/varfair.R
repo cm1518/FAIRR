@@ -4,6 +4,7 @@
 #' selected by AIC. The FAIR likelihood conditions on the estimated shocks
 #' and on Gaussian prior centers estimated from the VAR response.
 #' @inheritParams exofair
+#' @param Z Finite observed series ordered first in the recursive VAR.
 #' @param X Optional finite numeric control matrix with one row per date.
 #'   FAIR adjusts for an intercept and these controls. Without X, it adjusts
 #'   for an intercept and a linear time trend.

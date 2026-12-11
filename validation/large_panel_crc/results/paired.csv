@@ -1,0 +1,15 @@
+"budget","design","method","comparison","metric","pairs","difference","paired_mcse","planned_pairs"
+"report","asymmetric","both","joint minus oracle","mse",52,0.0555318500291914,0.0134291033491913,52
+"report","asymmetric","both","joint minus oracle","detection",52,-0.346153846153846,0.0666173387526491,52
+"report","symmetric","both","joint minus oracle","mse",52,0.0690549772058747,0.017467345252084,52
+"report","symmetric","both","joint minus oracle","detection",52,-0.134615384615385,0.0615832227858564,52
+"report","both","oracle","asymmetric minus symmetric","detection",52,0.75,0.0665628905712983,52
+"report","both","two_weak_estimated","asymmetric minus symmetric","detection",52,0.538461538461538,0.079882731082144,52
+"report","asymmetric","two_weak_estimated","joint minus two readings only","mse",52,-0.116876287843757,0.00485003875550206,52
+"report","asymmetric","two_weak_estimated","joint minus two readings only","brier",52,-0.0203009299924091,0.00105808066251599,52
+"report","asymmetric","two_weak_estimated","joint minus two readings only","accuracy",52,0.035463585843814,0.00297125709738103,52
+"report","asymmetric","two_weak_estimated","joint minus two readings only","correlation",52,0.0896090827784774,0.00330560596446739,52
+"report","symmetric","two_weak_estimated","joint minus two readings only","mse",52,-0.123704811590237,0.00518446454131702,52
+"report","symmetric","two_weak_estimated","joint minus two readings only","brier",52,-0.025139206586671,0.00119051019603738,52
+"report","symmetric","two_weak_estimated","joint minus two readings only","accuracy",52,0.042629423808131,0.00356449632537923,52
+"report","symmetric","two_weak_estimated","joint minus two readings only","correlation",52,0.0945697672218505,0.00347073884627975,52

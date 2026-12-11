@@ -128,7 +128,7 @@ factor_mc_target_mixing <- function(fit, sample, contrast) {
 factor_mc_fit <- function(sample, config) {
   FAIRR::factorfair(Y=sample$Y,Z=sample$Z,r=2L,anchors=1:2,H=12L,K=1L,asym=TRUE,
                     chains=config$chains,iter=config$iter,warmup=config$warmup,thin=config$thin,
-                    seed=sample$fit_seed,cores=1L,keep_draws=TRUE)
+                    seed=sample$fit_seed,cores=1L,keep_draws=TRUE,impact="legacy")
 }
 
 factor_mc_run <- function(design, id, config, dir) {

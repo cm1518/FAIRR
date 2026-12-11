@@ -1,0 +1,306 @@
+% Compile from this folder: tectonic factor_identification.tex
+% TikZ diagrams are drawn below. The CRC reducer supplies an optional results frame.
+\documentclass[aspectratio=169,11pt,usepdftitle=false]{beamer}
+\usepackage{lmodern,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta}
+\usefonttheme{professionalfonts}
+\definecolor{ink}{HTML}{173840}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{rust}{HTML}{9F452A}
+\definecolor{muted}{HTML}{435E63}
+\definecolor{rulecol}{HTML}{CBDAD7}
+\definecolor{mist}{HTML}{EAF3F0}
+\definecolor{aqua}{HTML}{A5E4D4}
+\setbeamercolor{normal text}{bg=white,fg=ink}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{summary}{fg=ink,bg=mist}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.92cm,text margin right=.92cm}
+\setbeamertemplate{frametitle}{\vspace{.34cm}
+  {\small\bfseries\color{teal}\insertsectionhead\par}
+  \vspace{.09cm}{\rmfamily\fontsize{21}{24}\selectfont\insertframetitle\par}
+  \vspace{.08cm}}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hspace{.92cm}
+  \color{muted}\scriptsize FAIRR\enspace / \enspace Factor moving averages
+  \hfill\insertframenumber\hspace{.92cm}}\vspace{.19cm}}
+\newcommand{\lead}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\notehere}[1]{\par{\color{muted}\small #1\par}}
+\newcommand{\strip}[1]{\begin{beamercolorbox}[wd=\linewidth,sep=.16cm]{summary}\small #1\end{beamercolorbox}}
+\newcommand{\refurl}[2]{\href{#1}{\textcolor{teal}{\underline{#2}}}}
+\newcommand{\jump}[2]{\hyperlink{#1}{\textcolor{teal}{\footnotesize #2}}}
+\hypersetup{pdftitle={What can move on impact? Identification in factor FAIR},
+  pdfsubject={The factor model, posterior sampler, and priors on impact responses},
+  pdfdisplaydoctitle=true,colorlinks=false}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+\begin{document}
+
+{
+\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain]
+\noindent
+{\color{aqua}\sffamily\small\bfseries FAIRR \enspace/ \enspace Structural factor models\par}
+\vspace{.70cm}
+{\color{white}\rmfamily\fontsize{32}{35}\selectfont What can move on impact?\par}
+\vspace{.32cm}
+{\color{white}\Large Identification and posterior sampling in factor FAIR\par}
+\vspace{.90cm}
+{\color{aqua}When can a shock leave activity unchanged today\\and still move it next quarter?\par}
+\end{frame}
+}
+
+\section{The factor model}
+\begin{frame}{Anchors put the factors in economic units}
+Suppose we use an activity series and a price series as anchors. Each observed series measures a common component with error.
+\[
+\begin{pmatrix} y_{\mathrm{activity},t}\\ y_{\mathrm{prices},t}\\y_{i,t}\end{pmatrix}
+= \begin{pmatrix}\alpha_1\\\alpha_2\\\alpha_i\end{pmatrix}
++ \underbrace{\begin{pmatrix}1&0\\0&1\\\lambda_{i1}&\lambda_{i2}\end{pmatrix}}_{\text{rows of the loading matrix }\Lambda}
+\begin{pmatrix}f_{1t}\\ f_{2t}\end{pmatrix}
++ \begin{pmatrix}e_{1t}\\e_{2t}\\e_{it}\end{pmatrix}.
+\]
+The first factor is the common component of activity. A series with loading row $\lambda_i'=(0.8,0.5)$ inherits $0.8$ times the activity response plus $0.5$ times the price response at every horizon.
+\medskip
+\notehere{The user selects one ordered anchor per factor. The sampler estimates a separate error variance for each series and assumes independent Gaussian measurement errors.}
+\end{frame}
+
+\begin{frame}{A shock's sign selects its response curve}
+Let $z_t$ be the target shock and $u_t$ the vector of $r$ independent standard-normal background shocks. Split each shock into $x^+=\max(x,0)$ and $x^-=\min(x,0)$, component by component.
+\[
+ f_t=\sum_{h=0}^{H}\sum_{s\in\{+,-\}}
+ \left(\underbrace{g_h^s\,z_{t-h}^s}_{\text{target shock}}
+       +\underbrace{D_h^s\,\widetilde u_{t-h}^s}_{\text{background shocks}}\right).
+\]
+$g_h^s$ is a vector of responses across factors. Column $j$ of $D_h^s$ gives their slopes for background shock $j$. The code centers each background half-shock, $\widetilde u^s=u^s-E[u^s]$.
+\medskip
+\strip{A $+1$ target shock gives series $i$ the response $\lambda_i' g_h^+$. A $-1$ shock gives $-\lambda_i' g_h^-$. Setting \texttt{asym=FALSE} gives equal slopes and opposite unit responses.}
+\end{frame}
+
+\section{Impact and propagation}
+\begin{frame}[label=impact]{Which coefficients describe impact?}
+The factor impact matrix is $\big[\,g_0^s\mid D_0^s\,\big]$. The first column is the target.
+\medskip
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.05cm} >{\raggedright\arraybackslash}p{4.53cm}@{}}
+\toprule
+& \textbf{Impact, $h=0$} & \textbf{Later, $h=1,\ldots,H$}\\
+\midrule
+\textbf{Target} & Separate slope $g_0^s$ for each factor & One Gaussian per factor and sign\\
+\textbf{Background} & Separate matrix $D_0^s$, recursive or dense & One Gaussian per factor, shock, and sign\\
+\bottomrule
+\end{tabular}
+\end{center}\vspace{.06cm}
+Each lag profile is $G(h)=a\exp[-(h-b)^2/(2c^2)]$. The amplitude $a$, center $b$, and width $c>0$ determine its profile.
+\medskip
+\notehere{Barnichon and Matthes separate impact from the FAIR curves at positive lags. \refurl{https://cm1518.github.io/files/asymMP.pdf\#page=5}{JME (2018), sections 2.1 and 4.1}}
+\end{frame}
+
+\begin{frame}{Can a zero today allow a hump tomorrow?}
+Both plots show the response of one factor to a $+1$ shock, with its impact fixed at zero.
+\newcommand{\axes}{%
+  \draw[rulecol] (0,1)--(6.35,1);
+  \draw[muted,thin] (0,-.09)--(0,1.2) (0,0)--(6.35,0);
+  \foreach \x in {0,1,2,3,4,5,6}{\draw[muted] (\x,0)--(\x,-.045);
+    \node[below,font=\scriptsize,text=muted] at (\x,-.06){\x};}
+  \node[left,font=\scriptsize,text=muted] at (0,1){1};
+  \node[left,font=\scriptsize,text=muted] at (0,0){0};
+  \node[font=\scriptsize,text=muted] at (3,-.63){Quarters after shock};}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\centering
+\lead{Legacy target curve}\par\medskip
+\begin{tikzpicture}[x=.79cm,y=1.32cm]
+  \axes
+  \draw[rust,thick] (0,0)--(6,0);
+  \foreach \x in {0,...,6}{\fill[rust] (\x,0) circle (2pt);}
+\end{tikzpicture}\par
+\raggedright\small The exponential is strictly positive. $G(0)=0$ forces $a=0$, so the whole branch vanishes.
+\column{.48\textwidth}\centering
+\lead{Separate impact (default)}\par\medskip
+\begin{tikzpicture}[x=.79cm,y=1.32cm]
+  \axes
+  \fill[rust] (0,0) circle (2.5pt);
+  \draw[teal,thick] plot[domain=1:6,samples=60] (\x,{exp(-.5*(\x-2)*(\x-2))});
+  \foreach \x in {1,...,6}{\fill[teal] (\x,{exp(-.5*(\x-2)*(\x-2))}) circle (2pt);}
+\end{tikzpicture}\par
+\raggedright\small Fix impact at zero. A unit-amplitude lag curve can still peak in quarter 2. The points are illustrative.
+\end{columns}
+\end{frame}
+
+\section{Identification}
+\begin{frame}{Recursive order sets the background impact zeros}
+Order activity first and prices second. Consider this positive-branch background matrix.
+\[
+\begin{array}{c@{\quad}c}
+ &\begin{array}{cc}\scriptstyle\text{shock 1}&\scriptstyle\text{shock 2}\end{array}\\[-.25em]
+ \begin{array}{r}\text{activity}\\\text{prices}\end{array} &
+ \left(\begin{array}{rr} 0.6 & \textcolor{rust}{0}\\ -0.2 & 0.4\end{array}\right)
+\end{array}
+\]
+A $+1$ innovation to shock 2 moves prices by $0.4$ on impact. Activity responds only at later horizons, if at all. The mixed series responds immediately by $0.8(0)+0.5(0.4)=0.2$.
+\medskip
+\strip{The default prior has positive half-normal own impacts and standard-normal entries below the diagonal. Named restrictions fix entries or constrain signs. Dense mode frees the upper triangle.}
+\end{frame}
+
+\begin{frame}{One or two readings measure the same shock}
+An observed target enters in its supplied units. With an instrument, the target $z_t$ is standard normal. In standardized reading units,
+\[
+ m_{jt}=\eta_j\sqrt{\rho_j}\,z_t+\sqrt{1-\rho_j}\,v_{jt}.
+\]
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\lead{What the analyst specifies}\par\smallskip
+One or two readings of the same shock. Set the loading direction $\eta_j$ to $+1$ or $-1$. Fix the signal share $\rho_j$ or assign it a Beta prior.
+\column{.48\textwidth}\lead{What does the identifying work?}\par\smallskip
+The reading errors $v_{jt}$ are independent standard normals, independent of the structural shocks and panel errors. Only the target loads on a reading.
+\end{columns}
+\medskip
+\notehere{The reading correlation $\eta_1\eta_2\sqrt{\rho_1\rho_2}$ identifies the product of reliabilities. Learning the individual shares draws on the panel or external calibration and can be sensitive to priors.}
+\end{frame}
+
+\section{The posterior sampler}
+\begin{frame}[label=sampler]{What happens in one posterior sweep?}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{10.3cm}@{}}
+\lead{Fit the panel} &
+Regress each series on the current factors. Draw its loadings, intercept, and variance, keeping the anchor loadings fixed. Update proxy calibration if readings are present.\\[.20cm]
+\lead{Draw each shock} &
+Which sign better fits the observations at the dates this shock affects? Draw its sign and magnitude. A target reading adds evidence at its date.\\[.20cm]
+\lead{Update responses} &
+Draw amplitudes and free impact slopes by conditional Gaussian regression. Impose the specified signs and determinant support. Use Metropolis updates for centers and log widths.\\[.20cm]
+\lead{Update jointly} &
+Propose new responses while holding the factor history fixed. Reconstruct the innovations consistent with that history and accept or reject the move.\\
+\end{tabular}
+\medskip
+\notehere{Responses and shocks imply a factor history at every draw. \jump{conditional}{Shock conditional in the appendix $\rightarrow$}}
+\end{frame}
+
+\begin{frame}{Recovering shocks in recursive order}
+Hold the target path and earlier shocks fixed. At a date $t$, subtract their contributions and account for the background centering constants. The two factor remainders $w_1,w_2$ then satisfy
+\[
+ w_1=D_{0,11}^{s_1}u_{1t},\qquad
+ w_2=D_{0,21}^{s_1}u_{1t}+D_{0,22}^{s_2}u_{2t},
+ \qquad s_j=\operatorname{sign}(u_{jt}).
+\]
+\lead{Recover shock 1.} Its diagonal slope is positive on both branches. The sign of $w_1$ tells us which slope to use. Divide to obtain $u_{1t}$.\par\medskip
+\lead{Recover shock 2.} Subtract shock 1's contribution from $w_2$. The remaining sign selects the second diagonal slope.\par\medskip
+\notehere{The sampler uses this triangular calculation when proposing new coefficients at a fixed factor path. Barnichon and Matthes derive recursive sign recovery in their \refurl{https://cm1518.github.io/files/FAIR_OnlineAppendix.pdf\#page=7}{online appendix, section 4.1}.}
+\end{frame}
+
+\begin{frame}{Dense impacts can also pin down a unique shock vector}
+For each combination of shock signs $s$, build $M_s$ from the corresponding background columns. All determinants must be nonzero and share a sign. For example,
+\[
+ D_0^+=\begin{pmatrix}1&.30\\-.4&.90\end{pmatrix},\quad
+ D_0^-=\begin{pmatrix}.70&.15\\-.2&1.30\end{pmatrix}.
+\]
+The four determinants are $1.02$, $0.69$, $1.36$, and $0.94$. If the factor remainder is $(.725,-.970)'$, only the $(+,-)$ branch gives a sign-consistent solution, $u_t=(.8,-.5)'$. Its log Jacobian contribution to the density is $-\log(1.36)$.
+\medskip
+\strip{With one switching column, this is Barnichon and Matthes's two-determinant test. With several switching columns, both pure-sign matrices can pass while a mixed matrix fails. At most $2^r$ branches need checking.}
+\end{frame}
+
+\begin{frame}{What does recovering the signs tell us?}
+\lead{The calculation conditions on a draw.}\par\smallskip
+Given the factors, target path, parameters and presample innovations, each date has one background shock vector. Subtract the target contribution before inverting the square background matrix.\par\medskip
+\lead{Measurement error leaves uncertainty.}\par\smallskip
+Noisy anchors leave uncertainty about factors. A proxy adds uncertainty about the target itself. The stored sign probabilities average over these draws.\par\medskip
+\lead{Economic labels require identifying choices.}\par\smallskip
+An impact exclusion, a sign pattern, or an informative prior can give a dense column its economic interpretation.\par\medskip
+\notehere{\refurl{https://cm1518.github.io/files/FAIR_OnlineAppendix.pdf\#page=10}{Barnichon and Matthes, online appendix, Proposition 2}
+\enspace$\cdot$\enspace \refurl{https://www.sciencedirect.com/science/article/pii/0024379572900195}{Murty (1972), P-matrix criterion}}
+\end{frame}
+
+\section{Specifying a prior on impact}
+\begin{frame}{A timing restriction and a belief about asymmetry}
+Assign a joint Gaussian distribution to the free slopes in $[\,g_0^s\mid D_0^s\,]$, in anchor units. Restrict its support to the specified signs and invertible sign-dependent background maps.
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\lead{An exact timing restriction}\par\smallskip
+Set $g_{0,1}^+=g_{0,1}^-=0$ if activity cannot respond within the quarter. The activity response can peak later under either sign.
+\column{.48\textwidth}\lead{Similar price impact slopes}\par\smallskip
+Give the two price slopes unit marginal variances and covariance $0.8$. Before truncation, the variance of their difference is $1+1-2(0.8)=0.4$.
+\end{columns}
+\medskip
+\strip{For a nonanchor $i$, the impact is $\lambda_i'g_0^s$ in each draw. A belief stated directly in that series' units generally involves both the loadings and the factor impacts.}
+\end{frame}
+
+\begin{frame}[fragile]{How to specify a delayed activity response}
+\small
+\begin{verbatim}
+id <- FAIRR::fair_impact("dense",
+  fixed = c("factor1:target:positive" = 0, "factor1:target:negative" = 0),
+  sign  = c("factor1:latent1:positive" = 1, "factor1:latent1:negative" = 1))
+fit <- FAIRR::factorfair(Y, Z, r = 2, anchors = c("activity","prices"),
+                         H = 8, impact = id)
+fit$impact$factor$mean["factor1", "observed", "positive"]
+fit$irf$unit_response$mean["activity", "observed", "negative", "3"]
+\end{verbatim}
+\medskip
+Replace \texttt{Z} with a \texttt{fair\_proxy()} object for a noisy reading; the output target is then named \texttt{"target"}. Supply named \texttt{mean} and \texttt{covariance} to change the Gaussian prior.\par\medskip
+\strip{The factor sampler uses C++ through Rcpp. Additional prior families would require a new C++ coefficient update and matching prior ratios in the joint moves. The scalar FAIR estimators use Stan.}
+\end{frame}
+
+\section{Numerical evidence}
+\begin{frame}{Does the update preserve the joint distribution?}
+\small
+For each path, draw parameters from a correlated, restricted impact prior, generate a panel independently, and make four posterior sweeps. Compare paired moments before and after updating.\par\medskip
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Independent paths & Rejections at 5\%\\\midrule
+Correct kernel, eight specifications & $8\times1{,}024$ & $0/208$\\
+Reversed observed-shock dates, one specification & $384$ & $9/25$\\\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+The specifications cross recursive or dense impacts, shared or asymmetric slopes, and observed or proxied targets. The moments include cross-products between impacts. The tests adjust for multiple comparisons within each group using Holm's procedure.\par\medskip
+\notehere{These short transitions test posterior invariance. Recovery and long-chain mixing on FRED-QD-sized panels are separate Monte Carlo questions.}
+\end{frame}
+
+\IfFileExists{../../impact_recovery/long/slides.tex}{\input{../../impact_recovery/long/slides.tex}}{}
+\IfFileExists{../../../impact_crc/selected_pilot/slides.tex}
+  {\input{../../../impact_crc/selected_pilot/slides.tex}}
+  {\IfFileExists{../../../impact_crc/pilot_results/slides.tex}{\input{../../../impact_crc/pilot_results/slides.tex}}{}}
+\IfFileExists{../../../impact_crc/results/slides.tex}{\input{../../../impact_crc/results/slides.tex}}{%
+\IfFileExists{../../../impact_crc/interim_results/slides.tex}{\input{../../../impact_crc/interim_results/slides.tex}}{%
+\begin{frame}{Can 245 series distinguish impact from propagation?}
+The CRC production run compares three estimators on 23 matched draws of a balanced panel over 271 quarters. The activity response to the target is zero on impact and peaks later. A second design lets background shock 2 move activity immediately.\par\medskip
+\begin{tabular}{@{}ll@{}}\toprule
+Generating impact matrices & Recursive or dense backgrounds\\
+Estimator & Legacy, free recursive or free dense\\
+Target information & Observed or two noisy readings\\\bottomrule
+\end{tabular}\par\medskip
+\notehere{The pilot timings allowed 276 production fits within the 72-hour window. Each replication shares its innovations and measurement errors across all 12 fits.}
+\end{frame}}}
+
+\appendix
+\section{Appendix}
+\begin{frame}[label=conditional]{One shock, two truncated normals}
+\small
+Set one unknown innovation at date $t$ to zero and call the resulting panel residual at $t+h$ $r_h$. Let $v_h^s$ be its measured-series slope on branch $s$, and let $V$ be the diagonal panel-error covariance. The Gaussian shock prior and affected observations give
+\[
+ A_s=1+\sum_h(v_h^s)'V^{-1}v_h^s,\qquad
+ b_s=\sum_h(v_h^s)'V^{-1}r_h .
+\]
+Within a branch, draw from $N(b_s/A_s,\,1/A_s)$ restricted to its half-line. To choose the branch first, compare its integrated probability
+\[
+ \Pr(s\mid\text{rest})\ \propto\
+ A_s^{-1/2}\exp\!\big(b_s^2/(2A_s)\big)\,
+ \Phi\!\big(s\,b_s/\sqrt{A_s}\big),\qquad s\in\{-1,+1\}.
+\]
+If the innovation is a proxied target, each available reading contributes its precision and linear term before the two branches are compared.
+\par\medskip\jump{sampler}{$\leftarrow$ Return to the sampler}
+\end{frame}
+
+\begin{frame}{Sources and implementation}
+\lead{FAIR and short-run identification}\par\smallskip
+Régis Barnichon and Christian Matthes (2018), \emph{Functional Approximation of Impulse Responses}, Journal of Monetary Economics 99, 41--55.
+\par\smallskip
+\refurl{https://cm1518.github.io/files/asymMP.pdf\#page=5}{2.1 Impact and lags}\enspace$\cdot$\enspace
+\refurl{https://cm1518.github.io/files/asymMP.pdf\#page=11}{2.5 Short-run restrictions}\enspace$\cdot$\enspace
+\refurl{https://cm1518.github.io/files/asymMP.pdf\#page=18}{4.1 Asymmetry}\par\medskip
+\lead{In this repository}\par\smallskip
+\texttt{R/factorfair.R} defines the factor interface and assembles series responses.
+\texttt{src/factorfair.cpp} implements the shock and parameter updates. \texttt{src/factorimpact.h} implements the dense inverse.
+\texttt{R/fair-impact.R} and \texttt{R/fair-proxy.R} define the prior and the readings.\par\medskip
+\texttt{inst/stan/FAIRjoint.stan} and \texttt{inst/stan/FAIRproxy.stan} specify the scalar observed-shock and proxy models.
+\end{frame}
+\end{document}

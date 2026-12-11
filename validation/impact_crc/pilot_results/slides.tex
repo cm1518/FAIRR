@@ -1,0 +1,15 @@
+\begin{frame}{One full-size calibration dataset}
+Two noisy readings of one target shock; 245 series, 271 quarters and four chains of 120,000 sweeps.\par\medskip
+\centering\small\begin{tabular}{llrrrr}\hline
+Truth & Fit & Target $h=0$ & Gap $h=3$ & Cross $h=0$ & $\widehat R_{h=3}$ \\
+\hline
+recursive & legacy & 0.10 & 0.64 & 0.00 & 1.081 \\
+recursive & recursive & -0.13 & 0.55 & 0.00 & 1.104 \\
+recursive & dense & -0.18 & 0.54 & 0.08 & 1.264 \\
+dense & legacy & 0.12 & 0.70 & 0.00 & 1.089 \\
+dense & recursive & -0.11 & 0.63 & 0.00 & 1.169 \\
+dense & dense & -0.16 & 0.57 & 0.56 & 1.137 \\
+\hline\end{tabular}\par\medskip\raggedright\footnotesize
+Entries are posterior means. True target impact is zero, the true lag-three sign contrast is 0.74, and true cross-impact is 0 or 0.48.\par
+0 of six proxy fits passed all prespecified diagnostics at this tier. A single realization cannot estimate repeated-sample coverage.
+\end{frame}
