@@ -19,7 +19,9 @@ factorfair(
   cores = 1L,
   seed = sample.int(.Machine$integer.max, 1L),
   keep_draws = FALSE,
-  impact = fair_impact()
+  impact = fair_impact(),
+  shock_update = c("current", "joint"),
+  parameter_update = c("current", "joint")
 )
 }
 \arguments{
@@ -67,6 +69,15 @@ the original proxy units.}
 \item{impact}{A \code{\link[=fair_impact]{fair_impact()}} specification or its mode name. The default
 estimates separate target impacts and recursive background impacts.
 Use \code{"legacy"} to reproduce the earlier tied target impact.}
+
+\item{shock_update}{With \code{"current"} draw one shock at a time. With
+\code{"joint"} draw all latent histories together in the symmetric model.
+In the asymmetric model add Metropolis updates over consecutive dates
+that allow sign changes. A proxied target belongs to the latent histories.}
+
+\item{parameter_update}{With \code{"joint"} add one proposal per receiving
+factor and shock for curve centers, widths, amplitudes and free impacts
+across signs. The default \code{"current"} keeps the original sweep.}
 }
 \value{
 A list. \code{irf$signed_slope} and \code{irf$unit_response} contain means
@@ -91,7 +102,11 @@ number of orientation changes between consecutive retained draws per chain.
 \code{diagnostics} contains rank-normalized split R-hat and bulk
 and tail effective sample sizes, within-chain summaries, shape-proposal
 acceptance rates, and per-chain interweaving proposal counts and tuning.
-\code{data} identifies the likelihood rows, anchors and seeds.
+When enabled, \code{diagnostics$shock_blocks} records joint draws or window
+proposals and sign changes. \code{diagnostics$parameter_blocks} records
+joint proposal counts, rejection reasons and tuning by factor and shock.
+Both count all post-warmup sweeps before thinning, separately per chain.
+\code{data} identifies the likelihood rows, anchors, seeds and update methods.
 In proxy fits, \code{proxy} reports the target path on all dates, sign
 probabilities, measurement parameters in the original proxy units, and
 diagnostics for each target response contrast. With two readings,
@@ -119,4 +134,9 @@ variances have inverse-gamma priors with shape 3
 and scale 2. Centers have normal priors with mean H/2 and standard
 deviation max(1,H/3); log widths have normal priors with mean
 log(max(1,H/4)) and standard deviation 0.55.
+
+The two updates can be enabled independently. Both retain the specified
+priors and restrictions. The joint parameter proposal adapts during warmup.
+Assess efficiency using effective sample sizes per second for the
+responses of interest. Both defaults preserve the original random draws.
 }

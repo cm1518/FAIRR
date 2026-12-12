@@ -58,9 +58,26 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// fair_factor_joint_check_cpp
+Rcpp::List fair_factor_joint_check_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::List state, bool symmetric, Rcpp::List request, Rcpp::Nullable<Rcpp::List> proxy, Rcpp::Nullable<Rcpp::List> impact_spec);
+RcppExport SEXP _FAIRR_fair_factor_joint_check_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP stateSEXP, SEXP symmetricSEXP, SEXP requestSEXP, SEXP proxySEXP, SEXP impact_specSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Y(YSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type Zlags(ZlagsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type state(stateSEXP);
+    Rcpp::traits::input_parameter< bool >::type symmetric(symmetricSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type request(requestSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::List> >::type proxy(proxySEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::List> >::type impact_spec(impact_specSEXP);
+    rcpp_result_gen = Rcpp::wrap(fair_factor_joint_check_cpp(Y, Zlags, state, symmetric, request, proxy, impact_spec));
+    return rcpp_result_gen;
+END_RCPP
+}
 // fair_factor_chain_cpp
-Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::NumericMatrix Linit, int H, int iter, int warmup, int thin, bool symmetric, Rcpp::Nullable<Rcpp::List> initial, bool save_states, Rcpp::Nullable<Rcpp::List> proxy, Rcpp::Nullable<Rcpp::List> impact_spec);
-RcppExport SEXP _FAIRR_fair_factor_chain_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP LinitSEXP, SEXP HSEXP, SEXP iterSEXP, SEXP warmupSEXP, SEXP thinSEXP, SEXP symmetricSEXP, SEXP initialSEXP, SEXP save_statesSEXP, SEXP proxySEXP, SEXP impact_specSEXP) {
+Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::NumericMatrix Linit, int H, int iter, int warmup, int thin, bool symmetric, Rcpp::Nullable<Rcpp::List> initial, bool save_states, Rcpp::Nullable<Rcpp::List> proxy, Rcpp::Nullable<Rcpp::List> impact_spec, bool joint_shock, bool joint_parameter);
+RcppExport SEXP _FAIRR_fair_factor_chain_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP LinitSEXP, SEXP HSEXP, SEXP iterSEXP, SEXP warmupSEXP, SEXP thinSEXP, SEXP symmetricSEXP, SEXP initialSEXP, SEXP save_statesSEXP, SEXP proxySEXP, SEXP impact_specSEXP, SEXP joint_shockSEXP, SEXP joint_parameterSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -76,7 +93,9 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< bool >::type save_states(save_statesSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::List> >::type proxy(proxySEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::List> >::type impact_spec(impact_specSEXP);
-    rcpp_result_gen = Rcpp::wrap(fair_factor_chain_cpp(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec));
+    Rcpp::traits::input_parameter< bool >::type joint_shock(joint_shockSEXP);
+    Rcpp::traits::input_parameter< bool >::type joint_parameter(joint_parameterSEXP);
+    rcpp_result_gen = Rcpp::wrap(fair_factor_chain_cpp(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec, joint_shock, joint_parameter));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -88,7 +107,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_FAIRR_fair_factor_site_cpp", (DL_FUNC) &_FAIRR_fair_factor_site_cpp, 2},
     {"_FAIRR_fair_factor_conditional_cpp", (DL_FUNC) &_FAIRR_fair_factor_conditional_cpp, 8},
     {"_FAIRR_fair_factor_invert_cpp", (DL_FUNC) &_FAIRR_fair_factor_invert_cpp, 7},
-    {"_FAIRR_fair_factor_chain_cpp", (DL_FUNC) &_FAIRR_fair_factor_chain_cpp, 12},
+    {"_FAIRR_fair_factor_joint_check_cpp", (DL_FUNC) &_FAIRR_fair_factor_joint_check_cpp, 7},
+    {"_FAIRR_fair_factor_chain_cpp", (DL_FUNC) &_FAIRR_fair_factor_chain_cpp, 14},
     {"_rcpp_module_boot_stan_fit4FAIRjoint_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4FAIRjoint_mod, 0},
     {"_rcpp_module_boot_stan_fit4FAIRproxy_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4FAIRproxy_mod, 0},
     {NULL, NULL, 0}

@@ -57,6 +57,16 @@ fit$diagnostics$impact       # proposal and numerical diagnostics by chain
 
 The impact prior accepts exact values, sign restrictions and a named joint Gaussian covariance on the free entries. Dense asymmetric draws require a common nonzero determinant sign across all combinations of background columns. This recovers a unique background shock vector conditional on the factors, target, presample shocks and parameters. The analyst supplies the economic labels. With noisy readings, the target sign has a posterior probability at each date. The factor sampler runs in C++ through Rcpp. The scalar estimators use Stan. [Identification and sampler slides](validation/factor_fair/slides/identification/factor_identification.pdf) · [Impact prior reference](man/fair_impact.Rd)
 
+### Which factor sampler should I run?
+
+**For an observed shock, start with `parameter_update = "joint"` and `shock_update = "current"`.** This proposes free impacts and lag curves together and draws shocks one at a time. Both options default to `"current"`. To try joint shock draws, set `shock_update = "joint"`. This draws the whole Gaussian history under symmetry and adds proposals that can change several shock signs under asymmetry.
+
+In [68 local Monte Carlo fits](validation/factor_fair/joint_sampler/README.md#choosing-an-update), joint parameters alone raised the median bulk effective sample size (ESS) of the lag-three response from 359 to 840 across three small symmetric panels with an observed shock. In one longer asymmetric example, bulk ESS per second rose by 14%.
+
+With weak instruments or a large panel, check convergence for each response you plan to report. **None of the 16 simulated FRED-QD-sized fits** passed the lag-three checks at 16,000 sweeps per chain. [Results by sampler and panel size](validation/factor_fair/joint_sampler/benchmark.md)
+
+### Related Monte Carlo studies
+
 A matched one-factor experiment isolates the change in the target impact, with a true zero response on impact and a peak three quarters later. [Recovery estimates, mixing and Monte Carlo errors](validation/factor_fair/impact_recovery/README.md)
 
 The current large-panel comparison fits the legacy, free recursive, and free dense models to the same simulated 245 indicators over 271 quarters. The earlier studies used `impact = "legacy"`, which evaluates the target’s lag curve at zero. Those simulations required long chains and mixing varied by response. [Free-impact CRC comparison](validation/impact_crc/README.md) · [Earlier large-panel CRC study](validation/large_panel_crc/README.md) · [Earlier factor results and slides](validation/factor_fair/README.md)

@@ -164,5 +164,16 @@ for (i in seq_len(n)) {
   check(paste0("smoothed_mean_t",i),smoothed_u[k],smoother[[i]]$m)
   check(paste0("smoothed_cov_t",i),post_cov[k,k],smoother[[i]]$P)
 }
+# The banded solver uses date-major coordinates. Returning its u matrix
+# restores the innovation-major ordering of the smoother reference above.
+oracle <- getFromNamespace("fair_factor_joint_check_cpp", "FAIRR")
+get_path <- function(z) oracle(Y,Z,st,TRUE,list(block="shock",first=1L,dates=Traw,
+                                               normal=z,log_uniform=-1))$state$u
+mu0 <- get_path(numeric(r*Traw))
+directions <- diag(r*Traw)
+root <- vapply(seq_len(r*Traw), function(i) as.numeric(get_path(directions[,i])-mu0),
+               numeric(r*Traw))
+check("joint_smoother_mean",as.numeric(mu0),smoothed_u,1e-10)
+check("joint_smoother_cov",tcrossprod(root),post_cov,1e-10)
 out <- Sys.getenv("FAIR_FACTOR_CHECKS_OUT")
 if (nzchar(out)) write.csv(data.frame(test=names(errors),max_abs_difference=unname(errors)),out,row.names=FALSE)

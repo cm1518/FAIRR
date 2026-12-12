@@ -6,6 +6,12 @@
 
 The current sampler gives every target and background shock a separate impact on each factor. The analyst can fix an impact at zero while estimating a delayed response with a FAIR curve. The methods deck works through background sign recovery, priors on impact, and the distinction between observed and proxied targets. [Identification and sampler slides (PDF)](slides/identification/factor_identification.pdf) · [Editable Beamer source](slides/identification/factor_identification.tex) · [New FRED-QD-sized comparison](../impact_crc/README.md)
 
+## Which sampler should I run?
+
+**For an observed shock, start with `parameter_update = "joint"` and `shock_update = "current"`.** Both arguments default to `"current"`. In three small symmetric panels, the lag-three response passed the mixing checks in all three fits with joint parameters alone and in none with the defaults. Median bulk effective sample size (ESS) rose from 359 to 840. In one longer asymmetric experiment, joint parameters alone delivered 14% more bulk ESS per second.
+
+With two weak instruments, the estimated shock can mix well while its impulse response mixes slowly. None of the 16 simulated 245-series fits passed the lag-three checks at 16,000 sweeps per chain. For each response of interest, check that R-hat is below 1.01 and that bulk and tail ESS are each at least 400. [Sampler settings and Monte Carlo results](joint_sampler/README.md#choosing-an-update) · [All 68 fits](joint_sampler/benchmark.md)
+
 ## What changes when the target impact is free?
 
 In 24 paired one-factor panels, the target left the anchor unchanged on impact and produced a +1.30 response to a positive unit shock at quarter three. The free-impact model estimated the positive impact with bias +0.008 and RMSE 0.127. Constraining it to lie on the lag Gaussian gave bias +0.332 and RMSE 0.338. The paired RMSE reduction was 0.211 (Monte Carlo standard error 0.020). For negative unit shocks, impact coverage rose from 4/24 to 23/24 while RMSE rose from 0.108 to 0.132. [Design, estimates and mixing checks](impact_recovery/README.md)
@@ -105,6 +111,8 @@ fit$innovations$prob_positive[, "latent1"]
 `unit_response` reports the realized unit-shock effects; `signed_slope` reports coefficients on signed regressors. Both have posterior means and pointwise 95% intervals. The central 90% asymmetry interval uses paired draws. The factor path begins at the first date with a complete observed-shock history. The first $H$ latent innovations enter as unobserved history and receive the same Gaussian prior as the others.
 
 ## Posterior algorithm
+
+These steps describe the default sampler. The [joint sampler study](joint_sampler/README.md) explains two optional changes to steps 2 and 3. It compares the original sampler, each change in isolation and both changes together on identical panels.
 
 1. Conditional on the innovations and response curves, compute every factor by convolution. Update the intercepts, free loadings, and measurement variances using their Gaussian and inverse-gamma conditional distributions.
 2. For each latent innovation $u_{jt}$, use all observations it affects. At any such date the panel mean equals the fitted mean at $u_{jt}=0$ plus $G_h^s u_{jt}$, where $G_h^s=\Lambda B_{h,\cdot j}^s$ on sign branch $s$. If $r_h$ is the residual at zero, set $A_s=1+\sum_h(G_h^s)'D^{-1}G_h^s$ and $b_s=\sum_h(G_h^s)'D^{-1}r_h$. The branch is normal with mean $b_s/A_s$, variance $1/A_s$, truncated to its half-line. Its probability is proportional to $A_s^{-1/2}\exp[b_s^2/(2A_s)]\Phi(s b_s/\sqrt{A_s})$ with $s=+1,-1$. Integrating over each half-line accounts for uncertainty about the innovation's sign.

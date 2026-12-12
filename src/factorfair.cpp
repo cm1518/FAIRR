@@ -288,11 +288,15 @@ public:
     refresh_scores();
   }
 
-  void sweep(int iteration, int warmup) {
+  void sweep(int iteration, int warmup, bool joint_shock, bool joint_parameter) {
     measurement();
+    if (joint_shock && S==1) set_observed_offset();
     refresh_scores();
     if (proxy.m.cols()) proxy.update();
-    update_shocks(iteration);
+    // Asymmetric windows supplement the exact one-site sign/magnitude draws.
+    // In the symmetric model the complete conditional is Gaussian.
+    if (!joint_shock || S==2) update_shocks(iteration);
+    if (joint_shock) joint_shocks(iteration,warmup);
     latent_inputs();
     if (proxy.m.cols()) target_inputs();
     for (int s=0;s<S;++s) for (int j=0;j<J;++j) for (int i=0;i<r;++i) {
@@ -324,6 +328,9 @@ public:
       proposal = (proposal.array()*(gain*(window.array()/25.0-0.32)).exp()).max(0.015).min(3.0);
       window.setZero();
     }
+    // Both signed designs and the residual scores are current here. Reflection
+    // and interweaving below can change the innovations without rebuilding X.
+    if (joint_parameter) joint_parameters(iteration,warmup);
     if (prior.dense()) {
       // Entrywise moves cannot change the common orientation if at least
       // one mixed determinant is unchanged. Both kernels preserve the target.
@@ -988,6 +995,9 @@ private:
       }
     }
   }
+  // These methods share the chain's state and sufficient statistics.
+  #include "factorshocks.h"
+  #include "factorparameters.h"
 };
 
 List statistics(const Conditional& cond) {
@@ -1039,12 +1049,30 @@ Rcpp::List fair_factor_invert_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zla
                       Rcpp::_["log_path_kernel"]=-cost);
 }
 
+// Deterministic fixed-state checks for the joint updates. Like the existing
+// single-site and inverse checks, this is private to the R namespace.
+// [[Rcpp::export]]
+Rcpp::List fair_factor_joint_check_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags,
+                                       Rcpp::List state, bool symmetric, Rcpp::List request,
+                                       Rcpp::Nullable<Rcpp::List> proxy=R_NilValue,
+                                       Rcpp::Nullable<Rcpp::List> impact_spec=R_NilValue) {
+  FactorChain model(Rcpp::as<MatrixXd>(Y),Rcpp::as<MatrixXd>(Zlags),
+                    Rcpp::as<MatrixXd>(state["loadings"]),Zlags.ncol()-1,symmetric,state,
+                    proxy.isNotNull() ? List(proxy.get()) : List::create(),
+                    impact_spec.isNotNull() ? List(impact_spec.get()) : List::create());
+  const std::string block=Rcpp::as<std::string>(request["block"]);
+  if (block=="shock") return model.inspect_shocks(request);
+  if (block=="parameter") return model.inspect_parameters(request);
+  Rcpp::stop("Expected a shock or parameter block.");
+}
+
 // [[Rcpp::export]]
 Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags,
                                  Rcpp::NumericMatrix Linit, int H, int iter, int warmup,
                                  int thin, bool symmetric, Rcpp::Nullable<Rcpp::List> initial=R_NilValue,
                                  bool save_states=true, Rcpp::Nullable<Rcpp::List> proxy=R_NilValue,
-                                 Rcpp::Nullable<Rcpp::List> impact_spec=R_NilValue) {
+                                 Rcpp::Nullable<Rcpp::List> impact_spec=R_NilValue,
+                                 bool joint_shock=false, bool joint_parameter=false) {
   if(iter<0 || warmup<0 || warmup>iter || thin<1) Rcpp::stop("Invalid Monte Carlo schedule.");
   const List supplied=initial.isNotNull() ? List(initial.get()) : List::create();
   FactorChain m(Rcpp::as<MatrixXd>(Y),Rcpp::as<MatrixXd>(Zlags),Rcpp::as<MatrixXd>(Linit),H,symmetric,
@@ -1069,7 +1097,7 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
   }
   for(int it=1;it<=iter;++it) {
     if((it-1)%8==0) Rcpp::checkUserInterrupt();
-    m.sweep(it,warmup);
+    m.sweep(it,warmup,joint_shock,joint_parameter);
     if(it>warmup && (it-warmup)%thin==0) {
       int k=(it-warmup)/thin-1;
       save_slice(alpha,k,m.alpha); save_slice(variance,k,m.variance);
@@ -1103,6 +1131,8 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
                       Rcpp::_["final_factor"]=m.F,Rcpp::_["acceptance"]=packed(rates,{m.r,m.J,m.S}),
                       Rcpp::_["proposal_scale"]=packed(m.proposal,{m.r,m.J,m.S}),
                       Rcpp::_["interweaving"]=weave);
+  if (joint_shock) result["shock_blocks"]=m.shock_stats();
+  if (joint_parameter) result["parameter_blocks"]=m.parameter_stats();
   if (!m.prior.legacy()) result["impact_diagnostics"]=NumericVector::create(
     Rcpp::_["impact_proposals"]=m.impact_proposals, Rcpp::_["support_rejections"]=m.support_rejections,
     Rcpp::_["singular_rejections"]=m.singular_rejections, Rcpp::_["solve_failures"]=m.solve_failures,

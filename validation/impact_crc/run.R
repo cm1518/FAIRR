@@ -3,7 +3,7 @@ source("validation/impact_crc/design.R")
 impact_source <- function() {
   files <- c("R/factorfair.R","R/fair-impact.R","R/RcppExports.R","R/fair-proxy.R",
      "R/fair-fit.R","R/fair-proxy-moment.R","src/factorfair.cpp","src/factorimpact.h",
-     "src/RcppExports.cpp","validation/factor_fair/mc_design.R",
+     "src/factorshocks.h","src/factorparameters.h","src/RcppExports.cpp","validation/factor_fair/mc_design.R",
      "validation/large_panel_crc/design.R","validation/large_panel_crc/score.R",
      "validation/impact_crc/design.R","validation/impact_crc/run.R")
   fun <- ls(asNamespace("FAIRR"),all.names=TRUE)

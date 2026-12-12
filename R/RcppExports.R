@@ -13,7 +13,11 @@ fair_factor_invert_cpp <- function(Y, Zlags, state, factors, symmetric, proxy = 
     .Call(`_FAIRR_fair_factor_invert_cpp`, Y, Zlags, state, factors, symmetric, proxy, impact_spec)
 }
 
-fair_factor_chain_cpp <- function(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial = NULL, save_states = TRUE, proxy = NULL, impact_spec = NULL) {
-    .Call(`_FAIRR_fair_factor_chain_cpp`, Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec)
+fair_factor_joint_check_cpp <- function(Y, Zlags, state, symmetric, request, proxy = NULL, impact_spec = NULL) {
+    .Call(`_FAIRR_fair_factor_joint_check_cpp`, Y, Zlags, state, symmetric, request, proxy, impact_spec)
+}
+
+fair_factor_chain_cpp <- function(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial = NULL, save_states = TRUE, proxy = NULL, impact_spec = NULL, joint_shock = FALSE, joint_parameter = FALSE) {
+    .Call(`_FAIRR_fair_factor_chain_cpp`, Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec, joint_shock, joint_parameter)
 }
 

@@ -18,5 +18,5 @@ for test in tests/factorfair.R tests/factorfair-api.R tests/proxy-factor.R; do
   Rscript --vanilla "$test"
 done
 Rscript --vanilla -e 'print(sessionInfo()); print(installed.packages(lib.loc=Sys.getenv("R_LIBS_USER"))[,c("Package","Version")]); stopifnot("factorfair" %in% getNamespaceExports("FAIRR"))' > runtime/environment.txt
-sha256sum R/factorfair.R R/fair-fit.R R/fair-impact.R R/fair-proxy.R R/fair-proxy-moment.R src/factorfair.cpp src/factorimpact.h src/RcppExports.cpp "$R_LIBS_USER/FAIRR/libs/FAIRR.so" > runtime/source.sha256
+sha256sum R/factorfair.R R/fair-fit.R R/fair-impact.R R/fair-proxy.R R/fair-proxy-moment.R R/RcppExports.R src/factorfair.cpp src/factorimpact.h src/factorshocks.h src/factorparameters.h src/RcppExports.cpp "$R_LIBS_USER/FAIRR/libs/FAIRR.so" > runtime/source.sha256
 touch runtime/BUILD_OK

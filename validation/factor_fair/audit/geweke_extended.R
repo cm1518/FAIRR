@@ -2,10 +2,6 @@
 # before/after pairs, each starting at an exact draw from the joint law.
 library(FAIRR)
 source("validation/factor_fair/geweke.R")
-args <- commandArgs(TRUE)
-workers <- if (length(args)) as.integer(args[1]) else 2L
-out <- if (length(args)>1L) args[2] else "validation/factor_fair/audit/results"
-dir.create(out, recursive = TRUE, showWarnings = FALSE)
 kernel <- getFromNamespace("fair_factor_chain_cpp", "FAIRR")
 prepare <- getFromNamespace("fair_impact_prepare", "FAIRR")
 proxy_prepare <- getFromNamespace("fair_proxy_prepare", "FAIRR")
@@ -21,7 +17,7 @@ dimnames(V) <- list(keys, keys)
 root <- t(chol(V))
 dense_prior <- fair_impact("dense", mean = mu, covariance = V)
 
-one <- function(id, sides, proxy, dense, control, spec) {
+one <- function(id, sides, proxy, dense, control, spec, sampler = kernel, extra = NULL) {
   set.seed(89200000L + 20000L*sides + 10000L*proxy + 100000L*dense + 200000L*control + id)
   H <- 4L
   n <- 20L
@@ -92,9 +88,10 @@ one <- function(id, sides, proxy, dense, control, spec) {
     w <- tanh(raw)
     # Squaring a sign times a fixed reading gives no within-pair variation.
     sq <- w[names(w) != "sign_reading"]
-    c(base, w, setNames(sq^2, paste0(names(sq), "_square")))
+    c(base, w, setNames(sq^2, paste0(names(sq), "_square")),
+      if (!is.null(extra)) extra(x, H))
   }
-  ans <- kernel(Y, if (proxy) matrix(0,n,H+1) else embed(z,H+1L), st$loadings,
+  ans <- sampler(Y, if (proxy) matrix(0,n,H+1) else embed(z,H+1L), st$loadings,
                 H, 12L, 0L, 1L, sides==1L, st, FALSE, proxy=design, impact_spec=spec)
   end <- ans$final
   if (control) {
@@ -126,8 +123,14 @@ run <- function(sides, proxy, dense = FALSE, control = FALSE) {
   data.frame(family, sides, proxy, moment=rownames(x), paths, delta=rowMeans(x), mcse=e,
              p=2*pt(-abs(rowMeans(x)/e), paths-1), row.names=NULL)
 }
-tab <- rbind(run(1L,FALSE), run(2L,FALSE), run(1L,TRUE), run(2L,TRUE),
-             run(2L,TRUE,TRUE), run(2L,TRUE,TRUE,TRUE))
-tab$holm_p <- ave(tab$p, tab$family, FUN=function(p) p.adjust(p,"holm"))
-print(with(tab, table(family, rejected=holm_p<.05)))
-write.csv(tab, file.path(out, "geweke_extended.csv"), row.names=FALSE)
+if (sys.nframe()==0L) {
+  args <- commandArgs(TRUE)
+  workers <- if (length(args)) as.integer(args[1]) else 2L
+  out <- if (length(args)>1L) args[2] else "validation/factor_fair/audit/results"
+  dir.create(out, recursive = TRUE, showWarnings = FALSE)
+  tab <- rbind(run(1L,FALSE), run(2L,FALSE), run(1L,TRUE), run(2L,TRUE),
+               run(2L,TRUE,TRUE), run(2L,TRUE,TRUE,TRUE))
+  tab$holm_p <- ave(tab$p, tab$family, FUN=function(p) p.adjust(p,"holm"))
+  print(with(tab, table(family, rejected=holm_p<.05)))
+  write.csv(tab, file.path(out, "geweke_extended.csv"), row.names=FALSE)
+}

@@ -42,10 +42,11 @@ wt <- exp(draws[1,]-max(draws[1,]))
 wt <- wt/sum(wt)
 cat("Effective importance sample", 1/sum(wt^2), "of", length(wt), "\n")
 
-compare <- function(iterations, seed) {
+compare <- function(iterations, seed, shock_update = "current", parameter_update = "current") {
   fit <- factorfair(matrix(c(0, y)), z, 1, 1, 1, impact = prior, asym = TRUE,
                     iter = iterations, warmup = 20000L, thin = 10L, chains = 4L,
-                    cores = workers, seed = seed, keep_draws = TRUE)
+                    cores = workers, seed = seed, keep_draws = TRUE,
+                    shock_update = shock_update, parameter_update = parameter_update)
   samples <- lapply(fit$draws, function(d) {
     g <- d$target_impact[1,,]
     cbind(positive = g[1,], negative = g[2,], difference = g[1,]-g[2,],
@@ -65,7 +66,9 @@ compare <- function(iterations, seed) {
   }))
 }
 # Repeat with fresh chains and a longer run to check Monte Carlo precision.
-tab <- rbind(compare(100000L, 83825L), compare(400000L, 118373L))
-print(tab)
-write.csv(tab, file.path(out, "fixed_panel.csv"), row.names = FALSE)
-stopifnot(all(is.finite(tab$z)), all(abs(tab$z)<4), all(tab$rhat<1.01))
+if (sys.nframe()==0L) {
+  tab <- rbind(compare(100000L, 83825L), compare(400000L, 118373L))
+  print(tab)
+  write.csv(tab, file.path(out, "fixed_panel.csv"), row.names = FALSE)
+  stopifnot(all(is.finite(tab$z)), all(abs(tab$z)<4), all(tab$rhat<1.01))
+}

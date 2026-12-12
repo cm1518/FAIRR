@@ -62,7 +62,8 @@ factor_moments <- function(Y,z,H,st) {
     observed_score=tanh(sum(res[,1]*z0)/sqrt(sum(z0^2)))*tanh(st$a[1,1,1]))
 }
 
-one_path <- function(index, S, shifted, z, H) {
+one_path <- function(index, S, shifted, z, H,
+                     kernel=getFromNamespace("fair_factor_chain_cpp","FAIRR")) {
   set.seed(700000L + 100000L*S + 20000L*shifted + index)
   n <- length(z)-H
   theta <- factors_prior(n,4L,2L,H,S)
@@ -70,7 +71,6 @@ one_path <- function(index, S, shifted, z, H) {
   Y <- mean+sweep(matrix(rnorm(length(mean)),n,ncol(mean)),2,sqrt(theta$variance),"*")
   # Positive control deliberately misdates the observed shock in the fit.
   fitted_z <- if (shifted) c(0,head(z,-1L)) else z
-  kernel <- getFromNamespace("fair_factor_chain_cpp","FAIRR")
   fit <- kernel(Y, embed(fitted_z,H+1L),theta$loadings,H,4L,0L,1L,S==1L,theta,FALSE)
   cbind(before=factor_moments(Y,z,H,theta),after=factor_moments(Y,z,H,fit$final))
 }

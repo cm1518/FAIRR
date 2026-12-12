@@ -41,6 +41,13 @@
 #' @param impact A [fair_impact()] specification or its mode name. The default
 #'   estimates separate target impacts and recursive background impacts.
 #'   Use `"legacy"` to reproduce the earlier tied target impact.
+#' @param shock_update With `"current"` draw one shock at a time. With
+#'   `"joint"` draw all latent histories together in the symmetric model.
+#'   In the asymmetric model add Metropolis updates over consecutive dates
+#'   that allow sign changes. A proxied target belongs to the latent histories.
+#' @param parameter_update With `"joint"` add one proposal per receiving
+#'   factor and shock for curve centers, widths, amplitudes and free impacts
+#'   across signs. The default `"current"` keeps the original sweep.
 #' @details Panel parameters use the supplied outcome units. The intercept
 #'   has a zero-mean normal prior with standard deviation 5. Free loadings,
 #'   Gaussian amplitudes, and default free impacts have independent standard
@@ -50,6 +57,11 @@
 #'   and scale 2. Centers have normal priors with mean H/2 and standard
 #'   deviation max(1,H/3); log widths have normal priors with mean
 #'   log(max(1,H/4)) and standard deviation 0.55.
+#'
+#' The two updates can be enabled independently. Both retain the specified
+#' priors and restrictions. The joint parameter proposal adapts during warmup.
+#' Assess efficiency using effective sample sizes per second for the
+#' responses of interest. Both defaults preserve the original random draws.
 #' @return A list. `irf$signed_slope` and `irf$unit_response` contain means
 #'   and pointwise 95 percent intervals as arrays indexed by series, shock,
 #'   sign, and horizon 0:H. For a shock of size -1 the unit response equals
@@ -72,7 +84,11 @@
 #'   `diagnostics` contains rank-normalized split R-hat and bulk
 #'   and tail effective sample sizes, within-chain summaries, shape-proposal
 #'   acceptance rates, and per-chain interweaving proposal counts and tuning.
-#'   `data` identifies the likelihood rows, anchors and seeds.
+#'   When enabled, `diagnostics$shock_blocks` records joint draws or window
+#'   proposals and sign changes. `diagnostics$parameter_blocks` records
+#'   joint proposal counts, rejection reasons and tuning by factor and shock.
+#'   Both count all post-warmup sweeps before thinning, separately per chain.
+#'   `data` identifies the likelihood rows, anchors, seeds and update methods.
 #'   In proxy fits, `proxy` reports the target path on all dates, sign
 #'   probabilities, measurement parameters in the original proxy units, and
 #'   diagnostics for each target response contrast. With two readings,
@@ -81,7 +97,11 @@
 factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
                        iter = 2000L, warmup = floor(iter / 2), thin = 1L,
                        cores = 1L, seed = sample.int(.Machine$integer.max, 1L),
-                       keep_draws = FALSE, impact = fair_impact()) {
+                       keep_draws = FALSE, impact = fair_impact(),
+                       shock_update = c("current", "joint"),
+                       parameter_update = c("current", "joint")) {
+  shock_update <- match.arg(shock_update)
+  parameter_update <- match.arg(parameter_update)
   Y <- as.matrix(Y)
   if (!is.numeric(Y) || !nrow(Y) || !ncol(Y) || any(!is.finite(Y))) {
     stop("Y must be a nonempty finite numeric panel.")
@@ -135,7 +155,9 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   Linit[seq_len(r), ] <- diag(1, r)
   sampler_args <- list(Y = unname(panel), Zlags = unname(Zlags), Linit = unname(Linit),
                        H = H, iter = iter, warmup = warmup, thin = thin,
-                       symmetric = !asym, initial = list(), save_states = TRUE)
+                       symmetric = !asym, initial = list(), save_states = TRUE,
+                       joint_shock = shock_update == "joint",
+                       joint_parameter = parameter_update == "joint")
   if (!is.null(proxy)) sampler_args$proxy <- proxy
   if (impact_spec$mode != "legacy") sampler_args$impact_spec <- impact_spec
   if (cores == 1L) {
@@ -188,6 +210,12 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   info$proposal_scale <- lapply(fit, "[[", "proposal_scale")
   info$interweaving <- lapply(fit, "[[", "interweaving")
   names(info$acceptance) <- names(info$proposal_scale) <- names(info$interweaving) <- paste0("chain", seq_along(fit))
+  if (shock_update == "joint") {
+    info$shock_blocks <- stats::setNames(lapply(fit, "[[", "shock_blocks"), names(info$acceptance))
+  }
+  if (parameter_update == "joint") {
+    info$parameter_blocks <- stats::setNames(lapply(fit, "[[", "parameter_blocks"), names(info$acceptance))
+  }
   if (impact_spec$mode != "legacy") {
     info$impact <- stats::setNames(lapply(fit, "[[", "impact_diagnostics"), names(info$acceptance))
   }
@@ -214,6 +242,7 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
               diagnostics = info, data = list(likelihood_rows = rows, anchors = series[anchors],
                 anchor_indices = anchors, series = series, shocks = labels$shock, chain_seeds = chain_seed,
                 H = H, r = r, symmetric = !asym, impact_mode = impact_spec$mode,
+                shock_update = shock_update, parameter_update = parameter_update,
                 iter = iter, warmup = warmup, thin = thin))
   if (!is.null(proxy)) {
     field <- function(name) lapply(draws, "[[", name)
