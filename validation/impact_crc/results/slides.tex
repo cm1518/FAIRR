@@ -1,0 +1,16 @@
+\begin{frame}{Recovery with 245 series and 271 quarters}
+The two-proxy design uses two independent readings of the same target shock. Each has reliability $0.25$.\par
+\medskip\centering\small
+\begin{tabular}{llrrrrr}\hline
+Truth & Fit & $n$ & Target $h=0$ & Gap $h=3$ & Cov. & Cross $h=0$ \\
+\hline
+recursive & legacy & 23 & 0.098 & 0.265 & 78\% & 0.000 \\
+recursive & recursive & 23 & 0.183 & 0.308 & 70\% & 0.000 \\
+recursive & dense & 23 & 0.162 & 0.299 & 70\% & 0.354 \\
+dense & legacy & 23 & 0.092 & 0.277 & 78\% & 0.480 \\
+dense & recursive & 23 & 0.169 & 0.283 & 78\% & 0.480 \\
+dense & dense & 23 & 0.147 & 0.277 & 74\% & 0.186 \\
+\hline\end{tabular}\par\medskip\raggedright\footnotesize
+Columns report RMSE for the positive target impact, its lag-three sign contrast, and the positive background cross-impact. Cov. is coverage of the 90\% interval for the contrast.\par
+All returned proxy fits enter the table. 42 of 138 passed the mixing checks.
+\end{frame}

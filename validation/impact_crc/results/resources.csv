@@ -1,0 +1,13 @@
+"cell","truth","input","estimator","planned","returned","failed","missing","passed","median_elapsed_seconds","cpu_hours","max_process_rss_mib","max_sampled_tree_pss_mib"
+1,"recursive","oracle","legacy",23,23,0,0,8,447.181,10.8819302777778,928.80078125,910.33203125
+2,"recursive","oracle","recursive",23,23,0,0,13,459.279,11.5682663888889,929.13671875,897.0068359375
+3,"recursive","oracle","dense",23,23,0,0,8,2853.157,81.9024069444444,929.203125,911.1962890625
+4,"recursive","two_weak_estimated","legacy",23,23,0,0,11,2917.343,83.1524625,939.859375,926.9736328125
+5,"recursive","two_weak_estimated","recursive",23,23,0,0,6,1777.537,48.5855158333333,940.3203125,928.7900390625
+6,"recursive","two_weak_estimated","dense",23,23,0,0,5,1894.793,50.3899305555556,940.015625,936.8466796875
+7,"dense","oracle","legacy",23,23,0,0,8,443.281,11.2325838888889,929.125,924.3466796875
+8,"dense","oracle","recursive",23,23,0,0,18,1661.497,47.5732802777778,928.890625,835.599609375
+9,"dense","oracle","dense",23,23,0,0,10,1740.161,46.3782575,929.1953125,911.1083984375
+10,"dense","two_weak_estimated","legacy",23,23,0,0,6,1808.887,52.8603408333333,939.8828125,926.701171875
+11,"dense","two_weak_estimated","recursive",23,23,0,0,8,1852.728,51.9247461111111,940.046875,927.0888671875
+12,"dense","two_weak_estimated","dense",23,23,0,0,6,1915.798,51.6337333333333,940.1796875,777.666015625

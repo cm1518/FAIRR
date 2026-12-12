@@ -1,0 +1,2 @@
+"pilot_job","first_submission_utc","as_of_utc","deadline_utc","requested_concurrency","budgeted_concurrency","safety_factor","startup_seconds","queue_collection_hours","replications","tasks","compute_hours","worst_rate_mcse","pilot_qualified","pilot_cells"
+"1926803","2026-12-10T20:41:54Z","2026-12-11T13:55:44Z","2026-12-13T20:41:54Z",16,8,1.5,60,12,23,276,42.5002777777778,0.104257207028537,8,12
