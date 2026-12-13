@@ -1,0 +1,5 @@
+"target","mode","chain","seed","sweeps","thin","negative_fraction","switches"
+"monetary","observed",1,912100,2400000,1000,1,0
+"monetary","observed",2,912101,2400000,1000,0,0
+"monetary","observed",3,912102,2400000,1000,0,0
+"monetary","observed",4,912103,2400000,1000,0,0

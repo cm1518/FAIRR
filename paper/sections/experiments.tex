@@ -1,0 +1,80 @@
+\section{What Can These Samples Tell Us?}\label{sec:mc}
+
+I use simulations to answer three questions. Can pooling across variables improve precision while preserving the bias in Proposition~\ref{prop:bias}? What are the size and power of the tests in a panel with the dimensions and shock availability of the application? Can one estimate the full likelihood reliably in a panel of this size?
+
+\subsection{Predictable Volatility}
+
+In the first experiment I simulate 2,000 matched panels of 245 series and 271 quarters for each of four parameter combinations. The two factors follow \eqref{eq:svfair}. The second is $v_t$. The first has an impact of $0.60x_t+\delta|x_t|/2+0.40v_t$ and symmetric Gaussian responses at positive lags. Thus the one-year gap for the first factor is exactly $\delta$. The first indicator measures this factor with error. I estimate the two factors from 101 other indicators. Appendix~\ref{app:computation} gives the coefficients and simulation design.
+
+\begin{table}[htbp]
+\centering
+\caption{A Known One-Year Gap in a Two-Shock Economy}\label{tab:volatility}
+\tabstyle\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{4}{c}{Distributed lags}&\multicolumn{6}{c}{Factor FAIR projections}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-12}
+& &\multicolumn{2}{c}{Direct}&\multicolumn{2}{c}{Factor FAIR}
+&\multicolumn{2}{c}{No controls}&\multicolumn{2}{c}{Lagged factors}&\multicolumn{2}{c}{Known state}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+$\kappa$& $\delta$ & Mean& RMSE& Mean& RMSE& Mean& RMSE& Mean& RMSE& Mean& RMSE\\
+\midrule
+\rows{volatility}
+\bottomrule
+\end{tabular*}
+\notes{Each cell uses 2,000 replications. The regressor is the innovation in population units. Direct distributed lags use the first indicator and unrestricted slopes. The other four specifications estimate the factors and impose the same three Gaussian terms and separate impact. The last column pair controls for $v_{t-1}$. RMSE is the root mean squared error relative to $\delta$. Monte Carlo standard errors of all means are below 0.009.}
+\end{table}
+
+With constant volatility and $\delta=0$, the root mean squared error falls from 0.37 for a direct regression on current and lagged signed parts to 0.27 for the distributed lag version of factor FAIR (Table~\ref{tab:volatility}). Smoothing the lags in the direct regression on the first indicator only lowers its root mean squared error to 0.36. Most of the gain comes from pooling across variables.
+
+When $\kappa=0.5$, Proposition~\ref{prop:bias} implies an unadjusted population gap of $\delta-0.613$ before smoothing. With $\delta=0$ the unadjusted factor projection averages $-0.571$. With $\delta=0.35$ it averages $-0.242$. The latter has the wrong sign. Adding the two lagged factors gives 0.009 and 0.338, close to the corresponding estimates using the true state. The distributed lag restriction alone leaves most of the bias intact. This example is deliberately favorable to conditioning. One of the factors is precisely the innovation that drives volatility.
+
+\subsection{Coverage and Power in a Five-Shock Economy}
+
+I next simulate 209 series over 240 dates with five factors and five shocks. Four shocks have the reporting windows of the historical series. The second has probability $165/216$ of being zero, as for military news. The fifth innovation affects the volatility of the other four. I calibrate the loadings on GDP and unemployment and set every sign gap to zero. I estimate the factors anew and construct the intervals in each of 500 replications for each volatility specification.
+
+\begin{table}[htbp]
+\centering
+\caption{How Often Do the Intervals Contain Zero under Symmetry?}\label{tab:coverage}
+\tabstyle
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}r l rr rr r@{}}
+\toprule
+ & & \multicolumn{2}{c}{Mean GDP gap}&\multicolumn{2}{c}{Mean unemployment gap}& All eight\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$\kappa$ & Controls & Estimate & Coverage & Estimate & Coverage & Coverage\\
+\midrule
+\rows{coverage}
+\bottomrule
+\end{tabular*}
+\notes{The first two coverage columns refer to separate 95 percent percentile intervals for the equally weighted mean across four shocks. The last column gives simultaneous coverage across four shocks and two outcomes. Each replication uses 399 circular block draws of length eight. The maximum Monte Carlo standard error of a coverage frequency is 2.24 percentage points.}
+\end{table}
+
+Table~\ref{tab:coverage} shows how large a distortion a common state can induce. With variable volatility the mean unadjusted GDP estimate is $-0.48$ when the truth is zero. Only 45.6 percent of nominal 95 percent intervals cover zero. The adjusted mean is $-0.015$ and coverage rises to 95.6 percent. The simultaneous procedure is conservative after conditioning, covering all eight gaps in 98.4 percent of the replications. This last finding cautions against interpreting few rejections as evidence that all effects are symmetric.
+
+\input{sections/power}
+
+\subsection{Estimating the Joint Likelihood}
+
+The full likelihood specifies all of \eqref{eq:panel}--\eqref{eq:curve}, including the latent shock histories. Conditional on these histories and the nonlinear parameters, much of the problem is Gaussian regression. But a small change in an impact coefficient can require a substantial reallocation of a history of shocks to preserve the fit of hundreds of series. A good fit to the common factors need not translate into good exploration of the response parameters.
+
+I implement a Gibbs sampler with Metropolis steps. I first check its invariant distribution using \citet{Geweke}'s procedure. Starting from draws from the joint distribution of parameters, shocks, and data, the posterior transitions should preserve that distribution. None of 2,516 moment checks across four versions of the sampler rejects after a Holm correction at 5 percent. Deliberately misdating the observations produces rejections in every version. On a small fixed panel the largest of 52 discrepancies with an independent integration calculation is 2.30 combined standard errors. These checks address the distribution preserved by the algorithm. They cannot establish how long convergence takes on a specific panel.
+
+\begin{table}[htbp]
+\centering
+\caption{Convergence of the Joint Sampler on Large Simulated Panels}\label{tab:crc}
+\tabstyle
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Proposal & Observed shock & Two weak readings & Total\\
+\midrule
+\rows{crc}
+\bottomrule
+\end{tabular*}
+\notes{Entries are fits passing all monitored contrasts over fits attempted. All 192 fits returned. There are six matched replications for each combination of impact design, fitted restrictions, information, and proposal. Each fit has four chains. The diagnostic requires rank-normalized split $\rhat<1.01$ and both bulk and tail effective sample sizes of at least 400 for every free impact gap and both lag-three target gaps.}
+\end{table}
+
+The large-panel experiment has 245 indicators, 271 quarters, two factors, and two structural shocks. I cross recursive and dense impact matrices in the data with the same two choices in estimation. Shock 1 is observed or measured by two instruments with independent errors and reliability 0.25 each. Six independent draws of the underlying shocks and errors are reused across the designs. I compare four samplers on each panel, for 192 fits. Each chain runs for 2.4 or 4 million sweeps. Appendix~\ref{app:computation} describes the priors, the moves, and the response estimates.
+
+Table~\ref{tab:crc} reports the results. Only 77 fits pass my joint diagnostic based on \citet{Vehtari}. The pass rate falls from 51 of 96 with an observed shock to 26 of 96 with two weak readings. Adding proposals that move all coefficients for a shock together, or that also move the latent histories, does little to raise the overall pass rate. The six matched replications limit the precision of any comparison across proposals.
+
+I also fit the likelihood to each of the four U.S. histories, treating the reported innovations as observed. These fits use two factors and one Gaussian term per lag curve. They give the full sampler a smaller problem than the five-factor application. Yet all eight one-year GDP and unemployment gaps fail the convergence checks. Across the eight gaps, $\rhat$ ranges from 1.24 to 2.86 (Appendix~\ref{app:computation}). I do not use posterior averages from these runs to draw conclusions about the U.S. responses.

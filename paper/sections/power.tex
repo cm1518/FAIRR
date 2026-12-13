@@ -1,0 +1,37 @@
+I now introduce asymmetry on impact while keeping volatility constant. I use the same shocks, measurement errors, and bootstrap draws in each design. Either all four GDP gaps are $-0.35$, or only the fourth gap differs from zero. I call the fourth shock oil because its dates match the oil series. The other loadings on this shock are unchanged. Thus a change in its effect on GDP also changes its effect on unemployment.
+
+\begin{table}[htbp]
+\centering
+\caption{How Often Would We Detect a True Asymmetry?}\label{tab:power}
+\tabstyle\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & True & \multicolumn{2}{c}{Estimates} & \multicolumn{3}{c}{Rejection frequencies}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+GDP gaps & Mean & Mean & Oil & Mean & Any of eight & Oil GDP\\
+\midrule
+\rows{power}
+\bottomrule
+\end{tabular*}
+\notes{Population gaps are in GDP log points for innovations of one population standard deviation. Estimates average 500 replications with lagged factors. The first test uses the percentile interval for the mean GDP gap. The second rejects if any of the eight simultaneous intervals excludes zero. The last counts rejections for the fourth shock's GDP gap using the same simultaneous intervals. All tests have nominal size 5 percent.}
+\end{table}
+
+The mean test rejects in 30 of 500 samples under symmetry and 173 when all four gaps equal $-0.35$ (Table~\ref{tab:power}). The average estimate in the latter case is close to the truth. Sampling variation makes it hard to distinguish that estimate from zero. When only oil has a gap of $-0.35$, the simultaneous interval for its GDP effect excludes zero just eight times. Even at $-0.60$ the interval excludes zero in only 22 samples. The absence of rejections after simultaneous adjustment in the U.S. panel tells us little about a sizable difference for one shock.
+
+\begin{table}[htbp]
+\centering
+\caption{Testing Symmetry across the Panel}\label{tab:wide}
+\tabstyle
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{No controls} & \multicolumn{2}{c}{Lagged factors}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+GDP gaps & $\kappa$ & RMS & Maximum & RMS & Maximum\\
+\midrule
+\rows{wide}
+\bottomrule
+\end{tabular*}
+\notes{Rejection frequencies at 5 percent in 500 matched panels per row. Tests use the root mean square (RMS) and maximum absolute value of the 836 standardized estimates. The critical value for each statistic is its 95th percentile in 399 centered block draws. Each nonzero GDP gap comes from a difference in the impact of the corresponding shock on a factor. Every series loading on that factor can therefore exhibit asymmetry.}
+\end{table}
+
+Does the large panel help? In the experiment with four gaps of $-0.35$, the maximum test across all 836 comparisons rejects 54.6 percent of the time after conditioning (Table~\ref{tab:wide}). Restricting the test to the eight GDP and unemployment gaps gives 18.8 percent. Other series thus provide information about differences that GDP alone can miss. The improvement depends on how widely the shock propagates. For a gap of the same size confined to oil, even the panel test rejects in only 12.2 percent of samples. Both panel tests are conservative under symmetry with constant volatility. Predictable volatility raises the frequency of rejections without controls to at least 14 percent. These experiments give two reasons to be careful about the answer to the question in the title. A common state can create the appearance of widespread differences. A panel of this size can also fail to detect them when they are present.

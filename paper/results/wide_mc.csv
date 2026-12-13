@@ -1,0 +1,11 @@
+"scenario","method","reject_rms","reject_maximum","n","B"
+"large","lagged_pc",0.176,0.42,500,399
+"null","lagged_pc",0.018,0.024,500,399
+"one","lagged_pc",0.052,0.122,500,399
+"state","lagged_pc",0.01,0.014,500,399
+"widespread","lagged_pc",0.492,0.546,500,399
+"large","plain",0.184,0.394,500,399
+"null","plain",0.028,0.034,500,399
+"one","plain",0.068,0.122,500,399
+"state","plain",0.156,0.14,500,399
+"widespread","plain",0.484,0.544,500,399

@@ -1,0 +1,107 @@
+\subsection{Transformations, Samples, and Inference}
+
+The balanced panel contains 18 level series, 27 first differences, 114 first log differences, 49 second log differences, and one change in fractional growth. I multiply log changes and changes in fractional growth by 100. At horizon $k$ I use the response at $k$ for a level variable and cumulate once for the remaining variables. Thus a response of a twice-differenced log price is a response of quarterly inflation. The one-year outcomes for the raw timing check are $100(\log Y_{t+3}-\log Y_{t-1})$ and $U_{t+3}-U_{t-1}$, where $Y$ denotes real GDP and $U$ the unemployment rate. The preceding-year comparisons replace $(t+3,t-1)$ by $(t-1,t-5)$.
+
+The input series come from version 04.10 of the harmonized workbook. I divide each by its sample standard deviation over its available history in 1960--2019. In particular I leave zero military news equal to zero. The productivity residual has a standard deviation of 3.17 in the original growth units. The standard deviation of the sum of monthly oil innovations is 0.98. The main regressions use 155, 212, 228, and 172 quarters, respectively. Estimating $x_t$ and $|x_t|$ on lagged factors separately gives $R^2$ values of 0.029 and 0.118 for monetary policy and 0.019 and 0.174 for oil. These are in-sample measures of association. For productivity even the signed residual is predictable from lagged factors. A joint covariance test using eight Bartlett lags gives $p=0.002$, treating the factors and source estimates as given.
+
+For a bootstrap draw I sample starting points uniformly from the 240 dates, form the circular blocks, and count how often each date occurs. A regression for horizon $h$ uses the count of the origin $t$ as its weight, keeping $y_{t+h}$ and the histories attached to $t$. Factor extraction uses each calendar date's own weight. For estimates $\widehat d_j$ in a family $\mathcal J$, the critical value is the 0.95 quantile over draws $b$ of
+\[
+ \max_{j\in\mathcal J}
+ \left|\frac{\widehat d_j^{*(b)}-\widehat d_j}{s_j^*}\right|,
+ \qquad s_j^*=\operatorname{sd}_b(\widehat d_j^{*(b)}).
+\]
+I use $\widehat d_j$ plus and minus the critical value times $s_j^*$. The critical values for the eight aggregate comparisons after conditioning and for all 836 are 2.81 and 5.27. Adjusted $p$-values count centered maxima at least as large as the observed absolute statistic, adding one to numerator and denominator. The 16-estimate family comprises the eight rows for each outcome in Table~\ref{tab:means} that remain after dropping the row for seven aggregates alone. The intervals approximate sampling uncertainty in this design. They do not correct for having inspected multiple specifications.
+
+Changing block length to 4, 12, or 16 quarters, with 1,999 draws each, gives pointwise intervals for the change in GDP of $[0.24,1.32]$, $[0.14,1.34]$, and $[0.16,1.33]$. The corresponding unemployment intervals are $[-0.76,-0.22]$, $[-0.77,-0.17]$, and $[-0.76,-0.19]$.
+
+\subsection{Dating the Survey and the Realizations}
+
+The first survey is 1968Q4 and the last I use is 2017Q3. For each survey I compare the medians labeled 6 and 2 for RGDP and UNEMP. These are changes between median levels, which can differ from medians of individual changes. Before 1981Q3 the survey derives real output from nominal output and the price index. Exact submission dates are uncertain for surveys before 1990Q2. The GDP subsample begins with the survey of 1992Q1. For realizations I take real output and the quarterly average of monthly unemployment from a single vintage available in the quarter following the outcome year. Output concepts can change between the survey and realization. I retain the historical shock measures and their original units. This exercise dates the forecasts and outcomes in real time. The shock estimates themselves can incorporate subsequent information.
+
+Five surveys lack a four-quarter forecast. For 1995Q1 the 1996Q1 vintage lacks 1995Q4 output. Omitting these dates leaves 149, 174, 190, and 171 observations for the four experiments. The corresponding GDP subsample counts are 62, 86, 102, and 102. I use the same 9,999 block draws as in the timing comparison. All are usable on the longer histories. On the shorter histories 9,592 give both signs and a full-rank design for all four measures. I use this common set for the shorter sample. The simultaneous 95 percent intervals for the two forecast coefficients in the full sample are $[-1.08,0.18]$ and $[-0.01,0.42]$.
+
+\subsection{Changing the Controls, Approximation, and Sample}
+
+\begin{table}[tbp]
+\centering
+\caption{Mean One-Year Gaps under Alternative Specifications}\label{tab:robust}
+\tabstyle
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{GDP}&\multicolumn{2}{c}{Unemployment}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & None & Factors & None & Factors\\
+\midrule
+\rows{robust}
+\bottomrule
+\end{tabular*}
+\notes{None omits lagged controls but retains the factor structure for responses. Each row changes one feature relative to the first. Where the factor count changes it changes both the response space and the number of lagged controls. The two rows limiting the controls to one or two factors retain five for the responses. The twelve- and sixteen-lag fits use four and five Gaussian terms. The largest observation is selected separately by absolute shock size.}
+\end{table}
+
+Table~\ref{tab:robust} shows that the estimated mean GDP gap is negative across factor counts, and smaller in magnitude after conditioning for each choice. Holding five response factors fixed, including the first lagged component alone yields $-0.73$. Including the first two yields $-0.37$. Thus a single measure of current activity misses information in other indicators. The results are also similar if I split the two monthly series by sign before aggregating to quarters. In the original quarterly units the adjusted GDP estimates become $-0.39$ for monetary policy and $-0.75$ for oil.
+
+In the exclusion exercises I remove every origin whose window $[t-4,t+8]$ overlaps the excluded dates. I remove the dates and their next four quarters from the factor and productivity fits and retain the original standard deviations. The window is deliberately wide. It prevents outcomes from an omitted episode from reentering at neighboring horizons. I also report the smaller change from omitting each series' single largest observation.
+
+\begin{table}[tbp]
+\centering
+\caption{Common Dates, State Dependence, and Unrestricted Outcomes}\label{tab:alternatives}
+\tabstyle
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{GDP} & \multicolumn{2}{c}{Unemployment}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Estimate & 95\% interval & Estimate & 95\% interval\\
+\midrule
+\rows{alternatives}
+\bottomrule
+\end{tabular*}
+\notes{Each entry averages the four gaps. The first four rows use 1975Q1--2007Q4. The middle three add regressors to the five-factor specification on each measure's own dates, imposing extra lag availability where needed. The last five use raw four-quarter changes with lagged factors and no smoothing of responses. Intervals are pointwise.}
+\end{table}
+
+\textit{Common dates.} All four measures are available in 132 quarters. The first four rows of Table~\ref{tab:alternatives} compare runs on these dates. In the joint regression the four signed measures and their four magnitudes enter simultaneously. The restriction to common dates reduces the estimate in absolute value even before I add the other shocks. Only six negative fiscal realizations remain. In 71 of 9,999 bootstrap draws at least one sign is absent on the common dates. The common-date intervals use the 9,928 draws with both signs for each shock. They are conditional on this support. The main estimates use all draws.
+
+\textit{State and size.} Allowing the signed slope to vary linearly with all five lagged factors gives an average GDP gap of $-0.30$. Adding the five squared lagged factors instead gives $-0.17$. The history specification adds two lags of the measure and its absolute value. For a separate check I remove the restrictions on the common component and the lag profile altogether and project raw annual changes directly. In this regression the mean GDP gap is $-0.25$. Adding the odd term $x|x|$ leaves the gap at $-0.24$. Adding $x^2/2$ instead gives $-0.33$ with much more uncertainty. In the latter regression the gap is the sum of the coefficients on $|x|/2$ and $x^2/2$. An unrestricted response to size cannot be learned from these sparse tails.
+
+\subsection{Other Historical Measures and Distributed Lags}
+
+\begin{table}[tbp]
+\centering
+\caption{Substituting Other Shock Measures}\label{tab:other}
+\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{GDP} & \multicolumn{2}{c}{Unemployment}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & $T$ & Estimate & 95\% interval & Estimate & 95\% interval\\
+\midrule
+\rows{other}
+\bottomrule
+\end{tabular*}
+\notes{One-year gaps conditional on five lagged factors. Each measure is scaled by its own standard deviation. The final two rows impose a common availability window from 1983Q3 to 2019Q4, before allowing for eight leads. Intervals are pointwise.}
+\end{table}
+
+Table~\ref{tab:other} replaces the narrative monetary series by the measures of \citet{BS} and \citet{JK}. It also uses the defense spending news series of \citet{BZP} and the TFP innovation in the system of \citet{BZK}. These series draw on different information and cover different dates. The conditional monetary GDP estimates range from $-0.15$ to $-0.82$. Treating these numbers as measurements of one fixed policy experiment would require additional assumptions.
+
+I also fit the moving average as a direct distributed lag, regressing the factors on a constant and all nine positive and negative parts of the target history, with lag coefficients restricted to the columns of $G$. This requires complete shock histories and uses 147, 208, 232, and 172 outcomes. It omits lagged factors. The mean GDP and unemployment gaps are $-0.64$ and 0.37. For oil, the GDP gap of $-1.37$ has an eight-comparison band of $[-2.60,-0.15]$. This result is stronger than the projection estimate without lagged factors. It is sensitive to how I measure oil news.
+
+In particular, on the 138 common distributed lag outcome dates the estimate is $-1.24$ for the recovered shock and $-0.06$ for the surprise. The paired difference is $-1.18$, with a pointwise interval of $[-2.06,0.04]$. These dates use histories starting in 1983Q3. In contrast, the 138 projection origins in Table~\ref{tab:other} start in 1983Q3. The shared count conceals different timing.
+
+\subsection{Held-Out Observations}
+
+\begin{table}[tbp]
+\centering
+\caption{Percentage Reduction in Mean Squared Error from Allowing Asymmetry}\label{tab:holdout}
+\tabstyle
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{GDP}&\multicolumn{2}{c}{Unemployment}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & None & Factors & None & Factors\\
+\midrule
+\rows{holdout}
+\bottomrule
+\end{tabular*}
+\notes{The loss is squared error for actual four-quarter changes conditional on the realized shock series. Entries equal $100(1-\mathrm{MSE}_{\rm asymmetric}/\mathrm{MSE}_{\rm symmetric})$. Negative values indicate a deterioration. None and Factors refer to the lagged controls.}
+\end{table}
+
+For each shock I partition eligible dates into six contiguous groups of approximately equal size. For a held-out group running from $a$ to $b$, I exclude $[a-6,b+12]$ from the factor and productivity fits. This allows for transformations and lag histories. Training origins must also have their $[t-4,t+8]$ windows outside that interval. Using only training coefficients, I residualize the signed measure, its magnitude, the raw annual outcome, and the common horizon-weighted outcome on the chosen controls. I estimate the two response specifications using the latter outcome, then evaluate errors against the raw residualized annual outcome. Every date is scored once. I pool squared errors before forming the ratios in Table~\ref{tab:holdout}. With four and eight groups, allowing asymmetry for oil conditional on lagged factors reduces GDP errors by 2.7 and 1.5 percent, respectively.

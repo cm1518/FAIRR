@@ -1,0 +1,119 @@
+\section{Estimating Common Responses}\label{sec:estimation}
+
+\subsection{Estimating One Column at a Time}
+
+I estimate a target column of \eqref{eq:fair} by minimum distance. This limited-information estimator uses restrictions on the response of the factors to the shock of interest. It leaves the other columns unspecified. It also lets me use the part of the sample in which a particular historical series is available. I estimate four versions of a five-factor, five-shock economy. In a separate exercise I include the four measures jointly over their common dates.
+
+I extract principal components from the 101 balanced series that FRED-QD designates for factor estimation, following \citet{SW12}. The set excludes the two outcomes of primary interest, real GDP and the unemployment rate. I standardize each input and normalize the estimated factors to have sample covariance $I_r$. The first five components account for 41.6 percent of the standardized variation. I use five to allow the four sources of variation and one other shock in the joint exercise. The fifth and sixth eigenvalues are 3.89 and 2.86. The number of factors is a specification choice. I vary the number of factors between two and twelve below. A contemporaneous regression of each of the 209 series in its own units on a constant and the factors gives $\widehat\Lambda$.
+
+For each $h$ from 0 through 8, estimate
+\begin{equation}\label{eq:lp}
+ \widehat f_{t+h}=a_h+\beta_h^+ x_t^+ +\beta_h^-x_t^-+
+         \Gamma_h\widehat f_{t-1}+\xi_{t,h}.
+\end{equation}
+The comparison without controls sets $\Gamma_h=0$. Stack the nine estimated rows $\widehat\beta_h^{s\prime}$ in $\widehat B^s$. Let $G$ have a first column equal to one on impact and zero elsewhere. The other three columns are zero on impact and Gaussian functions of $h$ as in \eqref{eq:curve}, centered at 1, 4.5, and 8 with width 2. My estimate of the nine rows of responses for sign $s$, in the units of the 209 series, is
+\begin{equation}\label{eq:estimator}
+ \widehat{\mathcal R}^{s}=P_G\widehat B^s\widehat\Lambda',
+ \qquad P_G=G(G'G)^{-1}G'.
+\end{equation}
+The rows for the negative branch are signed slopes. The response to $-1$ reverses their sign. The common basis keeps the observable responses invariant to the choice of coordinates for the estimated factors. It reduces the number of coefficients describing one column across signs and horizons from $2(209)(9)=3{,}762$ unrestricted slopes to $2(5)(4)=40$ amplitudes and impacts, conditional on the loadings.
+
+Equation~\eqref{eq:estimator} is a restriction on the impulse responses themselves. Under the moments in \eqref{eq:orthogonal}, consistent estimation of the factor space and the correct basis, it targets the structural column. Appendix~\ref{app:proofs} gives the precise argument for a fixed series. More generally it estimates a smooth approximation to the conditional projection of common movements. Estimates at a given positive lag borrow information from later horizons. I also report unrestricted estimates that use the raw outcomes. The likelihood approach studied in Section~\ref{sec:mc} estimates centers and widths and models every column jointly.
+
+\textit{Sampling uncertainty.} I draw 30 blocks of eight consecutive calendar quarters with replacement, wrapping the calendar at the end \citep{PR}. Each sampled date carries its original lags and leads. Block multiplicities weight the estimating equations. The same weights apply to all outcomes and all shocks, including histories that only partly overlap. I recompute the productivity regression, shock scales, factor space, loadings, and response coefficients in 9,999 draws. Pointwise intervals use the 2.5 and 97.5 percentiles. For a family of estimates I use the 95th percentile of the largest absolute centered bootstrap deviation divided by its bootstrap standard error. Appendix~\ref{app:data} gives details. Inference conditions on the source series and their construction. It does not incorporate the original authors' first-stage estimation errors or uncertainty about the identifying assumptions.
+
+\subsection{How Much Does the Panel Change the Answer?}
+
+\begin{table}[htbp]
+\centering
+\caption{Average One-Year Sign Gaps}\label{tab:means}
+\tabstyle
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Real GDP} & \multicolumn{2}{c}{Unemployment rate}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Estimate & 95\% interval & Estimate & 95\% interval\\
+\midrule
+\rows{means}
+\bottomrule
+\end{tabular*}
+\notes{The first three rows use unfiltered four-quarter changes, in log points for GDP and percentage points for unemployment. The remaining rows use the one-year responses of the common components. Each row averages the four shock measures equally. Intervals are pointwise. Differences use paired estimates on identical dates for each shock.}
+\end{table}
+
+The first three rows of Table~\ref{tab:means} summarize the timing evidence. The next row shows that fitting common, smooth responses changes little on its own. For instance, the average GDP gap changes from $-0.97$ to $-0.94$. This estimate is close to the $-0.93$ I obtain when I estimate the responses of the factors separately at each horizon.
+
+What information should one hold fixed? A natural starting point is last year's growth in GDP and change in unemployment. I add the most recent quarterly observations on GDP growth, the change in unemployment, the change in the federal funds rate, the change in quarterly consumption price inflation, and oil price growth. These seven controls reduce the GDP gap to $-0.65$ and the unemployment gap to 0.31. Adding the five factors to these controls moves the estimates another 0.57 and $-0.32$ points, respectively. A small set of lags of the usual policy variables misses information in the panel.
+
+Using the five lagged factors alone reduces the magnitude of the GDP gap by 79 percent and the unemployment gap by 90 percent. The paired changes have 95 percent simultaneous intervals of $[0.10,1.38]$ and $[-0.82,-0.16]$ when the family comprises these two comparisons. Expanding the family to 16 estimates, including the raw before-and-after comparisons, raises the adjusted $p$-values to 0.113 and 0.022. The comparisons are exploratory. I put more weight on the direction of the change across specifications and on its economic size than on a particular cutoff.
+
+\articlefigure{1}{gaps}{One-Year Sign Gaps with and without Lagged Factors}{gaps}{Squares and circles show sums of the two responses to equally large opposite innovations. Lines show pointwise 95 percent intervals. All specifications project the responses onto the same factor space and the same Gaussian basis on identical dates within each shock measure.}
+
+Figure~\ref{fig:gaps} shows how the estimates change for the individual shocks. The largest change in GDP is for oil. Its gap rises from $-1.94$ to $-0.69$ log points. For technology it changes sign, from $-0.17$ to 0.53. The unemployment estimate falls for all four measures. Each change goes in the direction one would predict if large innovations occur when economic conditions are deteriorating.
+
+\subsection{Which Observations Matter?}
+
+To understand the changes, let $Y_t^*$ denote the one-year common outcome with the horizon weights implied by \eqref{eq:estimator}. If $\ell$ selects horizons zero through three, $Y_t^*=\sum_{h=0}^8(\ell'P_G)_h\widehat\lambda_i'\widehat f_{t+h}$. Let $\widetilde q_t$ be the residual from regressing $|x_t|/2$ on a constant and $x_t$. Denote by $\widehat\gamma$ the coefficients on lagged factors in the full regression for $Y_t^*$. Then
+\begin{equation}\label{eq:ovb}
+ \widehat\gap_{\rm no\ controls}-\widehat\gap_{\rm factors}
+ =\frac{\sum_t \widetilde q_t\,\widehat\gamma'
+           (\widehat f_{t-1}-\overline f_{-1})}{\sum_t \widetilde q_t^2}.
+\end{equation}
+This is an exact regression identity. The mean in the numerator is taken over the dates of the particular shock. The identity isolates the covariance of magnitude with the component of activity predicted by the initial state, conditional on the signed shock.
+
+Table~\ref{tab:sample} shows why it is misleading to think of the controls as eliminating large shocks. The shares of residual variation in magnitude retained after adding the factors range from 81 percent for oil to 98 percent for military news. Even a modest predictable component can matter if it is associated with a large movement in output. The first two principal components together account for $-0.58$ of the $-0.74$ GDP difference and 0.41 of the 0.49 unemployment difference. The first component has an absolute correlation of 0.93 with growth in payroll employment. The second has absolute correlations of 0.65 with the spread between Aaa corporate bonds and federal funds and 0.64 with manufacturing capacity utilization, all in their panel transformations. The decomposition by component depends on the chosen axes. The sum in \eqref{eq:ovb} does not.
+
+\articlefigure{.99}{episodes}{Contributions to the Change in the One-Year Estimates}{episode}{Bars partition the numerator in \eqref{eq:ovb} by the date of the shock. The left panel reverses the sign to show the increase in the GDP estimate in log points. The right panel shows the decline in the unemployment estimate in percentage points. The contribution of 2007Q4--2009Q2 to the monetary comparison is slightly negative on each scale and is close to zero.}
+
+Figure~\ref{fig:episode} partitions the same covariance by date. The early 1980s account for 0.58 of the 0.79 log point change for monetary policy. The period 2007Q4--2009Q2 accounts for 0.75 of the 1.24 change for oil. Across the four series, these episodes contribute 0.26 each to the change in GDP and 0.14 and 0.15 to the fall in the unemployment gap. Dropping both episodes and reestimating the model is a different calculation. It changes the estimated factors, loadings, and slopes. The unadjusted GDP estimate then falls in magnitude to $-0.34$, and the adjusted estimate is 0.01.
+
+\subsection{Positive and Negative Responses}
+
+\begin{table}[htbp]
+\centering
+\caption{Responses to Opposite Innovations after One Year}\label{tab:responses}
+\tabstyle\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Real GDP}&\multicolumn{4}{c}{Unemployment rate}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $+1$ & $-1$ & Sum & 95\% band & $+1$ & $-1$ & Sum & 95\% band \\
+\midrule
+\rows{responses}
+\bottomrule
+\end{tabular*}
+\notes{Estimates include five lagged factors. The last column for each outcome shows a simultaneous interval for the sum across the family of eight sums in the table. Real GDP is in log points and the unemployment rate in percentage points. Signs follow the original measures. Totals may differ from the sums of rounded entries.}
+\end{table}
+
+Table~\ref{tab:responses} separates the two responses. A tightening is followed by a 0.41 log point fall in the common component of GDP. An easing of the same size is followed by little change. For adverse oil news the estimated decline is 0.62. The response to favorable news is again close to zero. Both comparisons have the sign suggested by a greater sensitivity to bad news. The uncertainty about the difference is substantial. For example, the simultaneous band for the monetary gap runs from $-1.49$ to 0.63 log points. A negative point estimate for the effect of an increase in expected military purchases is another reason to examine what the common component captures.
+
+\articlefigure{1}{branches}{Responses of the Common Components to Each Sign}{paths}{Horizontal axes count quarters from impact. GDP is in log points and unemployment in percentage points. The two curves show actual responses, including the sign reversal for a negative innovation. Shading gives pointwise 95 percent intervals. The dotted line marks the fourth quarter. Inference on the sum uses paired draws, as in Table~\ref{tab:responses}.}
+
+The paths in Figure~\ref{fig:paths} also show why a single horizon is an incomplete description. After a tightening the estimated contraction continues beyond the first year. The response to adverse oil news flattens earlier. In both cases uncertainty increases with the horizon. These estimates leave open a role for sign asymmetries at longer horizons.
+
+\textit{What is lost by pooling?} I estimate the signed slope $A_h$ in \eqref{eq:gap} for a variable closely associated with each shock. These regressions allow the two responses to differ. In the raw data the four slopes have the expected signs (Table~\ref{tab:links}). In the common component some are much smaller. A standard deviation of spending news is associated with a 0.68 log point increase in government purchases after eight quarters in the raw data, but only 0.02 in their common component. The estimates measure the component of transmission shared with other variables. The exercise would give a poor estimate of a fiscal multiplier if it used the common response of purchases as the denominator.
+
+\begin{table}[htbp]
+\centering
+\caption{What Does Each Series Measure?}\label{tab:links}
+\tabstyle\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Raw outcome} & \multicolumn{2}{c}{Common component}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Variable & $h$ & Slope & 95\% interval & Slope & 95\% interval\\
+\midrule
+\rows{links}
+\bottomrule
+\end{tabular*}
+\notes{Slopes equal half the difference between the responses to $+1$ and $-1$. Both regressions control for magnitude and lagged factors. The raw outcome uses unrestricted horizons. Units are percentage points for the funds rate and log points for the other variables. Purchases are real government consumption and gross investment. Output per hour is for the nonfarm business sector. Intervals are pointwise.}
+\end{table}
+
+\subsection{How Common Are the Differences?}
+
+Among the 836 one-year comparisons, 98 individual 95 percent intervals exclude zero without controls. Of these, 75 concern oil and 23 concern monetary policy. Adding lagged factors leaves 14, six for monetary policy and eight for technology. The former include housing starts and the latter include employment in several service industries. No interval excludes zero after simultaneous adjustment across the panel in either specification. Even the more focused family of eight GDP and unemployment comparisons yields a smallest adjusted $p$-value of 0.065 before controls and 0.436 afterward.
+
+These counts describe a highly dependent set of estimates. For each shock, the responses of all 209 series come from the same five factor responses and the same historical observations. The counts give neither a fraction of structural effects that differ by sign nor a test of equality of the two specifications.
+
+A large number of modest differences could escape a test based on the single largest statistic. I therefore take the root mean square of the 836 ratios of estimated gaps to their standard errors. I compare it with the same statistic for the centered block draws. This test allows the gaps to have opposite signs across series. The $p$-value is 0.186 without controls and 0.454 with the lagged factors. For oil alone the corresponding values are 0.038 and 0.307. The first of these oil comparisons is one of four. A Bonferroni correction across the four raises its $p$-value to 0.152. Section~\ref{sec:mc} asks how much power the tests have.
+
+As a check on the economic content of the extra coefficient, I leave out each of six contiguous blocks of dates in turn. I reestimate the factors and both response specifications without the block and its surrounding history. I then ask whether including magnitude reduces the squared error in accounting for actual four-quarter changes, given the realized shock measure. With oil news and no controls, the average squared error falls by 10.0 percent for GDP and 9.3 percent for unemployment. With lagged factors the improvements are 0.8 and 0.6 percent. For the three other shocks the extra coefficient fails to reduce GDP errors in either specification. This is a test of fit on held-out dates. Forecasting without knowing the shock would be a different exercise.

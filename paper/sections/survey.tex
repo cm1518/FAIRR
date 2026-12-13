@@ -1,0 +1,25 @@
+\subsection{What Did Forecasters Expect?}
+
+The comparison so far uses today's estimates of the state of the economy. Did forecasters at the time also expect weaker growth? For a shock in quarter $t$, I take the Survey of Professional Forecasters conducted in quarter $t-1$ \citep{spf}. The survey gives median forecasts for the level of output and the unemployment rate in the survey quarter and four quarters later. I use the log ratio of the two output forecasts, times 100, and the difference between the two unemployment forecasts. The survey thus covers the same year as the responses.
+
+I measure the realization using the Philadelphia Fed vintage for quarter $t+4$ \citep{CS,rtdsm}. This vintage reports both endpoints in the same units. I run three regressions with the same dates and regressors. The dependent variables are the forecast, the realization, and their difference, defined as realization less forecast. The gap in the realization must equal the sum of the other two gaps.
+
+\begin{table}[htbp]
+\centering
+\caption{The Outlook before Large Innovations}\label{tab:survey}
+\tabstyle
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Real output} & \multicolumn{2}{c}{Unemployment rate}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Estimate & 95\% interval & Estimate & 95\% interval\\
+\midrule
+\rows{survey}
+\bottomrule
+\end{tabular*}
+\notes{Each entry averages the four coefficients on $|x_t|/2$, with a constant and $x_t$ in every regression. The middle three rows use the realization as the dependent variable, adding the two survey forecasts, five lagged factors, or both. The last three rows restrict the sample to surveys starting in 1992Q1, when the survey switched from real GNP to real GDP. Units are log points and percentage points. Intervals are pointwise. Appendix~\ref{app:data} gives the dates and resampling details.}
+\end{table}
+
+For all four measures the previous quarter's forecasts point to lower output growth and higher unemployment when the shock turns out to be large. On average, 0.45 of a 1.02 log point shortfall in output appears in the forecast (Table~\ref{tab:survey}). The corresponding figures for unemployment are 0.21 and 0.62 percentage points. The intervals for both forecast coefficients include zero. There is also substantial weakness that forecasters missed. Adding the forecasts as controls for the realized outcomes leaves gaps of $-0.51$ and 0.34.
+
+The timing of this evidence matters. In surveys since 1992 the mean gap in forecast output growth is essentially zero, even though the mean gap in realized growth is $-0.81$. The sample is shorter, and both estimates are imprecise. The survey provides some support for a deterioration in the outlook before large shocks over the full sample. It gives little reason to assume that private forecasters could see all the weakness that lagged factors in revised data pick up.

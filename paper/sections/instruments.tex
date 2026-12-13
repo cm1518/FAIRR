@@ -1,0 +1,42 @@
+\section{What If the Shock Is Measured with Error?}\label{sec:instruments}
+
+A series can be a useful instrument for a monetary policy shock even when it frequently gets the sign of the shock wrong. In a linear model a common scale factor can cancel when one normalizes responses by the impact on a policy variable \citep{SW18}. For sign asymmetry there are two scale factors. A normalization that corrects one coefficient can leave substantial attenuation in the other. This observation complements the proxy analysis of \citet{FFGS}.
+
+\subsection{One Reading and Two Readings}
+
+I first impose the measurement model used in the full likelihood. For $l=1,2$ let
+\begin{equation}\label{eq:proxy}
+ m_{lt}=\alpha_l+\omega_l\left(
+ d_l\sqrt{\rho_l}\,\eps_{1t}+\sqrt{1-\rho_l}\,\eta_{lt}\right),
+ \qquad 0<\rho_l\leq1 .
+\end{equation}
+The structural shock and the two errors are mutually independent standard normals, independent over time and independent of other shocks and idiosyncratic errors. The sign $d_l\in\{-1,1\}$ orients the reading, $\omega_l>0$ fixes units, and $\rho_l$ is the share of variance due to the shock. A single reading's marginal variance gives no information on that share when $\omega_l$ is free. A calibration or additional restrictions on the system do work here. Fixed reliability can be particularly restrictive for high-frequency monetary data \citep{SRP,AMW}.
+
+\begin{prop}\label{prop:proxy}
+Suppose an outcome $Y$ has response $A\eps+D|\eps|/2$ to $\eps=\eps_{1t}$ and an additive remainder independent of $\eps$ and the measurement errors. Let $z=d_l(m_{lt}-\alpha_l)/\omega_l$ and $r_z=\sqrt{\rho_l}$. The coefficients on $z$ and $|z|/2$, with an intercept, are $r_z A$ and $L(r_z)D$, where
+\begin{equation}\label{eq:atten}
+ L(r_z)=\frac{2}{\pi-2}
+ \left(\sqrt{1-r_z^2}+r_z\arcsin(r_z)-1\right).
+\end{equation}
+With two readings, let $M_l=m_{lt}-\E m_{lt}$. Then
+\begin{equation}\label{eq:two}
+ D=\frac{2}{\sqrt{2/\pi}}\,
+ \frac{\Cov(M_1M_2,Y)}{\Cov(M_1,M_2)} .
+\end{equation}
+\end{prop}
+
+Appendix~\ref{app:proofs} gives the proof. When reliability is 0.25, the ordinary slope retains 50 percent of its value. The gap retains only 22.4 percent. Dividing both estimates by the same first stage would leave less than half of the gap. As reliability approaches zero, the coefficient on magnitude shrinks in proportion to $\rho_l$ while the ordinary slope shrinks in proportion to $\sqrt{\rho_l}$.
+
+Equation~\eqref{eq:two} exploits a feature of the sign specification. Under symmetry of the structural shock, the signed term drops out of its covariance with the product of the readings. The absolute term remains. The readings' two unknown loadings cancel in the ratio. For a symmetric, unit-variance shock with a known finite third absolute moment, $\E|\eps|^3-\E|\eps|$ replaces $\sqrt{2/\pi}$. The identity requires nonzero variance in shock magnitude and independent measurement errors or equivalent product restrictions. Two instruments that share news about the economic outlook can satisfy conventional linear moments and violate these restrictions.
+
+\subsection{Monetary Policy and Oil News}
+
+I pair the narrative monetary series first with the high-frequency measure of \citet{BS} and then with the monetary component of \citet{JK}. The first overlap contains 79 quarters and the second 71. The correlations are 0.18 and 0.36. The covariance in the denominator of \eqref{eq:two} is only 1.75 and 1.70 bootstrap standard errors from zero, respectively. I use a \citet{Fieller} confidence set, testing the moment at each proposed value of the gap before dividing. After conditioning on lagged factors, all four 95 percent sets, two pairs times two outcomes, comprise the real line. This exercise grants the independent-reading model despite differences in the timing and content of policy announcements.
+
+Oil provides a useful comparison of two distinct ways of using an instrument. The estimated news shock of \citet{Kanzig} is available before the futures surprise. Restricting both series to the same dates beginning in 1983Q3, the one-year conditional GDP gap is $-0.41$ using the recovered shock and 0.05 using the surprise (Table~\ref{tab:other}). The two measures have their own standard deviations. No constant normalization makes their signed slopes and their sign gaps directly comparable under \eqref{eq:atten}.
+
+I also consider a less parametric experiment. Use the OPEC announcement surprise $s_t$ and $|s_t|$ as instruments for the recovered quarterly news innovation $x_t$ and $|x_t|/2$. I ask what these two moments imply about the gap for actual, four-quarter GDP growth and unemployment changes. This requires exclusion for \emph{both} instruments and sufficient independent variation in the two first stages. It treats the recovered shock as the exposure of interest. If that shock itself contains measurement error, the resulting gap need not be the gap for latent oil news.
+
+On the 143 dates with four-quarter outcomes, the correlation between the two signed series is 0.28. The correlation between their magnitudes is 0.20. Projecting a joint \citet{AR} confidence set onto the gap, in the spirit of \citet{MSW}, leaves the entire real line for each outcome. With lagged factors, fixing the nuisance signed slope at zero gives a maximum test statistic over all proposed gaps of 5.44 for GDP and 3.79 for unemployment. Both lie below the 5 percent critical value of 5.99. Appendix~\ref{app:inference} shows how to verify this result without truncating the range of possible effects.
+
+Thus the historical series yield a relatively precise comparison of average gaps before and after conditioning. The instruments give much less information about structural differences between the effects of opposite innovations. This is one reason to be cautious about interpreting the fall in the average GDP gap as a bound on the effects of policy mistakes.

@@ -1,0 +1,54 @@
+\subsection{Proof of Proposition~\ref{prop:inverse}}
+
+Write $P=\Psi_0^+$ and $N=\Psi_0^-$. Let $b$ be the factor innovation left after subtracting the lagged responses. The problem is to solve
+\[
+ b=Pu-Nv,\qquad u\geq0,\quad v\geq0,\quad u'v=0.
+\]
+The solution gives $\eps=u-v$. Conversely, $u=\max(\eps,0)$ and $v=\max(-\eps,0)$ are uniquely determined by $\eps$. If $N$ is singular, start with a strictly positive $v$, set $u=0$, and perturb $v$ by a sufficiently small multiple of a nonzero null vector of $N$. This gives the same $b$ and a different shock. Thus $N$ must be nonsingular.
+
+For nonsingular $N$ the equation is $v=Au-N^{-1}b$ with $A=N^{-1}P$. The linear complementarity theorem of \citet{Murty} gives a unique solution for every right-hand side if and only if every principal minor of $A$ is strictly positive. Select the positive columns indexed by $I$ and denote the resulting matrix by $M_I$. The columns of $N^{-1}M_I$ outside $I$ are columns of the identity. Expanding along these columns gives
+\[
+ \det(M_I)=\det(N)\det(A_{II}).
+\]
+The empty minor is one. The required condition is therefore exactly the common nonzero sign in the proposition. Recursion gives the entire history once initial shocks are fixed. For a simple failure of an endpoint check, set $N=I_2$ and $P=-I_2$. Both determinants are positive. Each mixed determinant is negative, and a strictly negative $b$ has four distinct preimages. \hfill$\square$
+
+\textit{Initial conditions.} A separate sufficient condition limits dependence on the initial history. Define a nonnegative matrix
+\begin{equation}\label{eq:bound}
+ K_{ij}=\max_s\sum_{h=1}^H\max_{a\in\{+,-\}}
+               |(M_s^{-1}\Psi_h^a)_{ij}|.
+\end{equation}
+If a positive vector $w$ satisfies $\gamma=\max_i(Kw)_i/w_i<1$, the maximum weighted error over a block of $H$ past shocks shrinks by at least the factor $\gamma$ over the next block. To see this, follow the segment between two contemporary residuals. The inverse is continuous and piecewise linear, so its change is a convex combination of $M_s^{-1}$ applied to the residual difference. Each lagged column's secant is a convex combination of its two signed columns. If the maximum past error in coordinate $j$ is at most $w_j d$, the current error in coordinate $i$ is at most $(Kw)_i d$. Induction over $H$ steps proves the claim. In the two simulation designs in Appendix~\ref{app:computation}, $\gamma$ is 0.866 for recursive impacts with $w=(1,1)'$ and 0.909 for dense impacts with $w=(1.25,1)'$. I do not impose this sufficient condition on the projection estimates.
+
+\subsection{Rotation Invariance and the Control Comparison}
+
+Let $F$ be the matrix with row $t$ equal to $\widehat f_t'$. Replacing $F$ with $FC'$ changes $\widehat B^s$ to $\widehat B^s C'$ because it leaves the column space of the lagged controls unchanged. It changes $\widehat\Lambda'$ to $C^{-\prime}\widehat\Lambda'$. In \eqref{eq:estimator} these changes cancel. This argument uses a common linear basis across coordinates. Fitting a different nonlinear shape for each rotated factor need not give the same result.
+
+\textit{Estimated factors.} Here is a sufficient set of conditions for recovering a response column. Keep $r,H,G$ fixed with $G$ of full column rank. For a fixed series $i$ and shock $j$, write $b_i^s$ for the vector with entries $\lambda_i'\Psi_h^s\iota_j$. Let $T$ and the number of indicators used for extraction increase. Use centered factors, with the intercept in \eqref{eq:panel} adjusted accordingly. Suppose there are nonsingular matrices $C_T$ such that, writing $\check f_t=C_T^{-1}\widehat f_t$,
+\[
+  T^{-1}\sum_t\|\check f_t-f_t\|^2=o_p(1).
+\]
+This is a high-level condition on the strength of the factors and the dependence of measurement errors. See \citet{Bai} for primitive conditions on large panels. Assume the observed shock dates have positive limiting frequency, the measured innovation converges in mean square on these dates to the target in the chosen units, and the sample second moments of the regressors and outcomes with the true factors and shocks converge to finite population moments. Require nonsingularity of the second moments of both regression designs and the moment restrictions in \eqref{eq:orthogonal} on the available dates. For the loading regression also require $\E[f_te_{it}]=0$.
+
+Under these conditions column $i$ of $\widehat{\mathcal R}^s$ converges in probability to $P_G b_i^s$. To see this, use rotation invariance to work entirely with $\check f_t$. The average squared factor error remains $o_p(1)$ on any of the finitely many shifted estimation samples, since their lengths are proportional to $T$. The positive and negative parts of the measured shock inherit its convergence because both transformations are Lipschitz. By Cauchy--Schwarz, replacing the true factors and shocks changes each second moment by $o_p(1)$. Continuity of matrix inversion gives convergence of the loading and both signed coefficients to their population counterparts. Equation~\eqref{eq:orthogonal} identifies the target coefficients, so multiplication by the fixed projection gives the result. If $b_i^s$ lies in the span of $G$, the limit is $b_i^s$ itself.
+
+This argument neither treats a noisy proxy as a consistent shock estimate nor supplies a simultaneous limit theory for all 209 outcomes. Section~\ref{sec:instruments} studies measurement error. Section~\ref{sec:mc} checks the sampling procedure on panels of the observed dimensions.
+
+\textit{Conditioning on the state.}
+To derive \eqref{eq:ovb}, first form the outcome $Y_t^*$. Common dates and weights mean that the regression operator commutes with the sums over horizons and factor coordinates. Multiply the full regression by $\widetilde q_t$ and sum. The intercept, the signed regressor, and the full residual all drop out. Dividing by $\sum_t\widetilde q_t^2$ gives the coefficient from the short regression on the left, and the full coefficient plus the covariance term on the right. Subtracting any constant from each column of the factors leaves the total unchanged. For the decomposition by period I subtract the mean over the estimation dates for that shock, so that the contribution of a typical initial state is zero.
+
+\subsection{Proof of Proposition~\ref{prop:proxy}}
+
+Joint normality implies $\Cov(z,\eps)=r_z$. Symmetry gives $\Cov(z,|\eps|)=\Cov(|z|,\eps)=0$. To compute the remaining covariance, write $z=R\cos\theta$ and $\eps=R\cos(\theta-\phi)$, where $\cos\phi=r_z$, $\theta$ is uniform on $[0,2\pi)$, and $R$ is independent with $\E R^2=2$. Integrating over the arcs on which the two cosines have the same and opposite signs gives
+\[
+ \E |z\eps|=\frac1\pi\int_0^{2\pi}
+      |\cos\theta\cos(\theta-\phi)|\,d\theta
+  =\frac2\pi\{\sin\phi+(\pi/2-\phi)\cos\phi\}.
+\]
+Subtract $2/\pi$ and divide by $\Var(|z|)=1-2/\pi$ to obtain $L(r_z)$.
+
+For two readings write $M_l=b_l\eps+\nu_l$ with $b_l=\omega_l d_l\sqrt{\rho_l}$. Independence implies $\Cov(M_1,M_2)=b_1b_2$ and
+\[
+ \Cov(M_1M_2,Y)=b_1b_2\left\{A\E\eps^3+
+    \tfrac{D}{2}(\E|\eps|^3-\E|\eps|)\right\}.
+\]
+Since $\E\eps^3=0$ and $\E|\eps|^3=2\sqrt{2/\pi}$ for a standard normal, solving gives \eqref{eq:two}. The argument applies to sums across horizons and linear combinations of outcomes. If the two errors have covariance $\tau$ independent of the innovation and outcome, the denominator becomes $b_1b_2+\tau$ while the numerator is unchanged. The independence assumption is consequential even in this simple case. \hfill$\square$

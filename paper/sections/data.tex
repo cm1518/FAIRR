@@ -1,0 +1,49 @@
+\clearpage
+\section{When Do Large Shocks Occur?}\label{sec:data}
+
+Consider a series $x_t$ used to measure a shock and an outcome $y_{t+h}$. Normalize $x_t$ by its sample standard deviation, preserving its economic zero. Write the fitted change relative to $x_t=0$ as
+\begin{equation}\label{eq:gap}
+ R_h(x)=R_h^+ x^+ + R_h^- x^-
+       = A_h x + D_h \frac{|x|}{2},\qquad x^+=\max(x,0),\quad x^-=\min(x,0),
+\end{equation}
+where $A_h=(R_h^++R_h^-)/2$ and $D_h=R_h^+-R_h^-$. Since $R_h(-1)=-R_h^-$, the two responses \emph{sum} to $D_h$. I call this sum the sign gap. It is invariant to reversing the coding of a shock. Under a causal interpretation $D_h/2$ is the expected effect of an equal chance of $+1$ and $-1$ relative to no shock. In the data I first treat \eqref{eq:gap} as a regression with an intercept. The coefficient on $|x_t|/2$ can be estimated for outcomes dated before the shock just as easily as for outcomes dated after it.
+
+\subsection{The Panel and the Four Measures}
+
+I use the October 2026 vintage of FRED-QD \citep{MN,freddata}. It contains 245 series from 1959Q1 through 2026Q3. I apply the transformations supplied with the vintage before selecting 1960Q1--2019Q4. Starting in 1960 leaves room for differencing. Ending in 2019 prevents the shutdown and reopening of the economy from dominating the estimation of the factors. I retain the 209 series observed in all 240 quarters. The factor estimates use revised data. Real GDP growth is $100$ times the quarterly log difference. The change in the unemployment rate is in percentage points.
+
+I obtain the four shock measures from the harmonized data set of \citet{adamsdata}, also used by \citet{AB} and \citet{AM}. I sum monthly observations when all three months are available. I keep reported zeros and leave missing observations missing. Each series uses its own available history within the sample. Restricting all four measures to common dates would discard 108 quarters of the productivity series.
+
+\begin{table}[hbp]
+\centering
+\caption{Variation in the Four Shock Measures}\label{tab:sample}
+\tabstyle\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrlrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Quarters} & Fit & \multicolumn{2}{c}{Largest shock} & Variation\\
+\cmidrule(lr){3-5}\cmidrule(lr){7-8}
+Measure & Available dates & $+$ & $0$ & $-$ & $T$ & Quarter & Share & retained\\
+\midrule
+\rows{sample}
+\bottomrule
+\end{tabular*}
+\notes{Counts refer to the available series before imposing the estimation window. The fit uses dates with four prior and eight subsequent quarters of panel data. Share is the largest squared observation divided by the sum of squares. The last column gives the fraction of variation in $|x_t|$ left after adding lagged factors to a regression on a constant and $x_t$. The denominator is the residual sum of squares before adding the factors.}
+\end{table}
+
+\textit{Monetary policy.} I use the narrative series of \citet{RR}, extended by Wieland and distributed with the data for \citet{Ramey16}. Positive values are unexpected tightenings. A standard deviation of the quarterly sum is 0.59 percentage points. The observation for 1980Q2 accounts for 31 percent of the sum of squared observations (Table~\ref{tab:sample}).
+
+\textit{Fiscal policy.} I use \citeauthor{Ramey}'s (\citeyear{Ramey}) news about future military spending. I divide the dollar revision by the previous quarter's nominal GDP, approximated by real GDP times the GDP price index divided by 100. One standard deviation amounts to 1.18 percent of annualized GDP. A positive observation signals an increase in expected purchases. Only 51 of 216 quarters contain news. Just 19 contain downward revisions. The timing of a revision can differ substantially from the timing of an expenditure.
+
+\textit{Technology.} I regress the utilization-adjusted growth rate of total factor productivity of \citet{Fernald} on a constant and four of its own lags. I use the residual, allowing for observations before 1960 to form the lags. A positive value means faster productivity growth than this autoregression predicts. Adjusting for utilization and removing own lags need not eliminate cyclical variation in measured productivity.
+
+\textit{Oil supply.} I use the oil supply news shock of \citet{Kanzig}. A positive value signals news that raises oil prices. The distinction between the estimated shock and its external instrument matters. All 582 monthly observations in the harmonized file match the recovered shock in the June 2023 release of the original data. Section~\ref{sec:instruments} uses the separate futures price surprise around OPEC announcements.
+
+\subsection{A Comparison Before and After the Shock}
+
+For each measure I regress quarterly GDP growth and the change in unemployment on $1,x_t,|x_t|/2$. I do this at each horizon from four quarters before to eight quarters after $t$, keeping the dates $t$ fixed. The first eligible date is 1961Q1 and the last is 2017Q4. An outcome need only be observed at $t+h$ even if the source stops reporting the shock before then. I give each measure a weight of one-fourth. This is a summary of four experiments in their own units. It does not require that a standard deviation of military news and a standard deviation of oil news represent the same change in resources.
+
+\articlefigure{1}{timing}{Activity Already Weakens before Large Innovations}{timing}{Each dot is the equally weighted average of four coefficients on $|x_t|/2$, controlling for an intercept and $x_t$. Outcomes are raw quarterly changes. The vertical line separates the preceding quarters from the shock quarter and subsequent quarters. Shading gives pointwise 95 percent intervals from common calendar blocks described in Section~\ref{sec:estimation}.}
+
+Figure~\ref{fig:timing} shows that GDP growth is lower in \emph{each} of the four preceding quarters. The analogous estimates for unemployment are all positive. In the year before the shock the GDP coefficient is $-0.88$. In the four quarters beginning with the shock it is $-0.97$. The difference is $-0.09$, with a 95 percent interval of $[-0.75,0.42]$. The unemployment coefficients are 0.43 and 0.55. Here the difference is 0.12, with an interval of $[-0.20,0.49]$. I use this comparison as a diagnostic. Simply subtracting last year's growth imposes a coefficient of one on that growth in forecasting the next year.
+
+A familiar linear check could easily miss the pattern. Regressing the preceding year's outcomes on a constant and the signed series alone gives mean coefficients of $-0.07$ for GDP and 0.02 for unemployment. Both intervals contain zero. The coefficient on magnitude for GDP in the preceding year is negative for each of the four series. The technology measure stands out. Its magnitude is associated with a 0.77 percentage point increase in the unemployment rate \emph{before} the innovation. This association survives a simultaneous test over the eight preceding-year comparisons ($p=0.009$). The difference between a signed innovation and its magnitude motivates the model.

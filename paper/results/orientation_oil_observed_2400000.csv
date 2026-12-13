@@ -1,0 +1,5 @@
+"target","mode","chain","seed","sweeps","thin","negative_fraction","switches"
+"oil","observed",1,912400,2400000,1000,1,0
+"oil","observed",2,912401,2400000,1000,0,0
+"oil","observed",3,912402,2400000,1000,0,0
+"oil","observed",4,912403,2400000,1000,0,0

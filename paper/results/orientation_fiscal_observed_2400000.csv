@@ -1,0 +1,5 @@
+"target","mode","chain","seed","sweeps","thin","negative_fraction","switches"
+"fiscal","observed",1,912200,2400000,1000,0,0
+"fiscal","observed",2,912201,2400000,1000,0.375833333333333,462
+"fiscal","observed",3,912202,2400000,1000,1,0
+"fiscal","observed",4,912203,2400000,1000,1,0

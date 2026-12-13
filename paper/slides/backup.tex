@@ -1,0 +1,266 @@
+\section{Additional evidence}
+\begin{frame}[label=guide]{Additional evidence and derivations}
+\begin{columns}[onlytextwidth,t]
+\begin{column}{.47\linewidth}
+\emphline{Data and responses}\par\medskip
+\jump{support}{Available histories}\par\smallskip
+\jump{columns}{Estimating the target column}\par\smallskip
+\jump{branches}{Paths of the two responses}\par\smallskip
+\jump{identity}{Which dates account for the change?}\par\smallskip
+\jump{fit}{Held-out observations}\par\smallskip
+\jump{robustness}{Alternative specifications}\par\smallskip
+\jump{links}{Common and raw outcomes}
+\end{column}
+\begin{column}{.49\linewidth}
+\emphline{Identification and computation}\par\medskip
+\jump{inverse}{Conditional shock recovery}\par\smallskip
+\jump{bias}{Predictable magnitude}\par\smallskip
+\jump{product}{Two noisy readings}\par\smallskip
+\jump{oiliv}{Weak instruments for oil news}\par\smallskip
+\jump{coverage}{Coverage with five factors}\par\smallskip
+\jump{wide}{Power across 209 series}\par\smallskip
+\jump{sampler}{Joint sampling}\par\smallskip
+\jump{chains}{Four U.S. chains}
+\end{column}
+\end{columns}
+\backto{answer}
+\end{frame}
+
+\begin{frame}[label=support]{The four measures overlap for 132 quarters}
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr r lrr@{}}
+\toprule
+ & Window & $+$ & $0$ & $-$ & Fit & Largest & Share & Left\\
+\midrule
+\rows{sample}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Fit requires four prior quarters and eight subsequent quarters. Share is the largest squared shock divided by the sum of squares. Left is the share of residual variation in magnitude retained after adding factors to a regression on the signed shock and a constant.}
+\medskip
+On the common dates, 1975Q1--2007Q4, the adjusted GDP gap averages $-0.29$ when I enter the measures separately and $-0.15$ when I enter them together. Only six quarters have negative military news.
+\backto{sources}
+\end{frame}
+
+\begin{frame}[label=columns]{Estimate the column for the measured shock}
+Each horizon from 0 to 8 uses the same dates within a shock measure.
+\[
+ \widehat f_{t+h}=a_h+\beta_h^+x_t^++\beta_h^-x_t^-
+                  +\Gamma_h\widehat f_{t-1}+\xi_{t,h}.
+\]
+Stack $\widehat\beta_h^{s\prime}$ by horizon in $\widehat B^s$. Let $G$ contain the impact indicator and three Gaussian terms for positive lags.
+\[
+ \widehat{\mathcal R}^s=G(G'G)^{-1}G'\widehat B^s\widehat\Lambda'.
+\]
+The Gaussian centers are 1, 4.5 and 8. Widths equal 2. This restriction commutes with rotation of the factor coordinates.
+\smallnote{Other shocks at all relevant dates must be orthogonal to both residualized signed parts to recover the structural column. \hfill\jump{shape}{Lag curves}\ \jump{design}{Design}}
+\end{frame}
+
+\begin{frame}[label=branches]{The estimated effects of a tightening build over time}
+\plotpaper{.78}{branches}
+\smallnote{Quarters since impact. GDP in log points, unemployment in percentage points. Shading gives pointwise 95\% intervals. \hfill\jump{gaps}{One-year gaps}}
+\end{frame}
+
+\begin{frame}[label=identity]{What component disappears when I add lagged factors?}
+Let $\widetilde q_t$ be the residual from regressing $|x_t|/2$ on a constant and $x_t$. Let $\widehat\gamma$ measure how lagged factors predict the one-year common outcome in the full regression.
+\[
+ \widehat\gap_{\rm no\ controls}-\widehat\gap_{\rm factors}
+ =\frac{\sum_t\widetilde q_t\,\widehat\gamma'
+  (\widehat f_{t-1}-\overline f_{-1})}{\sum_t\widetilde q_t^2}.
+\]
+Each date contributes a term to the numerator. The first two factors account for 0.58 of the 0.74 log point GDP adjustment.
+\bigskipline
+Between 81\% and 98\% of the variation in $\widetilde q_t$ remains after conditioning.
+\backto{episodes}
+\end{frame}
+
+\begin{frame}[label=fit]{Does the second slope improve fit on held-out dates?}
+I leave out six contiguous blocks in turn and refit the factors and responses without overlapping histories.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{GDP}&\multicolumn{2}{c}{Unemployment}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & No controls & Factors & No controls & Factors\\
+\midrule
+\rows{holdout}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Percent reduction in mean squared error for actual annual changes. Negative entries indicate a deterioration. Scores condition on the realized innovation.}
+The gain for oil falls below 1\% for both outcomes once I include lagged factors.
+\backto{scope}
+\end{frame}
+
+\begin{frame}[label=robustness]{A small set of aggregates misses part of the adjustment}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Mean one-year gap & GDP & Unemployment\\
+\midrule
+No controls & $-0.94$ & $0.54$\\
+Seven aggregate controls & $-0.65$ & $0.31$\\
+Five lagged factors & $-0.20$ & $0.05$\\
+Both sets of controls & $-0.07$ & $0.00$\\
+\midrule
+Five factors, unrestricted raw outcomes & $-0.25$ & $0.03$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Aggregates are last year's GDP growth and change in unemployment plus the latest quarterly transformations of GDP, unemployment, the federal funds rate, consumption prices and oil prices.}
+\backto{design}
+\end{frame}
+
+\begin{frame}[label=links]{The panel leaves out much of the purchases response}
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+& & &\multicolumn{2}{c}{Raw outcome}&\multicolumn{2}{c}{Common part}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Variable & Lag & Slope & 95\% interval & Slope & 95\% interval\\
+\midrule
+\rows{links}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Signed slope $A_h$ with magnitude and lagged factors held fixed. The funds rate is in percentage points and other responses are in log points.}
+\medskip
+The common purchases response is too small and uncertain to serve as a reliable denominator for a fiscal multiplier.
+\backto{sources}
+\end{frame}
+
+\section{Additional derivations}
+\begin{frame}[label=inverse]{When can we recover the shocks given the coefficients?}
+Subtract the lagged terms from the factor path. Build $M_s$ by selecting column $j$ from $\Psi_0^+$ or $\Psi_0^-$ according to its sign.
+\medskip
+\begin{center}
+\emphline{All $2^r$ determinants must be nonzero and have the same sign.}
+\end{center}
+For $A=(\Psi_0^-)^{-1}\Psi_0^+$ and positive columns $I$,
+\[
+ \det M_s=\det(\Psi_0^-)\det(A_{II}).
+\]
+Positive principal minors give the unique solution of the associated complementarity problem. The result conditions on initial shocks. Economic labeling still requires restrictions.
+\smallnote{Barnichon and Matthes (2018, online appendix) and Murty (1972). \hfill\jump{model}{Factor FAIR}}
+\end{frame}
+
+\begin{frame}[label=bias]{The spurious response inherits the shape of an earlier shock}
+Let $B_{h+1}$ be the effect of $v_{t-1}$ on activity at $t+h$ and $D_h$ the true sign gap for $x_t$. Write $m=\E|x_t|$.
+\[
+ \Cov(|x_t|,v_{t-1})=-\kappa m,
+ \qquad \operatorname{Var}(|x_t|)=1-m^2.
+\]
+The coefficient on $|x_t|/2$, holding $x_t$ fixed, is
+\[
+ D_h-\textcolor{rust}{\frac{2\kappa m}{1-m^2} B_{h+1}}.
+\]
+A positive effect of $v$ on output induces a negative gap. Controlling for $v_{t-1}$ removes this term in the example.
+\backto{state}
+\end{frame}
+
+\begin{frame}[label=product]{Two independent measurements yield a product moment}
+Let $M_\ell=b_\ell\eps+\nu_\ell$ be centered readings of a standard normal shock. The errors are independent of each other, the shock, and the outcome's other determinants.
+\[
+ D=\frac{2}{\sqrt{2/\pi}}\,
+ \frac{\Cov(M_1 M_2,Y)}{\Cov(M_1,M_2)} .
+\]
+The signed response drops out of the numerator. Both moments contain $b_1b_2$.
+\bigskipline
+The covariance between Romer--Romer and Bauer--Swanson readings is 1.75 standard errors from zero. With Jaroci\'nski--Karadi it is 1.70. The conditional 95\% sets for both gaps are the entire real line.
+\smallnote{\hfill\jump{proxy}{Attenuation}\ \jump{instruments}{Instruments}}
+\end{frame}
+
+\begin{frame}[label=oiliv]{Oil news and the announcement surprise are different series}
+Instrument recovered oil news $x$ and $|x|/2$ with the announcement surprise $s$ and $|s|$. This requires exclusion for both instruments.
+\medskip
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Maximum statistic with signed slope zero & GDP & Unemployment\\
+\midrule
+No controls & 4.94 & 3.13\\
+Lagged factors & 5.44 & 3.79\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 5\% critical value is 5.99. For every gap there is a signed slope that passes the two-moment test. The confidence set is the entire real line.
+\smallnote{143 dates, 1983Q3--2019Q1. Anderson--Rubin inversion with eight Bartlett lags. \hfill\jump{instruments}{Instruments}}
+\end{frame}
+
+\section{Simulation and computation}
+\begin{frame}[label=coverage]{Predictable volatility distorts conventional inference}
+Every response is symmetric. With $\kappa=0.5$, the preceding state changes the volatility of four innovations.
+\medskip
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{GDP}&\multicolumn{2}{c}{Unemployment}&All eight\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$\kappa$&Controls&Mean&Coverage&Mean&Coverage&Coverage\\
+\midrule
+\rows{coverage}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{The first two coverage columns use 95\% intervals for the average across shocks. The last column covers the eight separate gaps simultaneously. Each design uses 500 replications with 399 block draws.}
+\backto{power}
+\end{frame}
+
+\begin{frame}[label=wide]{Can the panel detect differences that GDP misses?}
+I compare two statistics across 836 gaps in 500 simulated panels per row.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{No controls}&\multicolumn{2}{c}{Lagged factors}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+GDP gaps & $\kappa$ & RMS & Maximum & RMS & Maximum\\
+\midrule
+\rows{wide}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Rejection rates at 5\% for the root mean square and maximum absolute $t$-statistic. With $\kappa=0.5$ the volatility of the four shocks depends on last quarter's state.}
+With four gaps of $-0.35$, rejection rises from 19\% to 55\%. \hfill\jump{power}{Return}
+\end{frame}
+
+\begin{frame}[label=sampler]{The likelihood couples response shapes and latent histories}
+The C++ sampler alternates Gaussian regressions, truncated normal shock draws, and Metropolis proposals.
+\begin{itemize}
+\item \textbf{Baseline.} Move both impact slopes and the lag curves for one shock and one receiving factor together.
+\medskip
+\item \textbf{Column.} Extend the proposal to all receiving factors.
+\medskip
+\item \textbf{Transport.} Move a response column with the latent shock histories using a banded Gaussian approximation.
+\end{itemize}
+\smallnote{No rejection among 2,516 Geweke checks after a Holm correction. This tests invariance in small models. Convergence on a particular panel requires a separate check.}
+\backto{mcmc}
+\end{frame}
+
+\begin{frame}[label=chains]{The U.S. chains disagree about one-year gaps}
+Two factors, two shocks, dense impacts and one Gaussian term per curve. I treat each target as observed.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{GDP}&\multicolumn{3}{c}{Unemployment}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Chain means & $\widehat R$ & ESS & Chain means & $\widehat R$ & ESS\\
+\midrule
+\rows{chains}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Ranges of four chain means, split $\widehat R$ and bulk effective sample sizes. Each chain retains 1,200 draws from 2.4 million sweeps.}
+\smallskip
+All eight gaps fail the convergence checks. \hfill\jump{mcmc}{Return}
+\end{frame}

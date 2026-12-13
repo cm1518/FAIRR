@@ -1,0 +1,81 @@
+\section{Factor FAIR}\label{sec:model}
+
+\subsection{Common Responses}
+
+Let $y_t$ contain $p$ stationary transformations of the observables. An $r$-vector of factors $f_t$ drives their common component,
+\begin{equation}\label{eq:panel}
+ y_t=\alpha+\Lambda f_t+e_t,\qquad \operatorname{rank}(\Lambda)=r.
+\end{equation}
+Rows of $\Lambda$ are denoted by $\lambda_i'$. I replace the small vector of observables in the moving average of \citet[eq.~8]{BM} by $f_t$. There are exactly $r$ structural shocks, collected in $\eps_t$. With $\odot$ denoting elementwise multiplication,
+\begin{equation}\label{eq:fair}
+ f_t=\sum_{h=0}^H\left[
+ \Psi_h^+\big(\eps_{t-h}\odot\ind_{\eps_{t-h}>0}\big)
+ +\Psi_h^-\big(\eps_{t-h}\odot\ind_{\eps_{t-h}<0}\big)\right].
+\end{equation}
+All $\Psi_h^\pm$ are $r\times r$. The $p$ idiosyncratic errors in \eqref{eq:panel} allow relative movements across series. The model allocates one column to a shock measured outside the panel. Doing so leaves $r-1$ other shocks. The intercept absorbs any centering of the two half distributions.
+
+For a typical element of $\Psi_h^s$, $s\in\{+,-\}$, I use the Gaussian approximation \citep[eq.~9]{BM}
+\begin{equation}\label{eq:curve}
+ \psi^s(h)=\sum_{n=1}^N a_n^s \exp\!\left[-\left(\frac{h-b_n^s}{c_n^s}\right)^2\right],
+ \quad c_n^s>0,\quad h=1,\ldots,H .
+\end{equation}
+The two impact matrices $\Psi_0^+$ and $\Psi_0^-$ have their own parameters. For instance, a restriction that monetary policy leaves measured activity unchanged within the quarter is a restriction on a row of $\Lambda\Psi_0^s$. It places no zero on $\Psi_1^s$. A restriction on a factor impact has this observable interpretation only under a corresponding loading normalization.
+
+The two matrices of slopes for observables are $\Lambda\Psi_h^+$ and $\Lambda\Psi_h^-$. For shock $j$ the $i$th sign gap at horizon $h$ is
+\begin{equation}\label{eq:contr}
+ D_{ijh}=\lambda_i'(\Psi_h^+-\Psi_h^-)\iota_j,
+\end{equation}
+where $\iota_j$ is the $j$th coordinate vector. For a differenced outcome I report $\gap_{ij}(k)=\sum_{h=0}^k D_{ijh}$. A year corresponds to $k=3$, since the shock quarter counts. A common factor can transmit an asymmetry to many outcomes. For given $j$, stacking the vectors of gaps across horizons gives a matrix of rank at most $r$. Counting responses that differ from zero therefore cannot tell us how many distinct economic mechanisms are at work.
+
+\subsection{What Identifies a Shock?}
+
+There are three separate issues. First, one needs units for the factors. The likelihood fixes $r$ rows of $\Lambda$ to the identity, retaining measurement error for these series. The projection estimates below use unit-variance principal components. A nonsingular transformation $C$ of the factors changes the loading matrix to $\Lambda C^{-1}$ and the responses to $C\Psi_h^s$. Their product, which determines \eqref{eq:contr}, is unchanged.
+
+Second, conditional on the parameters, factor path, and initial shocks, can one infer which branch of \eqref{eq:fair} applies? Given the past, subtract the lagged terms from $f_t$. For a sign vector $s$ form $M_s$ by taking column $j$ from $\Psi_0^{s_j}$. The following result makes precise the role of the contemporaneous coefficients.
+
+\begin{prop}\label{prop:inverse}
+Every possible contemporaneous residual has a unique structural shock vector if and only if all $2^r$ matrices $M_s$ have nonzero determinants of the same sign.
+\end{prop}
+
+The proof in Appendix~\ref{app:proofs} uses the linear complementarity characterization of \citet{Murty}. With a single switching column it gives the two-determinant condition in the online appendix to \citet{BM}. Lower triangular impacts with positive diagonals satisfy the condition. Under dense impacts it is important to check mixed signs. Even if both $\Psi_0^+$ and $\Psi_0^-$ have positive determinants, selecting just one column from each can reverse the orientation. At a zero innovation the vector remains unique even though the choice of branch for that entry is immaterial.
+
+Third, what gives the columns economic content? The proposition takes the parameters as given. It leaves open rotations among observationally equivalent shocks, relabeling, estimation of the factors, and the treatment of an unobserved infinite past. I label the column of interest with an external series, one experiment at a time. In a benchmark in which this series measures $\eps_{jt}$ exactly, the projection recovers the response to that innovation under the following conditions.
+
+Let $W_t$ contain an intercept and information dated before $t$. Write $X_t=(x_t,|x_t|/2)'$, and let $\widetilde X_t$ be the residual from a population linear projection on $W_t$. For each $h$, collect in $v_{t,h}$ all contributions to $f_{t+h}$ except those of the target at $t$. These include realizations of the target on other dates. Sufficient moment and rank conditions are
+\begin{equation}\label{eq:orthogonal}
+ \E[v_{t,h}\widetilde X_t']=0,\qquad
+ \E[\widetilde X_t\widetilde X_t']\ \text{positive definite}.
+\end{equation}
+To interpret the response of the common component as the entire response of series $i$, I also require $\E[e_{i,t+h}\widetilde X_t']=0$. Multiplication by $\widetilde X_t$ and inversion of its second moment recover both slopes in \eqref{eq:gap}. Independence of standardized innovations across dates and shocks, and independence from the idiosyncratic errors, suffice in the benchmark. In the application, the moments are more readily stated than defended. In particular, the usual argument for unpredictability of $x_t$ concerns just the first column of \eqref{eq:orthogonal}.
+
+\subsection{Why Asymmetry Can Seem Pervasive}
+
+A two-factor example illustrates the second moment restriction. Let $u_t$ and $v_t$ be independent sequences of independent standard normal draws. Consider the two innovations $x_t$ and $v_t$, with
+\begin{equation}\label{eq:sv}
+ x_t=\exp(-\kappa v_{t-1}-\kappa^2)u_t,\qquad \kappa\geq0.
+\end{equation}
+Think of a negative $v$ as a deterioration in economic conditions. The normalization makes $\E x_t^2=1$. Each $x_t$ is mean independent of the past. Even the sequence of $x_t$'s alone is independent over time. Its conditional variance, given the history of \emph{both} shocks, increases when $v_{t-1}$ falls. This example relaxes independence across shocks and dates in the Gaussian benchmark.
+
+Let $A_h,D_h,B_h$ be two-vectors and write
+\begin{equation}\label{eq:svfair}
+ f_t=\sum_{h=0}^H\left(A_h x_{t-h}+D_h\frac{|x_{t-h}|}{2}+B_h v_{t-h}\right),
+ \qquad B_{H+1}=0.
+\end{equation}
+A unit change in $x_t$ here is a change in the realized innovation, holding its scale fixed. A unit change in $u_t$ would have a state-dependent size.
+
+\begin{prop}\label{prop:bias}
+Let $m=\sqrt{2/\pi}\exp(-\kappa^2/2)$. The coefficients on $x_t$ and $|x_t|/2$ in the projection of $f_{t+h}$ on a constant and these two regressors are
+\begin{equation}\label{eq:bias}
+ A_h\qquad\text{and}\qquad D_h-\frac{2\kappa m}{1-m^2}B_{h+1},
+ \quad 0\leq h\leq H.
+\end{equation}
+The corresponding coefficient on magnitude at $h=-1$ is $-2\kappa m B_0/(1-m^2)$. Adding $v_{t-1}$ to the projection recovers $D_h$ at every nonnegative horizon.
+\end{prop}
+
+\begin{proof}
+Symmetry gives $\Cov(x_t,|x_t|)=0$. The normal moment generating function gives $\E|x_t|=m$ and $\E[v_{t-1}|x_t|]=-\kappa m$. The variance of $|x_t|/2$ is $(1-m^2)/4$. Among all omitted terms in $f_{t+h}$, only $B_{h+1}v_{t-1}$ covaries with $|x_t|$. Dividing that covariance by the variance gives \eqref{eq:bias}. The same argument at $h=-1$ gives the preexisting difference. Including the omitted shock eliminates its contribution.
+\end{proof}
+
+Suppose $D_h=0$ at every horizon and a favorable $v$ raises activity. Both large tightenings and large easings will then tend to be followed by weak activity. The spurious gap has the shape of the response to $v$, shifted forward by one index. For a Gaussian term in $B_h$ centered at $b$, the bias on the interior lags has a Gaussian shape centered at $b-1$. Smoothing the response will preserve much of it. Multiplication by $\Lambda$ spreads it to every series that loads on this movement. A large number of similar responses and a smooth time profile can both be features of the omitted variable.
+
+The result explains why lagged factors might help. If $v_{t-1}$ is a linear combination of the lagged factors in this example, it can be held fixed. With noisy or incomplete information about the relevant state, lagged factors may remove only part of the association. More generally, controlling for the wrong state or restricting its effects to be linear can leave \eqref{eq:orthogonal} violated. A smaller estimate after conditioning is evidence about where the variation comes from. It does not establish the validity of the adjusted specification.

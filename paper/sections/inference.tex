@@ -1,0 +1,25 @@
+\subsection{The Product of Two Monetary Readings}
+
+I use the overlapping observations of the narrative measure and one high-frequency series at a time. I center each reading on this overlap before multiplying the readings. The outcome $Y^*$ is the common horizon-weighted outcome used in \eqref{eq:ovb}. I residualize it on an intercept and the five lagged factors. Under \eqref{eq:proxy}, $M_1M_2$ is uncorrelated with these lagged controls. Thus residualizing $Y^*$ leaves the population numerator in \eqref{eq:two} unchanged. This step need not preserve that numerator when the reliability of the readings varies with the state.
+
+Write $\widehat a=2\widehat\Cov(M_1M_2,Y^*)/\sqrt{2/\pi}$ and $\widehat b=\widehat\Cov(M_1,M_2)$, using the same denominator in both covariances. I recompute the means, factor estimates, and moments using the common block weights. With $\widehat V$ the covariance of the bootstrapped moments, the confidence set comprises all $d$ such that
+\[
+  (\widehat a-d\widehat b)^2
+   \leq \chi^2_{1,.95}\big(\widehat V_{aa}-2d\widehat V_{ab}+d^2\widehat V_{bb}\big).
+\]
+I solve this quadratic inequality directly. Weak covariance between the readings can give an unbounded set. It does not by itself imply that every value is included. The estimates for the two pairs with lagged factors satisfy the inequality for every $d$.
+
+\articlefigure{.73}{reliability}{How Noise Attenuates the Two Coefficients}{reliability}{The horizontal axis is the variance share $\rho$ of a latent standard normal shock in a standardized reading. The dashed line gives $\sqrt{\rho}$ and the solid line gives $L(\sqrt{\rho})$ in \eqref{eq:atten}. Both equal one for an error-free reading.}
+
+Figure~\ref{fig:reliability} illustrates Proposition~\ref{prop:proxy}. As a numerical check I generate $Y=0.60\eps+0.35|\eps|/2+0.75u$, where $u$ is an independent standard normal. In 2,000 panels of 240 dates with reliability 0.25 the single-reading estimates average 0.297 for the ordinary slope and 0.074 for the gap. The population values are 0.300 and 0.078. With two independent readings the ratio of moments pooled over panels gives 0.347 against a true gap of 0.35. Pooling here checks a population identity. It would conceal the denominator uncertainty faced by a researcher with just one sample.
+
+\subsection{Inverting the Oil News Test}
+
+I use 1983Q3--2019Q1 because the last outcome runs through 2019Q4. I form $s_t,|s_t|,x_t,|x_t|/2$ before projecting each series and the four-quarter outcome on an intercept, with or without lagged factors. Write $Z_t$ for the two residualized instruments and $y_t,x_t,q_t$ for the residualized outcome, recovered shock and half-magnitude, respectively. For any signed slope $a$ and gap $d$ form
+\[
+ g_t(a,d)=Z_t(y_t-ax_t-dq_t),\qquad
+ T(a,d)=\bar g(a,d)'\widehat V(a,d)^{-1}\bar g(a,d).
+\]
+Here $\widehat V$ is the Bartlett estimate of the covariance of the sample mean from centered scores with eight lags \citep{NW}. I retain a gap if some $a$ gives $T(a,d)\leq\chi^2_{2,.95}$. The test uses the large-sample reference distribution conditional on the supplied series. I make no small-sample exactness claim.
+
+It suffices in this application to set $a=0$. Each entry of the covariance matrix is quadratic in $d$, and each mean is affine. Thus $T(0,d)=P(d)/Q(d)$ for polynomials of degree at most four, where $Q$ is the determinant and $P$ uses the adjugate matrix. I check positivity of $Q$ and $\chi^2_{2,.95}Q-P$ at every real root of their derivatives and check the leading coefficients. Both quartics have positive minima in all the reported cases. The maximum statistics for GDP and unemployment are 4.94 and 3.13 without controls and 5.44 and 3.79 with controls. Using 4, 12, or 16 lags also yields the whole real line for each gap. This calculation concerns the particular exposure, horizon and moment restrictions above. It does not rule out identification from a richer oil market model.

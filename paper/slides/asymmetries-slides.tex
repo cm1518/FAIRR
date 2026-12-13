@@ -1,0 +1,376 @@
+% Seminar version. All exhibits are generated from the paper's saved estimates.
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{teal}{HTML}{00746C}
+\definecolor{rust}{HTML}{B24C27}
+\definecolor{quiet}{HTML}{485E6B}
+\definecolor{rule}{HTML}{CDD7DB}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{alerted text}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{button}{bg=white,fg=teal}
+\setbeamercolor{button border}{fg=rule}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.76cm,text margin right=.76cm}
+\setbeamertemplate{itemize item}{\raise.5pt\hbox{\scriptsize$\bullet$}}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+\setbeamertemplate{frametitle}{%
+  \vspace{.31cm}\par
+  {\fontsize{8}{9}\selectfont\bfseries\color{teal}\MakeUppercase{\insertsectionhead}\par}
+  \vspace{.10cm}
+  \usebeamerfont{frametitle}\insertframetitle\strut\par}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\hspace{.76cm}\begin{minipage}{14.47cm}
+    \color{rule}\rule{\linewidth}{.4pt}\par
+    \vspace{.06cm}
+    \color{quiet}\fontsize{7.6}{8.5}\selectfont
+    Christian Matthes\quad\textcolor{rule}{/}\quad Asymmetries Everywhere?
+    \hfill\insertframenumber\strut\par\vspace{.15cm}
+  \end{minipage}}}
+\makeatletter
+\newcommand{\rows}[1]{\@@input ../tables/#1.tex }
+\makeatother
+\newcommand{\smallnote}[1]{\par\smallskip{\footnotesize\color{quiet}#1\par}}
+\newcommand{\jump}[2]{\hyperlink{#1}{\beamergotobutton{#2}}}
+\newcommand{\backto}[1]{\par\smallskip\hfill\hyperlink{#1}{\beamerreturnbutton{Return}}}
+\newcommand{\plotpaper}[2]{\par\centerline{\includegraphics[width=#1\linewidth]{../figures/#2.pdf}}}
+\newcommand{\emphline}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\bigskipline}{\par\vspace{.29cm}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\Cov}{\operatorname{Cov}}
+\renewcommand{\arraystretch}{1.18}
+\title{Asymmetries Everywhere?}
+\subtitle{The effects of positive and negative macroeconomic shocks}
+\author{Christian Matthes}
+\institute{University of Notre Dame}
+\date{December 2026}
+\hypersetup{pdftitle={Asymmetries Everywhere?},pdfauthor={Christian Matthes}}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+\begin{document}
+
+\begin{frame}[plain]
+\vspace{.22cm}
+{\color{teal}\small\bfseries U.S. BUSINESS CYCLES \quad 1960--2019\par}
+\vspace{.48cm}
+{\usebeamerfont{title}\inserttitle\par}
+\vspace{.23cm}
+{\large\insertsubtitle\par}
+\vspace{.25cm}
+{\color{quiet}Factor FAIR on the FRED-QD panel\par}
+\vspace{1.27cm}
+\textbf{\insertauthor}\par
+{\small\insertinstitute\hfill\insertdate\par}
+\end{frame}
+
+\section{The economic question}
+\begin{frame}{Do a tightening and an easing offset each other?}
+Consider a central bank that makes a policy error of the same size in either direction, each with probability one-half.
+\bigskipline
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Illustrative response of GDP after one year & Log points\\
+\midrule
+Tightening & $-0.60$\\
+Easing & $+0.20$\\
+\midrule
+Sum of responses & $-0.40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bigskipline
+The expected effect relative to no error is \emphline{$-0.20$ log points}.\\
+A linear model puts this number at zero.
+\end{frame}
+
+\begin{frame}{The average gap shrinks when I hold initial conditions fixed}
+I measure the \emphline{sign gap} by adding the responses to shocks of $+1$ and $-1$ standard deviation.
+\bigskipline
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Average one-year gap & GDP & Unemployment\\
+ & \footnotesize Log points & \footnotesize Percentage points\\
+\midrule
+Without lagged controls & $-0.94$ & $+0.54$\\
+With five lagged factors & \textcolor{teal}{$-0.20$} & \textcolor{teal}{$+0.05$}\\
+95\% interval with factors & $[-0.51,0.14]$ & $[-0.08,0.19]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bigskipline
+The mean gives equal weight to monetary policy, fiscal news, technology, and oil news. Each uses its own shock measure.
+\end{frame}
+
+\section{The U.S. evidence}
+\begin{frame}[label=sources]{Four series measure different economic experiments}
+\begin{center}
+\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Measure & A positive value means & Source & Quarters\\
+\midrule
+Monetary & Unexpected tightening & Romer--Romer & 155\\
+Fiscal & Higher planned purchases & Ramey & 216\\
+Technology & Faster productivity growth & Fernald & 240\\
+Oil & News raising oil prices & K\"anzig & 180\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bigskipline
+I use Jonathan Adams's harmonized data. I scale each series by its standard deviation and preserve the economic zero.
+\bigskipline
+Only 19 quarters have negative military news. A single quarter accounts for 31\% of squared monetary innovations.
+\smallnote{Available dates within 1960--2019. Technology uses residuals from four own lags of utilization-adjusted productivity growth. \hfill\jump{support}{Dates and support}}
+\end{frame}
+
+\begin{frame}{Which observations tell us about asymmetry?}
+Let $x$ denote the signed innovation. Relative to zero, fit a separate slope for each sign.
+\[
+ R_h(x)= A_h x+\textcolor{teal}{D_h}\frac{|x|}{2}.
+\]
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+At $+1$ & $R_h(+1)=\phantom{-}A_h+D_h/2$\\
+At $-1$ & $R_h(-1)=-A_h+D_h/2$\\
+\midrule
+Sum & $R_h(+1)+R_h(-1)=\textcolor{teal}{D_h}$\\
+\end{tabular}
+\end{center}
+\bigskipline
+For a causal interpretation I need both $x$ and $|x|$ to be unrelated to other determinants of the outcome after conditioning.
+\end{frame}
+
+\begin{frame}[label=timing]{Activity weakens before large shocks of either sign}
+\plotpaper{.82}{timing}
+\smallnote{Mean coefficient on $|x_t|/2$ controlling for $x_t$ and a constant. Pointwise 95\% intervals.}
+\smallskip
+The GDP gap is \emphline{$-0.88$ before} the shock and \emphline{$-0.97$ after} it.
+\end{frame}
+
+\begin{frame}[label=survey]{Did forecasters see the weakness coming?}
+I use the Survey of Professional Forecasters from the preceding quarter.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Real output} & \multicolumn{2}{c}{Unemployment}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Gap & 95\% interval & Gap & 95\% interval\\
+\midrule
+\rows{survey-short}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Philadelphia Fed survey medians and the vintage after the outcome year. Output in log points, unemployment in percentage points. Real GDP replaces real GNP in 1992.}
+\smallskip
+The forecast estimates are imprecise, especially for output growth.
+\end{frame}
+
+\section{A mechanism}
+\begin{frame}[label=state]{Forecast errors can get larger in a downturn}
+Suppose $v_{t-1}<0$ signals weak activity. Let $u_t$ and $v_t$ be independent standard normal innovations.
+\[
+ x_t=\exp(-\kappa v_{t-1}-\kappa^2)\,u_t,\qquad\kappa>0.
+\]
+\begin{itemize}
+\item The expected error is zero in every state.
+\medskip
+\item Its expected absolute value rises when activity deteriorates.
+\medskip
+\item If the downturn persists, large errors of either sign precede weak output even when their effects are symmetric.
+\end{itemize}
+\smallnote{The omitted term follows the response to $v$ shifted by one quarter. \hfill\jump{bias}{Derivation}}
+\end{frame}
+
+\section{Factor FAIR}
+\begin{frame}[label=model]{A few common responses move many indicators}
+For $p$ indicators $y_t$, let $\Lambda$ be their loadings on $r$ factors $f_t$.\\
+Each factor responds to the same $r$ structural shocks in $\eps_t$.
+\begin{align*}
+ y_t &= \alpha+\Lambda f_t+e_t,\\
+ f_t &= \sum_{h=0}^H\left(\Psi_h^+\eps_{t-h}^+
+                              +\Psi_h^-\eps_{t-h}^-\right).
+\end{align*}
+Here $\eps^+=\max(\eps,0)$ and $\eps^-=\min(\eps,0)$ element by element. The errors $e_t$ capture movements specific to each series.
+\bigskipline
+An externally measured shock occupies \emphline{one of the $r$ columns}.\\
+With five factors it leaves four other structural shocks.
+\smallnote{Factor extension of Barnichon and Matthes (2018). \hfill\jump{inverse}{Recovering shocks}}
+\end{frame}
+
+\begin{frame}[label=shape]{Impact is free and later responses are smooth}
+Functional approximation of impulse responses (FAIR) describes the effects at positive lags with a few smooth curves.
+\[
+ \psi^s(h)=\sum_{n=1}^N a_n^s
+  \exp\!\left[-\left(\frac{h-b_n^s}{c_n^s}\right)^2\right],
+ \quad h=1,\ldots,8,\quad s\in\{+,-\}.
+\]
+\begin{itemize}
+\item This is one entry of $\Psi_h^s$. Each sign has its own coefficients.
+\medskip
+\item The impact matrices $\Psi_0^+$ and $\Psi_0^-$ have separate parameters.
+\medskip
+\item A restriction on an observable applies to $\Lambda\Psi_0^s$.
+\end{itemize}
+\smallnote{Barnichon and Matthes (2018), equations 8 and 9. \hfill\jump{columns}{Projection estimator}}
+\end{frame}
+
+\begin{frame}[label=design]{The factors play two different roles}
+I keep 209 complete FRED-QD series in 1960--2019. Five principal components of 101 designated inputs explain 41.6\% of their variance.
+\bigskipline
+\emphline{1.\ Estimate the common movements.}\\
+Regress future factors on both signed parts of a shock, smooth the slopes, and map them back to each series with its loadings.
+\bigskipline
+\emphline{2.\ Compare similar initial conditions.}\\
+Repeat on the same dates and add the five factors from the preceding quarter. The response space stays fixed.
+\smallnote{I exclude GDP and unemployment from factor extraction. \hfill\jump{columns}{Formula}\ \jump{robustness}{Alternatives}}
+\end{frame}
+
+\section{Estimates}
+\begin{frame}[label=gaps]{The GDP gap moves up for every shock}
+\plotpaper{.79}{gaps}
+\smallnote{One-year gaps. Pointwise 95\% intervals from 9,999 block draws. \hfill\jump{branches}{Response paths}}
+\smallskip
+For oil it rises from $-1.94$ to $-0.69$. For technology it changes sign.
+\end{frame}
+
+\begin{frame}{The estimated monetary gap is negative and imprecise}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Real GDP after a year & $+1$ & $-1$ & Sum & 95\% band for sum\\
+\midrule
+\rows{response-short}
+\bottomrule
+\end{tabular}
+\end{center}
+\bigskipline
+The estimated response to a tightening is $-0.41$ log points. GDP changes little after an easing of the same size.
+\smallnote{Log points, conditional on lagged factors. Bands cover the family of eight GDP and unemployment gaps. Positive oil news in the table means an adverse supply innovation.}
+\end{frame}
+
+\begin{frame}[label=episodes]{Two downturns account for 70\% of the GDP adjustment}
+\plotpaper{.80}{episodes}
+\smallnote{GDP in log points, unemployment in percentage points. \hfill\jump{identity}{Accounting identity}}
+\smallskip
+The early 1980s matter most for policy and 2007--09 for oil.
+\end{frame}
+
+\begin{frame}[label=scope]{The number of apparent asymmetries falls sharply}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{No controls}&\multicolumn{2}{c}{Lagged factors}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Individual & Joint & Individual & Joint\\
+\midrule
+\rows{counts}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Counts of one-year gaps whose 95\% intervals exclude zero. Joint intervals cover all $209\times4=836$ gaps simultaneously.}
+\smallskip
+Pooling squared $t$-statistics gives $p=0.19$ and $0.45$. \hfill\jump{fit}{Held-out dates}
+\end{frame}
+
+\section{Measurement and identification}
+\begin{frame}[label=proxy]{A noisy instrument hides more of the gap than of the slope}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.43\linewidth}
+Let a single reading mix an innovation with independent Gaussian noise.
+\bigskipline
+At \emphline{25\% reliability} the reading retains
+\begin{itemize}
+\item 50\% of the signed slope,
+\item 22\% of the sign gap.
+\end{itemize}
+\end{column}
+\begin{column}{.555\linewidth}
+\plotpaper{1}{reliability}
+\end{column}
+\end{columns}
+\bigskipline
+Dividing both coefficients by the same first stage leaves more than half the gap unaccounted for. \hfill\jump{product}{Two readings}
+\end{frame}
+
+\begin{frame}[label=instruments]{What do the instruments tell us about the sign gap?}
+\emphline{Oil supply news.} The harmonized file contains K\"anzig's recovered oil news shock. I use the OPEC futures surprise separately.
+\begin{itemize}
+\item With the same dates, the two GDP gaps are $-0.41$ and $+0.05$ in units of each measure's standard deviation.
+\item Instrumenting both signed news and its magnitude leaves every gap in the 95\% confidence set for GDP and unemployment.
+\end{itemize}
+\bigskipline
+\emphline{Monetary policy.} Pairing the narrative series with either of two high-frequency measures also leaves the gaps unbounded.
+\smallnote{The second exercise assumes independent measurement errors. \hfill\jump{oiliv}{Oil test}\ \jump{product}{Monetary pairs}}
+\end{frame}
+
+\section{Monte Carlo evidence}
+\begin{frame}[label=mc]{Predictable volatility can reverse the sign of the estimate}
+\plotpaper{.82}{simulation}
+\smallnote{Means over 2,000 panels per design. Two shocks, 245 indicators and 271 quarters.}
+\smallskip
+With a true gap of $+0.35$, lagged factors move the estimate from $-0.24$ to $+0.34$.
+\end{frame}
+
+\begin{frame}[label=power]{How often would we detect a true asymmetry?}
+A five-shock simulation matches the panel size and reporting windows.
+\medskip
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+True one-year GDP gaps & Mean test & Any of eight & Oil GDP\\
+\midrule
+\rows{power-short}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Rejection rates at 5\% in 500 replications. The last two tests use simultaneous bands. \hfill\jump{coverage}{Coverage}\ \jump{wide}{All 836}}
+\smallskip
+Even a gap of $-0.35$ for every shock escapes the mean test in almost two-thirds of the samples.
+\end{frame}
+
+\begin{frame}[label=mcmc]{The full posterior remains hard to explore}
+I also fit all response columns jointly, with unknown Gaussian centers and widths. Four independent chains run for 2.4 or 4 million sweeps each.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fits passing all checks & Observed & Two weak readings & Total\\
+\midrule
+\rows{crc}
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Six matched replications, two shocks and 245 series. The checks require split $\widehat R<1.01$ and bulk and tail effective sample sizes of at least 400 for every monitored gap.}
+\smallskip
+The U.S. estimates use the projection approach. \hfill\jump{sampler}{Sampler}\ \jump{chains}{U.S. chains}
+\end{frame}
+
+\section{Implications}
+\begin{frame}[label=answer]{Asymmetries everywhere?}
+Large innovations of either sign tend to arrive when the economy is already weak.
+\bigskipline
+Conditioning on the preceding quarter's factors reduces the average GDP gap from $-0.94$ to \emphline{$-0.20$ log points}. The estimates still allow economically important differences for particular shocks.
+\bigskipline
+Before interpreting the effects of a policy lottery, ask two questions.
+\begin{itemize}
+\item What predicts the \emphline{size} of the innovation?
+\item How well does the instrument measure that size?
+\end{itemize}
+\smallnote{\hfill\jump{guide}{Additional evidence and derivations}}
+\end{frame}
+
+\appendix
+\input{backup}
+\end{document}

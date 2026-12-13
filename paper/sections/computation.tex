@@ -1,0 +1,95 @@
+\subsection{Projection Experiments}
+
+In Table~\ref{tab:volatility}, for $h=1,\ldots,8$ the first factor's lagged slopes on $x$ and $v$ are
+\[
+ a_h=0.10\exp[-((h-1)/2)^2],\qquad
+ b_h=0.15\exp[-((h-2)/2)^2].
+\]
+The second factor is $v_t$. Hence \eqref{eq:bias} gives a population one-year gap of $\delta-2\kappa m\sum_{h=1}^{4}b_h/(1-m^2)$. The first two measurement rows form the identity. Eight groups of series have different signs and relative magnitudes of the loadings. Every seventh series outside the anchors has its loadings multiplied by 0.28. The independent normal errors have standard deviations between 0.55 and 1.45. The 101 inputs are spaced evenly among series 3 through 245. I draw the innovations and idiosyncratic errors once per replication and reuse them in all four designs.
+
+For Table~\ref{tab:coverage} draw independent standard normal shocks $u_{jt}$ for $j=1,\ldots,4$ and $v_t$. Multiply $u_{2t}$ by an independent Bernoulli variable with mean $\pi_0=51/216$ divided by $\sqrt{\pi_0}$. Form $x_{jt}$ from \eqref{eq:sv} using the common state $v_{t-1}$. The first four factors are
+\[
+ f_{jt}=0.65x_{jt}+d_j|x_{jt}|+0.20v_t+
+          \sum_{h=1}^8(a_hx_{j,t-h}+0.5 b_h v_{t-h}),
+ \qquad f_{5t}=v_t .
+\]
+Here $d_j=0$ under symmetry. The GDP row is $(0.5,0.5,0.5,0.5,0)$ and the unemployment row is $(-0.25,-0.25,0.05,-0.10,0.15)$. Thus $d_j$ is exactly the population GDP gap for a unit innovation. The other loadings are independent mean-zero normals with standard deviation 0.52. All idiosyncratic errors are independent normals with standard deviation 0.75. I copy the availability masks and the set of 101 extraction rows from the U.S. data. The simulated innovations themselves are available on these dates. No productivity regression is needed. As in the data, I divide each series by its own estimated standard deviation. The rejection experiments test zero, which is invariant to that scaling. These designs approximate sample size and sparsity. They impose neither the estimated U.S. factor loadings nor the actual clustering of fiscal events.
+
+\subsection{Likelihood and Priors}
+
+The likelihood assumes independent Gaussian errors with covariance $\Omega=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_p^2)$. I subtract $1/\sqrt{2\pi}$ from the positive part and add it to the negative part of each unmeasured background shock. The target retains its economic zero. Equation~\eqref{eq:panel} has an unrestricted intercept. The likelihood for the panel begins at $H+1$ with the first $H$ shocks supplying the history. Each latent shock, including a target observed only through \eqref{eq:proxy}, has an independent standard normal prior. An observed target path is conditioned upon.
+
+Free loadings, amplitudes, and impact entries have independent standard normal priors before imposing the impact restrictions. Intercepts have normal priors with mean zero and standard deviation five. The variance prior has density proportional to $(\sigma_i^2)^{-4}\exp(-2/\sigma_i^2)$. There is one Gaussian term per lag curve. The code writes the kernel as $\exp[-(h-b)^2/(2w^2)]$, so the width in \eqref{eq:curve} is $c=\sqrt{2}w$. The center has a normal prior with mean $H/2$ and standard deviation $\max(1,H/3)$. Log width has a normal prior with mean $\log(\max(1,H/4))$ and standard deviation 0.55. The simulated readings have prior means for $\alpha_l$ and $\log\omega_l$ equal to zero, with prior standard deviations two and one respectively. The reliability priors are independent uniforms on $(0,1)$.
+
+\subsection{Updates}
+
+I draw measurement coefficients and variances using Gaussian and inverse-gamma regressions. Conditional on all other shocks, a single innovation affects observations at most $H$ dates ahead. On each half-line its log conditional density is quadratic. Integrating the two pieces gives the sign probabilities. I draw the sign and then a truncated normal magnitude on the corresponding half-line. A noisy reading adds a quadratic term to the conditional. With equal slopes across signs, stacking the histories gives a Gaussian conditional with block-banded precision. The asymmetric production runs use the single-innovation updates.
+
+The baseline adds a joint proposal across the signs of a response for one receiving factor and one shock. It proposes centers and log widths and draws the linear amplitudes and free impacts from a conditional Gaussian proposal. The acceptance probability accounts for the Gaussian normalizing constants and the change in the shape prior. I reject proposals outside the restricted support. The column proposal extends this move to all receiving factors for a given shock at once.
+
+The transport proposal changes a response column and the latent histories together every fifth sweep. Stack the unknown shocks in $x$, hold an auxiliary choice of signs $s$ fixed, and write the corresponding Gaussian precision and information vector as $C_\theta C_\theta'$ and $C_\theta v_\theta$. The proposal preserves $z=C_\theta'x-v_\theta$ by setting
+\[
+ x^*=C_{\theta^*}^{-\prime}(z+v_{\theta^*}).
+\]
+It adds $\log|C_\theta|-\log|C_{\theta^*}|$ and $\log p(s\mid x^*)-\log p(s\mid x)$ to the log posterior change for a symmetric parameter proposal. Auxiliary positive signs have probabilities $\{1+\exp(-x_i/0.03)\}^{-1}$. The likelihood at each endpoint uses its actual signs. This distinction permits sign changes. All adaptive scales stop changing at the end of warmup.
+
+\subsection{Simulated Panels and U.S. Fits}
+
+The large-panel experiment uses the same loading and noise design as the two-factor projection experiment. For dense impacts the two signed matrices are
+\[
+ \Psi_0^+=
+ \begin{pmatrix}1&0.48\\-0.25&0.90\end{pmatrix},
+ \qquad
+ \Psi_0^-=
+ \begin{pmatrix}0.65&0.32\\-0.15&1.15\end{pmatrix}.
+\]
+Recursive truth sets both upper-right entries to zero. In the dense case the sign gap on impact for the effect of shock 2 on activity is $0.48-0.32=0.16$. The activity gap for shock 1 is 0.35 under either truth. At lags 1 through 8, the array below gives $(a,b,w)$, with rows for the receiving factors and columns for shocks,
+\[
+ \begin{pmatrix}
+ (0.12,1.5,0.95)&(-0.12,2.5,0.95)\\
+ (0.10,3,1)&(0.10,1.25,0.9)
+ \end{pmatrix}_{+}\quad
+ \begin{pmatrix}
+ (0.05,2.3,1)&(0.09,2.5,0.9)\\
+ (-0.12,3,1.1)&(0.18,2,0.9)
+ \end{pmatrix}_{-}.
+\]
+The dense fits restrict both own slopes to be positive and the effect of shock 1 on the second factor to be negative, on both branches. Recursive fits impose lower triangular matrices with positive diagonals. Both require Proposition~\ref{prop:inverse}. Fitting a recursive specification to dense truth imposes an incorrect exclusion. The noisy readings are $0.5\eps_{1t}+\sqrt{0.75}\eta_{lt}$.
+
+Of the 192 fits, 120 use 2.4 million sweeps per chain and 72 use 4 million. I discard half and retain 400 spaced draws per chain. The checks cover each free impact gap and the two target gaps at lag three, computed before accumulation. Table~\ref{tab:recovery} shows the activity impact estimates for the baseline sampler when the impact restrictions match the truth. The mean estimate is below the truth in every cell. In the recursive case with a directly observed shock, none of the six nominal 90 percent intervals covers 0.35. Keeping failed runs in the calculation measures performance of the finite algorithm. These entries cannot establish bias or coverage of an exactly simulated posterior.
+
+\begin{table}[tbp]
+\centering
+\caption{Recovering the Activity Impact Gap for Shock 1}\label{tab:recovery}
+\tabstyle
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Truth and fit & Input & Truth & Mean & RMSE & Covered\\
+\midrule
+\rows{recovery}
+\bottomrule
+\end{tabular*}
+\notes{The baseline sampler uses the impact restriction corresponding to the truth. Coverage counts nominal central 90 percent intervals that contain the true gap. All six replications enter each row, including those that failed the convergence checks.}
+\end{table}
+
+For the smaller validation experiments I use 34,816 independent draws from the joint distribution per sampler variant and apply six nonadaptive posterior sweeps. Separate comparisons on a fixed four-date panel integrate out ten regression coefficients and use 200,000 independent importance draws, with an effective sample size of 36,920. The tests of invariance and of agreement with integration concern small, tightly specified models.
+
+In the U.S. likelihood exercise each target uses its full available history in Table~\ref{tab:sample}. I standardize the 209 transformed outcomes over that history. Real GDP growth and the change in quarterly PCE inflation anchor the factors. Both signs of shock 2 have a positive signed slope on the second factor at impact. Other entries are free subject to the common determinant condition. The four chains use 2.4 million sweeps each, half for warmup, storing every thousandth draw thereafter. I transform the responses back to the outcome units before cumulating them. I compare these derived quantities across chains, in addition to checking impact and single-lag parameters.
+
+\begin{table}[tbp]
+\centering
+\caption{Independent Chains for the U.S. One-Year Gaps}\label{tab:chains}
+\tabstyle\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{GDP}&\multicolumn{3}{c}{Unemployment}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Means & $\rhat$ & Bulk ESS & Means & $\rhat$ & Bulk ESS\\
+\midrule
+\rows{chains}
+\bottomrule
+\end{tabular*}
+\notes{Means gives the range of four separate chain averages in log points or percentage points. The ranges measure numerical disagreement. They have no posterior probability interpretation. Each chain supplies 1,200 retained draws. Diagnostic thresholds are the same as in Table~\ref{tab:crc}.}
+\end{table}
+
+The monetary and oil runs illustrate one difficulty. In each case the common determinant sign is negative throughout the retained draws of one chain and positive throughout the other three. Both orientations are admissible in this specification. For oil the chain means for GDP range from $-0.55$ to 0.54 log points. Averaging over chains gives the regions weights determined by the starting points and the transitions between them. These weights can differ substantially from their posterior probabilities. Fixing one orientation would amount to an additional restriction.

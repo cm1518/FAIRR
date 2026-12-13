@@ -1,0 +1,94 @@
+% Anonymous manuscript. The title page is a separate document.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{booktabs,graphicx,caption}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Asymmetries Everywhere?},pdfauthor={},pdfsubject={The propagation of macroeconomic shocks}}
+\urlstyle{same}
+\bibpunct{(}{)}{,}{a}{}{,}
+\setlength{\bibsep}{4pt}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\makeatletter
+\newcommand{\rows}[1]{\@@input tables/#1.tex }
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -1ex minus -.2ex}%
+ {1.1ex plus .2ex}{\normalfont\large\bfseries\centering}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.9ex minus -.2ex}%
+ {.8ex plus .2ex}{\normalfont\normalsize\itshape\centering}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\makeatother
+\captionsetup{font=small,labelfont=sc,textfont=sc,labelsep=period,skip=6pt}
+\captionsetup[table]{position=top}
+\setlength{\textfloatsep}{15pt plus 4pt minus 4pt}
+\setlength{\floatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.84}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.74}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\newcommand{\notes}[1]{\par\smallskip\begin{minipage}{.995\linewidth}
+  \footnotesize\singlespacing\textit{Notes.} #1\end{minipage}}
+\newcommand{\tabstyle}{\small\singlespacing\renewcommand{\arraystretch}{1.13}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\rhat}{\widehat R}
+\newcommand{\xabs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\articlefigure}[5]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=#1\linewidth]{figures/#2.pdf}
+  \caption{#3}\label{fig:#4}
+  \notes{#5}
+  \end{figure}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\onehalfspacing
+\begin{center}
+{\LARGE\bfseries Asymmetries Everywhere?\par}
+\end{center}
+\begin{quote}
+\small\noindent\input{sections/abstract}
+\end{quote}
+\input{sections/introduction}
+\input{sections/data}
+\input{sections/survey}
+\input{sections/model}
+\input{sections/estimates}
+\input{sections/instruments}
+\input{sections/experiments}
+\input{sections/conclusion}
+\clearpage
+\begingroup
+\small\singlespacing
+\input{tables/references}
+\endgroup
+\clearpage
+\appendix
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+\renewcommand{\theHtable}{app.\Alph{section}.\arabic{table}}
+\renewcommand{\theHfigure}{app.\Alph{section}.\arabic{figure}}
+\input{sections/appendix}
+\end{document}

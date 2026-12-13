@@ -1,0 +1,5 @@
+"target","mode","chain","seed","sweeps","thin","negative_fraction","switches"
+"technology","observed",1,912300,2400000,1000,0.9825,10
+"technology","observed",2,912301,2400000,1000,1,0
+"technology","observed",3,912302,2400000,1000,0,0
+"technology","observed",4,912303,2400000,1000,0,0
