@@ -63,7 +63,8 @@ struct Conditional {
 };
 
 NumericVector packed(const MatrixXd& x, const std::vector<int>& dims) {
-  NumericVector out(x.data(), x.data() + x.size());
+  NumericVector out(x.size());
+  if (x.size()) std::copy_n(x.data(), x.size(), out.begin());
   out.attr("dim") = Rcpp::wrap(dims);
   return out;
 }
@@ -96,6 +97,7 @@ NumericVector draw_array(std::vector<int> dims, int saves) {
 
 template<typename T>
 void save_slice(NumericVector& out, int draw, const T& x) {
+  if (!x.size()) return;
   std::copy(x.data(), x.data() + x.size(), out.begin() + static_cast<R_xlen_t>(draw) * x.size());
 }
 
@@ -230,7 +232,11 @@ struct ProxyReadings {
 class FactorChain {
 public:
   const MatrixXd Y, Z;
-  const int n, p, r, H, S, J;
+  const int n, p, r, H, S;
+  // m counts the background shocks. In a square model the target is
+  // structural column zero and occupies one of the r columns.
+  const bool square;
+  const int m, J;
   const double center_sd, log_width_mean;
   MatrixXd L, U, F, a, b, c, impact, proposal, accepted;
   MatrixXd target_impact;
@@ -248,9 +254,11 @@ public:
               int horizon, bool symmetric, const List& state, const List& proxy_design = List::create(),
               const List& impact_spec = List::create())
     : Y(outcome), Z(zlags), n(Y.rows()), p(Y.cols()), r(loadings.cols()), H(horizon),
-      S(symmetric ? 1 : 2), J(r + 1), center_sd(std::max(1.0,H / 3.0)),
+      S(symmetric ? 1 : 2),
+      square(impact_spec.containsElementNamed("square") && Rcpp::as<bool>(impact_spec["square"])),
+      m(r-square), J(m+1), center_sd(std::max(1.0,H / 3.0)),
       log_width_mean(std::log(std::max(1.0,H / 4.0))), L(loadings), proxy(proxy_design,state,n+H),
-      prior(impact_spec,r,S) {
+      prior(impact_spec,r,S,square) {
     if (H < 1 || n < 1 || p < 1 || r < 1 || p < r || Z.rows()!=n || Z.cols()!=H+1 ||
         L.rows()!=p || !Y.allFinite() || !Z.allFinite() || !L.allFinite())
       Rcpp::stop("Invalid factor model dimensions or nonfinite inputs.");
@@ -258,11 +266,11 @@ public:
       L = read_matrix(state, "loadings", {p,r});
       alpha = read_vector(state, "alpha", p);
       variance = read_vector(state, "variance", p);
-      U = read_matrix(state, "u", {n+H,r});
+      U = read_matrix(state, "u", {n+H,m});
       a = read_matrix(state, "a", {r,J,S});
       b = read_matrix(state, "b", {r,J,S});
       c = read_matrix(state, "c", {r,J,S});
-      impact = read_matrix(state, "impact", {r,r,S});
+      impact = read_matrix(state, "impact", {r,m,S});
       if (!prior.legacy()) target_impact=read_matrix(state,"target_impact",{r,S});
       if ((variance.array()<=0).any() || (c.array()<=0).any() ||
           !L.topRows(r).isApprox(MatrixXd::Identity(r,r),1e-12))
@@ -282,13 +290,14 @@ public:
     for (int s=0;s<S;++s) for (int j=0;j<J;++j) for(int i=0;i<r;++i) {
       int q = j+s*J;
       F.col(i) += a(i,q) * filtered(j,s,b(i,q),c(i,q));
-      if(j>0) F.col(i) += impact(i,s*r+j-1) * X[q].col(0);
+      if(j>0) F.col(i) += impact(i,s*m+j-1) * X[q].col(0);
       else if (!prior.legacy()) F.col(i) += target_impact(i,s)*X[q].col(0);
     }
     refresh_scores();
   }
 
-  void sweep(int iteration, int warmup, bool joint_shock, bool joint_parameter) {
+  void sweep(int iteration, int warmup, bool joint_shock, bool joint_parameter,
+             bool column_update, bool transport_update) {
     measurement();
     if (joint_shock && S==1) set_observed_offset();
     refresh_scores();
@@ -304,7 +313,7 @@ public:
       if (!prior.legacy())
         draw_impact(i,j,s);
       else if (j>0 && i>=j-1)
-        update_coefficient(i, X[q].col(0), impact(i,s*r+j-1), i==j-1);
+        update_coefficient(i, X[q].col(0), impact(i,s*m+j-1), i==j-1);
       VectorXd x = filtered(j,s,b(i,q),c(i,q));
       update_coefficient(i, x, a(i,q), false);
 
@@ -331,6 +340,8 @@ public:
     // Both signed designs and the residual scores are current here. Reflection
     // and interweaving below can change the innovations without rebuilding X.
     if (joint_parameter) joint_parameters(iteration,warmup);
+    if (column_update) column_updates(iteration,warmup);
+    if (transport_update) transport_updates(iteration,warmup);
     if (prior.dense()) {
       // Entrywise moves cannot change the common orientation if at least
       // one mixed determinant is unchanged. Both kernels preserve the target.
@@ -345,7 +356,7 @@ public:
     List out=List::create(Rcpp::_["alpha"]=alpha,Rcpp::_["variance"]=variance,
         Rcpp::_["loadings"]=L,Rcpp::_["u"]=U,Rcpp::_["a"]=packed(a,{r,J,S}),
         Rcpp::_["b"]=packed(b,{r,J,S}),Rcpp::_["c"]=packed(c,{r,J,S}),
-        Rcpp::_["impact"]=packed(impact,{r,r,S}));
+        Rcpp::_["impact"]=packed(impact,{r,m,S}));
     if (!prior.legacy()) out["target_impact"]=packed(target_impact,{r,S});
     if (proxy.m.cols()) {
       out["target"]=proxy.target; out["proxy_mean"]=proxy.mean;
@@ -355,7 +366,7 @@ public:
   }
 
   Conditional inspect(int date, int shock) {
-    if (date<1 || date>n+H || shock<(proxy.m.cols() ? 0 : 1) || shock>r)
+    if (date<1 || date>n+H || shock<(proxy.m.cols() ? 0 : 1) || shock>m)
       Rcpp::stop("Invalid latent date or shock.");
     prepare_filter(shock-1);
     return site(date-1,shock-1);
@@ -372,7 +383,8 @@ public:
              double& cost, double& logdet, bool increments=false) const {
     if(remainder.rows()!=n || remainder.cols()!=r || !remainder.allFinite())
       Rcpp::stop("Invalid factor path in inversion.");
-    if (!increments) for(int s=0;s<S;++s) for(int i=0;i<r;++i) {
+    if (square && increments) Rcpp::stop("Cannot conditionally invert a rectangular background block.");
+    if (!square && !increments) for(int s=0;s<S;++s) for(int i=0;i<r;++i) {
       remainder.col(i) -= a(i,s*J)*filtered(0,s,b(i,s*J),c(i,s*J));
       if (!prior.legacy()) remainder.col(i) -= target_impact(i,s)*X[s*J].col(0);
     }
@@ -381,16 +393,20 @@ public:
     for(int s=0;s<S;++s) for(int j=0;j<r;++j) {
       MatrixXd& path = paths[s*r+j];
       path.resize(r,H+1);
-      path.col(0)=impact.col(s*r+j);
+      const int shock=j+1-square;
+      if (!shock) path.col(0)=target_impact.col(s);
+      else path.col(0)=impact.col(s*m+shock-1);
       if (!prior.dense()) log_diag(j,s)=std::log(path(j,0));
-      int q=s*J+j+1;
+      int q=s*J+shock;
       for(int h=1;h<=H;++h) for(int i=0;i<r;++i)
         path(i,h)=a(i,q)*gaussian(h,b(i,q),c(i,q));
-      if(!increments && S==2) remainder.rowwise() += (s==0 ? half_mean : -half_mean)*path.rowwise().sum().transpose();
+      if(!increments && S==2 && shock) remainder.rowwise() += (s==0 ? half_mean : -half_mean)*path.rowwise().sum().transpose();
     }
     double min_det = prior.dense() ? dense.min_logdet : log_diag.rowwise().minCoeff().sum();
     recovered.resize(n+H,r);
-    recovered.topRows(H)=U.topRows(H);
+    if (m) recovered.topRightCorner(H,m)=U.topRows(H);
+    if (square) for (int t=0;t<H;++t)
+      recovered(t,0)=proxy.m.cols() ? proxy.target[t] : Z(0,H-t);
     cost=0; logdet=0;
     VectorXd draw(r), change(r);
     auto branch = [&](double value) { return S==2 && value<0 ? 1 : 0; };
@@ -468,11 +484,11 @@ private:
   int pick(int count) const { return std::min(count-1, static_cast<int>(R::runif(0,1)*count)); }
 
   double& impact_value(int i,int j,int s) {
-    return j==0 ? target_impact(i,s) : impact(i,s*r+j-1);
+    return j==0 ? target_impact(i,s) : impact(i,s*m+j-1);
   }
 
   void initialize_impacts(bool restored) {
-    if (!restored) target_impact=MatrixXd::Zero(r,S);
+    if (!restored && !square) target_impact=MatrixXd::Zero(r,S);
     const bool specified=prior.initial.size()>0 && !restored;
     DenseImpact::Status status=DenseImpact::valid;
     const int attempts=(restored || specified || prior.coordinates.empty()) ? 1 : 256;
@@ -487,7 +503,7 @@ private:
             // Start close to a diagonal matrix where possible. A constrained
             // dense design may require a different feasible starting point.
             if (attempt) value=prior.mean[free]+normal()/std::sqrt(prior.precision(free,free));
-            else if (j==0 || (j>0 && i<j-1)) value=prior.mean[free]+0.05*normal();
+            else if (square ? i<j : (j==0 || i<j-1)) value=prior.mean[free]+0.05*normal();
             if (prior.sign(k)!=0) value=prior.sign(k)*std::max(1e-6,std::abs(value));
           }
         }
@@ -495,7 +511,7 @@ private:
         if (free>=0) prior.deviation[free]=value-prior.mean[free];
       }
       if (!prior.dense()) return;
-      status=dense.build(impact,r,S);
+      status=build_branches(dense,impact,target_impact);
       if (status==DenseImpact::valid) return;
     }
     Rcpp::stop(status==DenseImpact::singular ?
@@ -503,10 +519,24 @@ private:
       "Mixed-column determinants have different signs in initial background impacts. Supply admissible initial impacts.");
   }
 
+  // Include the target in every square-system determinant, even for a
+  // directly observed history. Background columns follow it within each sign.
+  DenseImpact::Status build_branches(DenseImpact& table, const MatrixXd& background,
+                                     const MatrixXd& target) const {
+    if (!square) return table.build(background,r,S);
+    MatrixXd full(r,r*S);
+    for (int s=0;s<S;++s) {
+      full.col(s*r)=target.col(s);
+      if (m) full.middleCols(s*r+1,m)=background.middleCols(s*m,m);
+    }
+    return table.build(full,r,S);
+  }
+
   // Build before changing the live branch table. A rejected proposal leaves
   // all other cached factorizations and the chain state intact.
-  bool candidate_branches(const MatrixXd& background, DenseImpact& candidate) {
-    const DenseImpact::Status result=candidate.build(background,r,S);
+  bool candidate_branches(const MatrixXd& background, DenseImpact& candidate,
+                          const MatrixXd* target=nullptr) {
+    const auto result=build_branches(candidate,background,target ? *target : target_impact);
     if (result==DenseImpact::valid) return true;
     if (result==DenseImpact::singular) ++singular_rejections;
     else ++support_rejections;
@@ -516,32 +546,36 @@ private:
   // Give every open admissible set of background matrices positive proposal
   // probability, including components separated by fixed or signed entries.
   void joint_background_move() {
-    MatrixXd next=impact, change=MatrixXd::Zero(n,r);
+    MatrixXd next=impact, next_target=target_impact, change=MatrixXd::Zero(n,r);
     VectorXd delta=VectorXd::Zero(prior.mean.size());
     bool free_column=false;
-    for (int s=0;s<S;++s) for (int j=0;j<r;++j) {
-      const int q=s*J+j+1, col=s*r+j;
+    for (int s=0;s<S;++s) for (int j=square ? 0 : 1;j<J;++j) {
+      const int q=s*J+j, col=s*m+j-1;
       for (int i=0;i<r;++i) {
         const int k=i+r*q, free=prior.index[k];
         if (free<0) continue;
         free_column=true;
         delta[free]=normal()/std::sqrt(prior.precision(free,free));
-        next(i,col)+=delta[free];
+        if (j) next(i,col)+=delta[free]; else next_target(i,s)+=delta[free];
       }
-      change.noalias()+=X[q].col(0)*(next.col(col)-impact.col(col)).transpose();
+      if (j) change.noalias()+=X[q].col(0)*(next.col(col)-impact.col(col)).transpose();
+      else change.noalias()+=X[q].col(0)*(next_target.col(s)-target_impact.col(s)).transpose();
     }
     if (!free_column) return;
     ++impact_proposals;
     ++joint_proposals;
-    for (int s=0;s<S;++s) for (int j=0;j<r;++j) for (int i=0;i<r;++i)
-      if (!prior.allowed(i+r*(s*J+j+1),next(i,s*r+j))) { ++support_rejections; return; }
+    for (int s=0;s<S;++s) for (int j=square ? 0 : 1;j<J;++j) for (int i=0;i<r;++i)
+      if (!prior.allowed(i+r*(s*J+j),j ? next(i,s*m+j-1) : next_target(i,s))) {
+        ++support_rejections; return;
+      }
     DenseImpact candidate;
-    if (!candidate_branches(next,candidate)) return;
+    if (!candidate_branches(next,candidate,&next_target)) return;
     const MatrixXd metric=change*W;
     const double likelihood=(change.array()*(score-0.5*metric).array()).sum();
     const double ratio=likelihood-delta.dot(prior.precision*(prior.deviation+0.5*delta));
     if (!(std::log(R::runif(0,1))<ratio)) return;
     impact.swap(next);
+    if (square) target_impact.swap(next_target);
     dense=std::move(candidate);
     prior.deviation+=delta;
     F+=change;
@@ -553,17 +587,18 @@ private:
   // the centered measurement fit are invariant. Fixed coordinates must map
   // to fixed coordinates for this involution to preserve the prior measure.
   void reflect_background() {
-    const int j=pick(r);
+    if (!m) return;
+    const int j=pick(m);
     MatrixXd next=impact;
     VectorXd delta=VectorXd::Zero(prior.mean.size());
     for (int s=0;s<S;++s) for (int i=0;i<r;++i) {
       const int k=i+r*(s*J+j+1), other=i+r*((S-1-s)*J+j+1);
       const int free=prior.index[k];
       if ((free<0)!=(prior.index[other]<0)) return;
-      const double value=-impact(i,(S-1-s)*r+j);
+      const double value=-impact(i,(S-1-s)*m+j);
       if (!prior.allowed(k,value)) return;
-      next(i,s*r+j)=value;
-      if (free>=0) delta[free]=value-impact(i,s*r+j);
+      next(i,s*m+j)=value;
+      if (free>=0) delta[free]=value-impact(i,s*m+j);
     }
     ++impact_proposals;
     ++reflection_proposals;
@@ -600,7 +635,7 @@ private:
     const double next=direction ? direction*positive_normal(direction*center,sd) : center+sd*normal();
     if (!prior.allowed(k,next)) { ++support_rejections; return; }
     current=next;
-    if (prior.dense() && j>0) {
+    if (prior.dense() && (square || j>0)) {
       DenseImpact candidate;
       // Draw once from the entrywise conditional. Keeping the old point on a
       // support rejection is a reversible restricted-conditional transition.
@@ -744,7 +779,7 @@ private:
   // lag amplitudes. Centered half-normal regressors induce a constant shift which
   // alpha absorbs. The Jacobian counts all latent dates, including presample dates.
   int scale_move(double step) {
-    int j=pick(r), s=pick(S), q=s*J+j+1, col=s*r+j;
+    int j=pick(m), s=pick(S), q=s*J+j+1, col=s*m+j;
     double log_k=step*normal(), k=std::exp(log_k), inverse=std::exp(-log_k);
     if(!std::isfinite(k) || !std::isfinite(inverse) || k==0 || inverse==0) return 2;
     double ss=0;
@@ -803,8 +838,11 @@ private:
   }
 
   void interweave(int iteration,int warmup) {
-    double cost=innovation_cost();
-    for(int kind=0;kind<5;++kind) {
+    // With r-1 background columns there is no inverse conditional on
+    // the target. Scaling a background shock still works without inversion.
+    if (square && !m) return;
+    double cost=square ? 0 : innovation_cost();
+    for(int kind=square ? 4 : 0;kind<5;++kind) {
       // Displacement scale reflects information from n retained dates. Shape
       // coordinates multiply center_sd / width_log_sd inside fixed_path_move.
       double step=weave_scale[kind]/std::sqrt(static_cast<double>(n));
@@ -831,18 +869,20 @@ private:
     variance.resize(p);
     for(int i=0;i<p;++i)
       variance[i]=std::max(0.05,0.4*(Y.col(i).array()-alpha[i]).square().mean());
-    U.resize(n+H,r);
-    for(int j=0;j<r;++j) for(int t=0;t<n+H;++t)
-      U(t,j)=t<H ? normal() : 0.6*(Y(t-H,j)-alpha[j])/std::sqrt(variance[j]/0.4)+0.35*normal();
+    U.resize(n+H,m);
+    for(int j=0;j<m;++j) for(int t=0;t<n+H;++t)
+      U(t,j)=t<H ? normal() : 0.6*(Y(t-H,j+square)-alpha[j+square])/std::sqrt(variance[j+square]/0.4)+0.35*normal();
     a.resize(r,J*S); b.resize(r,J*S); c.resize(r,J*S);
-    impact=MatrixXd::Zero(r,r*S);
+    impact=MatrixXd::Zero(r,m*S);
+    if (square) target_impact=MatrixXd::Zero(r,S);
     for(int s=0;s<S;++s) for(int j=0;j<J;++j) for(int i=0;i<r;++i) {
       int q=s*J+j;
       a(i,q)=0.15*normal();
       b(i,q)=H*0.5+0.45*center_sd*normal();
       c(i,q)=std::exp(log_width_mean+0.35*normal());
-      if(j>0 && i>=j-1)
-        impact(i,s*r+j-1)= i==j-1 ? std::sqrt(variance[i])*std::exp(0.15*normal()) : 0.1*normal();
+      const int diagonal=j-1+square;
+      if(diagonal>=0 && i>=diagonal)
+        impact_value(i,j,s)= i==diagonal ? std::sqrt(variance[i])*std::exp(0.15*normal()) : 0.1*normal();
     }
   }
 
@@ -945,7 +985,7 @@ private:
       int sign=S==1 ? 0 : s;
       int q=sign*J+j+1;
       g[s].resize(r,H+1);
-      if(j>=0) g[s].col(0)=impact.col(sign*r+j);
+      if(j>=0) g[s].col(0)=impact.col(sign*m+j);
       else if (!prior.legacy()) g[s].col(0)=target_impact.col(sign);
       for(int h=(j<0 && prior.legacy()) ? 0 : 1;h<=H;++h) for(int i=0;i<r;++i)
         g[s](i,h)=a(i,q)*gaussian(h,b(i,q),c(i,q));
@@ -974,7 +1014,7 @@ private:
     return cond;
   }
   void update_shocks(int iteration) {
-    for(int j=proxy.m.cols() ? -1 : 0;j<r;++j) {
+    for(int j=proxy.m.cols() ? -1 : 0;j<m;++j) {
       prepare_filter(j);
       for(int k=0;k<n+H;++k) {
         // Reverse the sweep on alternating iterations to allow information to propagate both ways.
@@ -998,6 +1038,7 @@ private:
   // These methods share the chain's state and sufficient statistics.
   #include "factorshocks.h"
   #include "factorparameters.h"
+  #include "factorblocks.h"
 };
 
 List statistics(const Conditional& cond) {
@@ -1063,7 +1104,9 @@ Rcpp::List fair_factor_joint_check_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatri
   const std::string block=Rcpp::as<std::string>(request["block"]);
   if (block=="shock") return model.inspect_shocks(request);
   if (block=="parameter") return model.inspect_parameters(request);
-  Rcpp::stop("Expected a shock or parameter block.");
+  if (block=="column") return model.inspect_column(request);
+  if (block=="transport") return model.inspect_transport(request);
+  Rcpp::stop("Unknown factor update block.");
 }
 
 // [[Rcpp::export]]
@@ -1072,12 +1115,14 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
                                  int thin, bool symmetric, Rcpp::Nullable<Rcpp::List> initial=R_NilValue,
                                  bool save_states=true, Rcpp::Nullable<Rcpp::List> proxy=R_NilValue,
                                  Rcpp::Nullable<Rcpp::List> impact_spec=R_NilValue,
-                                 bool joint_shock=false, bool joint_parameter=false) {
+                                 bool joint_shock=false, bool joint_parameter=false,
+                                 bool square=false, bool column_update=false, bool transport_update=false) {
   if(iter<0 || warmup<0 || warmup>iter || thin<1) Rcpp::stop("Invalid Monte Carlo schedule.");
   const List supplied=initial.isNotNull() ? List(initial.get()) : List::create();
   FactorChain m(Rcpp::as<MatrixXd>(Y),Rcpp::as<MatrixXd>(Zlags),Rcpp::as<MatrixXd>(Linit),H,symmetric,
                 supplied,proxy.isNotNull() ? List(proxy.get()) : List::create(),
                 impact_spec.isNotNull() ? List(impact_spec.get()) : List::create());
+  if (m.square!=square) Rcpp::stop("Shock structure and impact specification disagree.");
   const int saves=(iter-warmup)/thin;
   int proxies=m.proxy.m.cols();
   NumericVector target,proxy_mean,proxy_omega,proxy_rho;
@@ -1087,17 +1132,17 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
     proxy_rho=draw_array({proxies},saves);
   }
   NumericVector alpha=draw_array({m.p},saves), variance=draw_array({m.p},saves);
-  NumericVector loadings=draw_array({m.p,m.r},saves), impact=draw_array({m.r,m.r,m.S},saves);
+  NumericVector loadings=draw_array({m.p,m.r},saves), impact=draw_array({m.r,m.m,m.S},saves);
   NumericVector target_impact;
   if (!m.prior.legacy()) target_impact=draw_array({m.r,m.S},saves);
   NumericVector a=draw_array({m.r,m.J,m.S},saves), b=draw_array({m.r,m.J,m.S},saves),
                 c=draw_array({m.r,m.J,m.S},saves), u, factor;
   if(save_states) {
-    u=draw_array({m.n+H,m.r},saves); factor=draw_array({m.n,m.r},saves);
+    u=draw_array({m.n+H,m.m},saves); factor=draw_array({m.n,m.r},saves);
   }
   for(int it=1;it<=iter;++it) {
     if((it-1)%8==0) Rcpp::checkUserInterrupt();
-    m.sweep(it,warmup,joint_shock,joint_parameter);
+    m.sweep(it,warmup,joint_shock,joint_parameter,column_update,transport_update);
     if(it>warmup && (it-warmup)%thin==0) {
       int k=(it-warmup)/thin-1;
       save_slice(alpha,k,m.alpha); save_slice(variance,k,m.variance);
@@ -1133,6 +1178,8 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
                       Rcpp::_["interweaving"]=weave);
   if (joint_shock) result["shock_blocks"]=m.shock_stats();
   if (joint_parameter) result["parameter_blocks"]=m.parameter_stats();
+  if (column_update) result["column_blocks"]=m.column_stats();
+  if (transport_update) result["transport_blocks"]=m.transport_stats();
   if (!m.prior.legacy()) result["impact_diagnostics"]=NumericVector::create(
     Rcpp::_["impact_proposals"]=m.impact_proposals, Rcpp::_["support_rejections"]=m.support_rejections,
     Rcpp::_["singular_rejections"]=m.singular_rejections, Rcpp::_["solve_failures"]=m.solve_failures,

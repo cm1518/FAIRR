@@ -6,6 +6,16 @@
 
 The current sampler gives every target and background shock a separate impact on each factor. The analyst can fix an impact at zero while estimating a delayed response with a FAIR curve. The methods deck works through background sign recovery, priors on impact, and the distinction between observed and proxied targets. [Identification and sampler slides (PDF)](slides/identification/factor_identification.pdf) · [Editable Beamer source](slides/identification/factor_identification.tex) · [New FRED-QD-sized comparison](../impact_crc/README.md)
 
+## Two factors and two structural shocks
+
+Use `shock_structure = "square"` in `factorfair()`. With two factors, the first structural shock is either observed or measured by the instruments. The second shock is latent. Both columns of the square impact matrix enter the determinant restrictions. The original default, `"additional"`, keeps a separate target alongside two background shocks.
+
+For the square model, start with `parameter_update = "joint"` and `shock_update = "current"` as the comparison baseline. Two independent options, `column_update` and `transport_update`, each default to `FALSE`. Across all four configurations, none of 2,516 Geweke moment checks rejected after the Holm correction. These checks assess posterior invariance. The new CRC experiment measures mixing and recovery separately.
+
+[Square model, identification and sampler](square/METHODS.md) · [Posterior validation](square/README.md) · [FRED-QD-sized square experiment](../square_crc/README.md)
+
+The experiments and sampler recommendation below concern the earlier additional-target specification.
+
 ## Which sampler should I run?
 
 **For an observed shock, start with `parameter_update = "joint"` and `shock_update = "current"`.** Both arguments default to `"current"`. In three small symmetric panels, the lag-three response passed the mixing checks in all three fits with joint parameters alone and in none with the defaults. Median bulk effective sample size (ESS) rose from 359 to 840. In one longer asymmetric experiment, joint parameters alone delivered 14% more bulk ESS per second.

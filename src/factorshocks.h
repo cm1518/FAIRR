@@ -60,14 +60,14 @@ private:
   struct ShockMaps {
     int q, stride, dates;
     MatrixXd response, weighted, cross;
-    ShockMaps(FactorChain& model) {
+    ShockMaps(FactorChain& model, bool full=false) {
       const int H=model.H;
       q=model.shock_count();
       stride=model.S*q;
-      dates=model.shock_dates();
+      dates=full ? model.n+H : model.shock_dates();
       response.resize(model.r,stride*(H+1));
       for (int j=0;j<q;++j) {
-        model.prepare_filter(j+model.r-q);
+        model.prepare_filter(j+model.m-q);
         for (int s=0;s<model.S;++s) for (int h=0;h<=H;++h)
           response.col(h*stride+s*q+j)=model.g[s].col(h);
       }
@@ -84,9 +84,9 @@ private:
     }
   };
 
-  int shock_count() const { return r+(proxy.m.cols()>0); }
+  int shock_count() const { return m+(proxy.m.cols()>0); }
   int shock_dates() const {
-    return S==1 ? n+H : std::min(H+1,std::max(1,24/shock_count()));
+    return S==1 ? n+H : std::min(H+1,std::max(1,24/std::max(1,shock_count())));
   }
   double blocks_attempted=0, blocks_accepted=0, sign_proposed=0, sign_accepted=0;
   double flips_proposed=0, flips_accepted=0, block_numerical_failures=0;
@@ -121,7 +121,7 @@ private:
     const int size=law.rhs.size(), q=map.q, stride=map.stride;
     for (int j=0;j<size;++j) {
       const int t=first+j/q;
-      const bool target=q>r && j%q==0;
+      const bool target=q>m && j%q==0;
       double* col=law.band.col(j).data();
       col[0]=1+(target ? proxy.precision[t] : 0);
       double b0=target ? proxy.linear[t] : 0;
@@ -154,7 +154,7 @@ private:
     VectorXd old(size), z(size);
     std::vector<int> branch(size);
     for (int i=0;i<size;++i) {
-      const int j=i%q+r-q, t=first+i/q;
+      const int j=i%q+m-q, t=first+i/q;
       old[i]=j<0 ? proxy.target[t] : U(t,j);
       branch[i]=i%q+((S==2 && old[i]<0) ? q : 0);
     }
@@ -197,7 +197,7 @@ private:
       if (S==1) target_delta-=(old_signal.array()*(zero_score-0.5*(W*old_signal)).array()).sum();
       for (int i=0;i<size;++i) {
         const int t=first+i/q;
-        const bool target=q>r && i%q==0;
+        const bool target=q>m && i%q==0;
         const double b0=target ? proxy.linear[t] : 0;
         const double p0=1+(target ? proxy.precision[t] : 0);
         target_delta+=(x[i]-old[i])*(b0-0.5*p0*(x[i]+old[i]));
@@ -219,7 +219,7 @@ private:
     }
     if (accept) {
       for (int i=0;i<size;++i) {
-        const int j=i%q+r-q, t=first+i/q;
+        const int j=i%q+m-q, t=first+i/q;
         if (j<0) proxy.target[t]=x[i]; else U(t,j)=x[i];
       }
       F.middleRows(lo,rows)+=delta.transpose();
@@ -240,6 +240,7 @@ private:
 
 public:
   void joint_shocks(int iteration,int warmup) {
+    if (!shock_count()) return;
     const ShockMaps map(*this);
     const int offset=S==1 ? 0 : pick(map.dates);
     // A random origin reshuffles window boundaries without using the state.
@@ -254,10 +255,11 @@ public:
       Rcpp::_["sign_proposed"]=sign_proposed, Rcpp::_["sign_accepted"]=sign_accepted,
       Rcpp::_["flips_proposed"]=flips_proposed, Rcpp::_["flips_accepted"]=flips_accepted,
       Rcpp::_["numerical_failures"]=block_numerical_failures, Rcpp::_["max_dates"]=shock_dates(),
-      Rcpp::_["half_bandwidth"]=shock_count()*std::min(H+1,shock_dates())-1);
+      Rcpp::_["half_bandwidth"]=std::max(0,shock_count()*std::min(H+1,shock_dates())-1));
   }
 
   List inspect_shocks(const List& request) {
+    if (!shock_count()) Rcpp::stop("No latent shocks to draw.");
     if (S==1) {
       set_observed_offset();
       refresh_scores();

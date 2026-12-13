@@ -130,12 +130,14 @@ private:
     double log_u=request ? Rcpp::as<double>((*request)["log_u"]) : std::log(R::runif(0,1));
     if (!(log_u<ratio)) return block_mh;
     DenseImpact branches;
-    const bool rebuild=prior.dense() && j>0 && dim>S;
+    const bool rebuild=prior.dense() && (square || j>0) && dim>S;
     if (rebuild) {
-      MatrixXd background=impact;
-      for (int s=0;s<S;++s) if (col[s]>=0)
-        background(i,s*r+j-1)=proposed[col[s]];
-      const auto status=branches.build(background,r,S);
+      MatrixXd background=impact, target=target_impact;
+      for (int s=0;s<S;++s) if (col[s]>=0) {
+        if (!j) target(i,s)=proposed[col[s]];
+        else background(i,s*m+j-1)=proposed[col[s]];
+      }
+      const auto status=build_branches(branches,background,target);
       if (status==DenseImpact::singular) return block_singular;
       if (status==DenseImpact::orientation) return block_orientation;
     }

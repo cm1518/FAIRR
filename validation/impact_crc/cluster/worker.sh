@@ -5,6 +5,8 @@ module load R/4.5.2/gcc/11.5.0
 set -u
 stage=$1
 deadline=$2
+parameter_update=${3:-current}
+[[ $parameter_update == current || $parameter_update == joint ]] || exit 64
 study=validation/impact_crc
 export R_LIBS_USER="$PWD/runtime/lib"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
@@ -23,7 +25,7 @@ run_fit() {
   local began ended rc=0 estimator sampler
   began=$(date +%s)
   /usr/bin/time -v -o "$base.time" timeout --kill-after=15s "${max_seconds}s" \
-    Rscript --vanilla "$study/run.R" "$stage" "$cell" "$rep" "$iter" "$dest" &
+    Rscript --vanilla "$study/run.R" "$stage" "$cell" "$rep" "$iter" "$dest" "$parameter_update" &
   estimator=$!
   bash validation/large_panel_crc/cluster/memory_sample.sh "$estimator" "$base.memory" &
   sampler=$!

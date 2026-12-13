@@ -4,8 +4,10 @@
 #' slope per receiving factor and sign at horizon zero, subject to the chosen
 #' restrictions. Their FAIR curves describe horizons one through H.
 #'
-#' @param mode `"recursive"` uses lower-triangular background impacts with
-#'   positive diagonals. `"dense"` allows every background entry to be free.
+#' @param mode `"recursive"` uses lower-triangular impacts with positive
+#'   diagonals. `"dense"` allows all entries to be free. In a square model
+#'   these restrictions include the target as column one. Otherwise they
+#'   apply to the background block.
 #'   `"legacy"` reproduces the historical recursive model whose target impact
 #'   is the value of its lag curve at zero.
 #' @param fixed Named numeric vector of exact coefficient values. A zero is an
@@ -31,10 +33,16 @@
 #'   With `asym=FALSE`, use the branch name `shared`. An impact on an
 #'   unanchored series is the loading-weighted sum of its factor impacts.
 #'
-#'   Dense background matrices are restricted to draws for which every
+#'   In `factorfair(..., shock_structure = "square")` the keys are
+#'   `target` followed by `latent1` through `latent(r-1)`. The default
+#'   structure has an additional background shock, `latent(r)`.
+#'
+#'   Dense matrices are restricted to draws for which every
 #'   combination of positive- and negative-branch columns gives a nonsingular
-#'   matrix with the same determinant sign. This guarantees unique background
-#'   shock recovery given the factors, target and shock history. Shock labels
+#'   matrix with the same determinant sign. Given parameters, initial
+#'   shocks and factors, this gives unique shock recovery for square systems.
+#'   In the additional-target model it gives unique background shock
+#'   recovery conditional on the target history as well. Shock labels
 #'   depend on the analyst's restrictions and priors. An unobserved target
 #'   measured with error continues to have posterior sign uncertainty.
 #'
@@ -69,18 +77,21 @@ fair_impact <- function(mode = c("recursive", "dense", "legacy"), fixed = NULL,
   structure(c(list(mode = mode), inputs), class = "fair_impact")
 }
 
-fair_impact_prepare <- function(spec, r, asym) {
+fair_impact_prepare <- function(spec, r, asym, shock_structure = c("additional", "square")) {
+  square <- match.arg(shock_structure) == "square"
   if (is.character(spec) && length(spec) == 1L) spec <- fair_impact(spec)
   if (!inherits(spec, "fair_impact")) stop("Supply a fair_impact() specification.")
+  if (square && spec$mode == "legacy") stop("Square systems require separate target impacts.")
+  backgrounds <- if (r > square) paste0("latent", seq_len(r - square)) else character()
   branches <- if (asym) c("positive", "negative") else "shared"
   coords <- expand.grid(factor = paste0("factor", seq_len(r)),
-                        shock = c("target", paste0("latent", seq_len(r))),
+                        shock = c("target", backgrounds),
                         sign = branches, KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
   keys <- do.call(paste, c(coords, list(sep = ":")))
   fixed <- rep(NA_real_, length(keys))
   signs <- numeric(length(keys))
   factor_idx <- match(coords$factor, unique(coords$factor))
-  shock_idx <- match(coords$shock, unique(coords$shock)) - 1L
+  shock_idx <- match(coords$shock, unique(coords$shock)) - as.integer(!square)
   if (spec$mode %in% c("recursive", "legacy")) {
     fixed[factor_idx < shock_idx] <- 0
     signs[factor_idx == shock_idx] <- 1
@@ -146,6 +157,7 @@ fair_impact_prepare <- function(spec, r, asym) {
   }
   out <- list(mode = spec$mode, fixed = pack(fixed), sign = pack(signs),
               mean = centers[free], precision = precision)
+  if (square) out$square <- TRUE
   if (!is.null(spec$initial)) {
     idx <- entries(spec$initial, "initial")
     x <- fixed

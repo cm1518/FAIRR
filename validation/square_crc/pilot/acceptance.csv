@@ -1,0 +1,17 @@
+"arm","input","block","attempted","accepted","rate","flips","sign_moves","nonfinite"
+"baseline","observed","parameter_blocks",3840000,957073,0.249237760416667,NA,NA,0
+"baseline","two_weak","parameter_blocks",3840000,943049,0.245585677083333,NA,NA,0
+"both","observed","column_blocks",1920000,469953,0.2447671875,NA,NA,0
+"both","observed","parameter_blocks",3840000,949309,0.247215885416667,NA,NA,0
+"both","observed","transport_blocks",192000,47902,0.249489583333333,68141,33419,0
+"both","two_weak","column_blocks",1920000,490099,0.255259895833333,NA,NA,0
+"both","two_weak","parameter_blocks",3840000,987469,0.257153385416667,NA,NA,0
+"both","two_weak","transport_blocks",192000,46888,0.244208333333333,144880,43021,0
+"column","observed","column_blocks",1920000,461697,0.2404671875,NA,NA,0
+"column","observed","parameter_blocks",3840000,941914,0.245290104166667,NA,NA,0
+"column","two_weak","column_blocks",1920000,461122,0.240167708333333,NA,NA,0
+"column","two_weak","parameter_blocks",3840000,940484,0.244917708333333,NA,NA,0
+"transport","observed","parameter_blocks",3840000,1016879,0.264812239583333,NA,NA,0
+"transport","observed","transport_blocks",192000,48454,0.252364583333333,66664,33092,0
+"transport","two_weak","parameter_blocks",3840000,1012395,0.26364453125,NA,NA,0
+"transport","two_weak","transport_blocks",192000,47495,0.247369791666667,146114,43619,0

@@ -33,16 +33,24 @@ The corrected estimator and its Monte Carlo results are documented in the [valid
 
 ## A panel with latent factors
 
-`factorfair()` fits a panel with an observed shock and latent common innovations. Every shock has a separate impact coefficient on each factor and a FAIR curve from horizon 1 onward. The anchors set the factors’ units. By default their order makes the background impact matrices lower triangular with positive diagonals. For a panel matrix `Y` with named columns and a date-aligned observed innovation `Z`, a two-factor fit is
+**Choose `shock_structure = "square"` for as many structural shocks as factors.** With two factors, the observed or instrumented shock is the first of two structural innovations. The second is latent. The panel can have hundreds of series. The anchor rows of the loading matrix fix the factor units. Each shock has separate impact slopes and a FAIR lag curve beginning at horizon one.
+
+The following example uses the recursive ordering of the activity and price anchors. Shock 2 cannot move activity on impact. The target can move both factors.
 
 ```r
 fit <- FAIRR::factorfair(Y, Z, r = 2, anchors = c("activity", "prices"),
-                         H = 12, K = 1, asym = TRUE, seed = 123)
+                         H = 12, K = 1, asym = TRUE, seed = 123,
+                         shock_structure = "square",
+                         parameter_update = "joint", shock_update = "current")
 fit$irf$unit_response$mean["activity", "observed", "negative", "3"]
 subset(fit$diagnostics$summary, group == "irf")
 ```
 
-To let both background shocks move activity and prices on impact while imposing a one-quarter delay on the target’s activity response, use `fair_impact()`. The target can still move prices on impact and activity at later horizons.
+For two imperfect measurements of shock 1, replace `Z` with `FAIRR::fair_proxy(cbind(m1, m2), reliability_prior = c(1, 1), center = 0, scale = 1)` when the proxies are in standardized units. See the [square model and sampler derivations](validation/factor_fair/square/METHODS.md), [posterior checks](validation/factor_fair/square/README.md) and [two-shock CRC comparison](validation/square_crc/README.md).
+
+### Reproducing the additional-target specification
+
+The default `shock_structure = "additional"` keeps earlier calls reproducible. With two factors, this model has **three** shocks. To let both background shocks move activity and prices on impact while imposing a one-quarter delay on the target’s activity response, use `fair_impact()`. The target can still move prices on impact and activity at later horizons.
 
 ```r
 timing <- FAIRR::fair_impact("dense",
@@ -59,7 +67,11 @@ The impact prior accepts exact values, sign restrictions and a named joint Gauss
 
 ### Which factor sampler should I run?
 
-**For an observed shock, start with `parameter_update = "joint"` and `shock_update = "current"`.** This proposes free impacts and lag curves together and draws shocks one at a time. Both options default to `"current"`. To try joint shock draws, set `shock_update = "joint"`. This draws the whole Gaussian history under symmetry and adds proposals that can change several shock signs under asymmetry.
+For a square model, use the baseline in the first example while the performance comparison runs. Set `column_update = TRUE` to move an entire shock column, `transport_update = TRUE` to move a response column and the latent histories together, or enable both. Both additions default to `FALSE`. The four configurations passed the [posterior simulation checks](validation/factor_fair/square/README.md).
+
+**The [two-shock CRC pilot](validation/square_crc/pilot/README.md) found that 120,000 sweeps per chain were insufficient in all 32 fits.** The price response asymmetry at lag three had bulk ESS below 400 throughout. On this pilot, enabling both updates raised the median for that contrast from 116 to 265 with an observed shock and from 78 to 129 with two weak instruments. The [192 production fits](validation/square_crc/README.md) use independent replications and longer runs to assess convergence and cost.
+
+**For the earlier additional-target model with an observed shock, start with `parameter_update = "joint"` and `shock_update = "current"`.** This proposes free impacts and lag curves together and draws shocks one at a time. Both options default to `"current"`. To try joint shock draws, set `shock_update = "joint"`. This draws the whole Gaussian history under symmetry and adds proposals that can change several shock signs under asymmetry.
 
 In [68 local Monte Carlo fits](validation/factor_fair/joint_sampler/README.md#choosing-an-update), joint parameters alone raised the median bulk effective sample size (ESS) of the lag-three response from 359 to 840 across three small symmetric panels with an observed shock. In one longer asymmetric example, bulk ESS per second rose by 14%.
 

@@ -21,7 +21,10 @@ factorfair(
   keep_draws = FALSE,
   impact = fair_impact(),
   shock_update = c("current", "joint"),
-  parameter_update = c("current", "joint")
+  parameter_update = c("current", "joint"),
+  shock_structure = c("additional", "square"),
+  column_update = FALSE,
+  transport_update = FALSE
 )
 }
 \arguments{
@@ -34,7 +37,7 @@ a \code{\link[=fair_proxy]{fair_proxy()}} object with one or two noisy measureme
 Y. With a proxy, unit responses refer to a one-standard-deviation latent
 target shock and the receiving shock label is \code{target}.}
 
-\item{r}{Positive integer number of factors and latent shocks.}
+\item{r}{Positive integer number of factors.}
 
 \item{anchors}{Distinct column names or one-based column indices in Y, one
 per factor. Their order identifies the factors and recursive latent shocks.}
@@ -78,6 +81,20 @@ that allow sign changes. A proxied target belongs to the latent histories.}
 \item{parameter_update}{With \code{"joint"} add one proposal per receiving
 factor and shock for curve centers, widths, amplitudes and free impacts
 across signs. The default \code{"current"} keeps the original sweep.}
+
+\item{shock_structure}{With \code{"square"}, the target is the first of
+\code{r} structural shocks. The other \code{r-1} shocks are unmeasured. Recursive
+or dense restrictions apply to the entire impact matrix. With the
+original default \code{"additional"}, the target accompanies \code{r} background
+shocks and these restrictions apply to the background block only.
+The legacy impact mode requires \code{"additional"}.}
+
+\item{column_update}{Add a joint proposal per shock for all receiving
+factors, both branches (if asymmetric), free impacts and lag curves.}
+
+\item{transport_update}{Every fifth sweep beginning with the first,
+propose one response column together with all latent shock histories.
+A directly observed target remains fixed.}
 }
 \value{
 A list. \code{irf$signed_slope} and \code{irf$unit_response} contain means
@@ -105,8 +122,12 @@ acceptance rates, and per-chain interweaving proposal counts and tuning.
 When enabled, \code{diagnostics$shock_blocks} records joint draws or window
 proposals and sign changes. \code{diagnostics$parameter_blocks} records
 joint proposal counts, rejection reasons and tuning by factor and shock.
-Both count all post-warmup sweeps before thinning, separately per chain.
-\code{data} identifies the likelihood rows, anchors, seeds and update methods.
+\code{diagnostics$column_blocks} and \code{diagnostics$transport_blocks}
+give counts and tuning by structural shock, with the target first.
+All counters use post-warmup sweeps before thinning, separately per chain.
+\code{data} identifies the likelihood rows, anchors, seeds, shock structure
+and update methods. In square mode \code{innovations} contains only the
+remaining \code{r-1} shocks. The proxied target is in \code{proxy$shock}.
 In proxy fits, \code{proxy} reports the target path on all dates, sign
 probabilities, measurement parameters in the original proxy units, and
 diagnostics for each target response contrast. With two readings,
@@ -115,14 +136,14 @@ diagnostics for each target response contrast. With two readings,
 \description{
 The measurement equation is Y = alpha + L F + e. The selected anchor rows
 of L form the identity in the order supplied. Series-specific Gaussian
-measurement errors are independent. A signed observed shock and r
-independent standard normal latent innovations drive the factor histories.
-Latent positive and negative parts are centered by their known expectations.
+measurement errors are independent. The target is observed or measured
+with error. The other shocks are independent standard normal innovations.
+Background half-shocks are centered by their known expectations. Both
+observed and proxied targets enter in raw signed units.
 By default each shock has its own contemporaneous impact coefficient per
 factor and sign. Positive horizons use one Gaussian per factor, shock and
-sign. Background impacts are recursive by default. Dense background impacts
-with a unique inverse and the historical tied target impact are available
-through \code{\link[=fair_impact]{fair_impact()}}. R calls a custom C++ Gibbs--Metropolis sampler.
+sign. Set the impact restrictions with \code{\link[=fair_impact]{fair_impact()}}. R calls a custom
+C++ Gibbs--Metropolis sampler.
 }
 \details{
 Panel parameters use the supplied outcome units. The intercept
@@ -135,8 +156,11 @@ and scale 2. Centers have normal priors with mean H/2 and standard
 deviation max(1,H/3); log widths have normal priors with mean
 log(max(1,H/4)) and standard deviation 0.55.
 
-The two updates can be enabled independently. Both retain the specified
-priors and restrictions. The joint parameter proposal adapts during warmup.
-Assess efficiency using effective sample sizes per second for the
-responses of interest. Both defaults preserve the original random draws.
+The updates can be enabled independently. Adaptation ends at warmup.
+The square sampler skips fixed-factor moves that require inversion of
+the background block. Its scale move still applies to unmeasured shocks.
+In square mode, common nonzero mixed determinant signs imply unique
+shock recovery given factors, parameters and initial shocks. They do
+not identify the response parameters by themselves. Compare efficiency
+using effective sample sizes per second for the responses of interest.
 }

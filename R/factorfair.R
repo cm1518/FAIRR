@@ -2,14 +2,14 @@
 #'
 #' The measurement equation is Y = alpha + L F + e. The selected anchor rows
 #' of L form the identity in the order supplied. Series-specific Gaussian
-#' measurement errors are independent. A signed observed shock and r
-#' independent standard normal latent innovations drive the factor histories.
-#' Latent positive and negative parts are centered by their known expectations.
+#' measurement errors are independent. The target is observed or measured
+#' with error. The other shocks are independent standard normal innovations.
+#' Background half-shocks are centered by their known expectations. Both
+#' observed and proxied targets enter in raw signed units.
 #' By default each shock has its own contemporaneous impact coefficient per
 #' factor and sign. Positive horizons use one Gaussian per factor, shock and
-#' sign. Background impacts are recursive by default. Dense background impacts
-#' with a unique inverse and the historical tied target impact are available
-#' through [fair_impact()]. R calls a custom C++ Gibbs--Metropolis sampler.
+#' sign. Set the impact restrictions with [fair_impact()]. R calls a custom
+#' C++ Gibbs--Metropolis sampler.
 #'
 #' @param Y Finite numeric matrix with dates in rows and measured series in
 #'   columns. Distinct column names identify the returned responses. Supply
@@ -18,7 +18,7 @@
 #'   a [fair_proxy()] object with one or two noisy measurements. Rows align with
 #'   Y. With a proxy, unit responses refer to a one-standard-deviation latent
 #'   target shock and the receiving shock label is `target`.
-#' @param r Positive integer number of factors and latent shocks.
+#' @param r Positive integer number of factors.
 #' @param anchors Distinct column names or one-based column indices in Y, one
 #'   per factor. Their order identifies the factors and recursive latent shocks.
 #' @param H Positive integer maximum horizon. The likelihood uses Y on dates
@@ -48,6 +48,17 @@
 #' @param parameter_update With `"joint"` add one proposal per receiving
 #'   factor and shock for curve centers, widths, amplitudes and free impacts
 #'   across signs. The default `"current"` keeps the original sweep.
+#' @param shock_structure With `"square"`, the target is the first of
+#'   `r` structural shocks. The other `r-1` shocks are unmeasured. Recursive
+#'   or dense restrictions apply to the entire impact matrix. With the
+#'   original default `"additional"`, the target accompanies `r` background
+#'   shocks and these restrictions apply to the background block only.
+#'   The legacy impact mode requires `"additional"`.
+#' @param column_update Add a joint proposal per shock for all receiving
+#'   factors, both branches (if asymmetric), free impacts and lag curves.
+#' @param transport_update Every fifth sweep beginning with the first,
+#'   propose one response column together with all latent shock histories.
+#'   A directly observed target remains fixed.
 #' @details Panel parameters use the supplied outcome units. The intercept
 #'   has a zero-mean normal prior with standard deviation 5. Free loadings,
 #'   Gaussian amplitudes, and default free impacts have independent standard
@@ -58,10 +69,13 @@
 #'   deviation max(1,H/3); log widths have normal priors with mean
 #'   log(max(1,H/4)) and standard deviation 0.55.
 #'
-#' The two updates can be enabled independently. Both retain the specified
-#' priors and restrictions. The joint parameter proposal adapts during warmup.
-#' Assess efficiency using effective sample sizes per second for the
-#' responses of interest. Both defaults preserve the original random draws.
+#' The updates can be enabled independently. Adaptation ends at warmup.
+#' The square sampler skips fixed-factor moves that require inversion of
+#' the background block. Its scale move still applies to unmeasured shocks.
+#' In square mode, common nonzero mixed determinant signs imply unique
+#' shock recovery given factors, parameters and initial shocks. They do
+#' not identify the response parameters by themselves. Compare efficiency
+#' using effective sample sizes per second for the responses of interest.
 #' @return A list. `irf$signed_slope` and `irf$unit_response` contain means
 #'   and pointwise 95 percent intervals as arrays indexed by series, shock,
 #'   sign, and horizon 0:H. For a shock of size -1 the unit response equals
@@ -87,8 +101,12 @@
 #'   When enabled, `diagnostics$shock_blocks` records joint draws or window
 #'   proposals and sign changes. `diagnostics$parameter_blocks` records
 #'   joint proposal counts, rejection reasons and tuning by factor and shock.
-#'   Both count all post-warmup sweeps before thinning, separately per chain.
-#'   `data` identifies the likelihood rows, anchors, seeds and update methods.
+#'   `diagnostics$column_blocks` and `diagnostics$transport_blocks`
+#'   give counts and tuning by structural shock, with the target first.
+#'   All counters use post-warmup sweeps before thinning, separately per chain.
+#'   `data` identifies the likelihood rows, anchors, seeds, shock structure
+#'   and update methods. In square mode `innovations` contains only the
+#'   remaining `r-1` shocks. The proxied target is in `proxy$shock`.
 #'   In proxy fits, `proxy` reports the target path on all dates, sign
 #'   probabilities, measurement parameters in the original proxy units, and
 #'   diagnostics for each target response contrast. With two readings,
@@ -99,7 +117,11 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
                        cores = 1L, seed = sample.int(.Machine$integer.max, 1L),
                        keep_draws = FALSE, impact = fair_impact(),
                        shock_update = c("current", "joint"),
-                       parameter_update = c("current", "joint")) {
+                       parameter_update = c("current", "joint"),
+                       shock_structure = c("additional", "square"),
+                       column_update = FALSE, transport_update = FALSE) {
+  shock_structure <- match.arg(shock_structure)
+  square <- shock_structure == "square"
   shock_update <- match.arg(shock_update)
   parameter_update <- match.arg(parameter_update)
   Y <- as.matrix(Y)
@@ -118,8 +140,8 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   H <- fair_integer(H, "H", 1L)
   if (H >= nrow(Y)) stop("The panel must contain more than H dates.")
   fair_integer(K, "K", 1L, 1L)
-  for (x in list(asym, keep_draws)) {
-    if (!is.logical(x) || length(x) != 1L || is.na(x)) stop("asym and keep_draws must be TRUE or FALSE.")
+  for (x in list(asym, keep_draws, column_update, transport_update)) {
+    if (!is.logical(x) || length(x) != 1L || is.na(x)) stop("asym, keep_draws, column_update and transport_update must be TRUE or FALSE.")
   }
   series <- colnames(Y)
   if (is.null(series)) series <- paste0("Y", seq_len(ncol(Y)))
@@ -133,7 +155,8 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   }
   anchors <- as.integer(anchors)
   if (is.character(impact) && length(impact) == 1L) impact <- fair_impact(impact)
-  impact_spec <- fair_impact_prepare(impact, r, asym)
+  impact_spec <- fair_impact_prepare(impact, r, asym, shock_structure)
+  backgrounds <- if (r > square) paste0("latent", seq_len(r - square)) else character()
   chains <- fair_integer(chains, "chains", 1L)
   iter <- fair_integer(iter, "iter", 2L)
   warmup <- fair_integer(warmup, "warmup", 0L, iter - 1L)
@@ -157,7 +180,8 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
                        H = H, iter = iter, warmup = warmup, thin = thin,
                        symmetric = !asym, initial = list(), save_states = TRUE,
                        joint_shock = shock_update == "joint",
-                       joint_parameter = parameter_update == "joint")
+                       joint_parameter = parameter_update == "joint", square = square,
+                       column_update = column_update, transport_update = transport_update)
   if (!is.null(proxy)) sampler_args$proxy <- proxy
   if (impact_spec$mode != "legacy") sampler_args$impact_spec <- impact_spec
   if (cores == 1L) {
@@ -178,7 +202,7 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   if (is.null(dates) && !is.null(proxy)) dates <- rownames(proxy$m)
   if (is.null(dates)) dates <- as.character(seq_len(nrow(Y)))
   labels <- list(series = series, factor = paste0("factor", seq_len(r)),
-                 shock = c(if (is.null(proxy)) "observed" else "target", paste0("latent", seq_len(r))),
+                 shock = c(if (is.null(proxy)) "observed" else "target", backgrounds),
                  sign = if (asym) c("positive", "negative") else "shared",
                  horizon = as.character(0:H), date = dates)
   if (!is.null(proxy)) labels$proxy <- colnames(proxy$m)
@@ -202,9 +226,11 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   contrast <- fair_factor_intervals(differences, probs = c(.05, .95), limits = c("low90", "high90"))
   innovations <- estimates("u")
   n_draw <- vapply(draws, function(d) dim(d$u)[3L], integer(1))
-  signs <- lapply(draws, function(d) apply(d$u > 0, c(1L, 2L), sum))
-  innovations$prob_positive <- Reduce("+", signs) / sum(n_draw)
-  fixed <- array(impact_spec$fixed, c(r, r + 1L, length(labels$sign)))
+  if (length(backgrounds)) {
+    signs <- lapply(draws, function(d) apply(d$u > 0, c(1L, 2L), sum))
+    innovations$prob_positive <- Reduce("+", signs) / sum(n_draw)
+  } else innovations$prob_positive <- innovations$mean
+  fixed <- array(impact_spec$fixed, c(r, length(labels$shock), length(labels$sign)))
   info <- fair_factor_diagnostics(draws, curves, anchors, H, fixed)
   info$acceptance <- lapply(fit, "[[", "acceptance")
   info$proposal_scale <- lapply(fit, "[[", "proposal_scale")
@@ -216,13 +242,15 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   if (parameter_update == "joint") {
     info$parameter_blocks <- stats::setNames(lapply(fit, "[[", "parameter_blocks"), names(info$acceptance))
   }
+  if (column_update) info$column_blocks <- stats::setNames(lapply(fit, "[[", "column_blocks"), names(info$acceptance))
+  if (transport_update) info$transport_blocks <- stats::setNames(lapply(fit, "[[", "transport_blocks"), names(info$acceptance))
   if (impact_spec$mode != "legacy") {
     info$impact <- stats::setNames(lapply(fit, "[[", "impact_diagnostics"), names(info$acceptance))
   }
   if (impact_spec$mode == "dense") {
     orientation <- lapply(draws, function(chain) {
       # All mixed determinants have the same sign, so one branch suffices.
-      bg <- chain$impact
+      bg <- if (square) chain$full_impact else chain$impact
       signs <- vapply(seq_len(dim(bg)[4L]), function(i) {
         determinant(matrix(bg[, , 1L, i], r, r), logarithm = TRUE)$sign
       }, integer(1))
@@ -242,6 +270,7 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
               diagnostics = info, data = list(likelihood_rows = rows, anchors = series[anchors],
                 anchor_indices = anchors, series = series, shocks = labels$shock, chain_seeds = chain_seed,
                 H = H, r = r, symmetric = !asym, impact_mode = impact_spec$mode,
+                shock_structure = shock_structure, column_update = column_update, transport_update = transport_update,
                 shock_update = shock_update, parameter_update = parameter_update,
                 iter = iter, warmup = warmup, thin = thin))
   if (!is.null(proxy)) {
@@ -322,7 +351,7 @@ fair_factor_full_impact <- function(d) {
   } else {
     full[, 1L, , ] <- d$target_impact
   }
-  full[, -1L, , ] <- d$impact
+  if (length(d$impact)) full[, -1L, , ] <- d$impact
   full
 }
 
@@ -355,6 +384,10 @@ fair_factor_intervals <- function(chains, probs = c(.025, .975), limits = c("low
   last <- length(dims)
   row_dims <- dims[-last]
   nstate <- prod(row_dims)
+  if (!nstate) {
+    empty <- array(numeric(), row_dims, dimnames = dimnames(chains[[1L]])[-last])
+    return(stats::setNames(list(empty, empty, empty), c("mean", limits)))
+  }
   all_draws <- do.call(cbind, lapply(chains, matrix, nrow = nstate))
   pack <- function(v) array(v, row_dims, dimnames(chains[[1L]])[-last])
   bounds <- apply(all_draws, 1L, stats::quantile, probs = probs, names = FALSE)

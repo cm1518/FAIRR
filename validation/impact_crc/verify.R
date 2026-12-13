@@ -13,7 +13,17 @@ impact_verify <- function(out) {
     nrow(r)==12L,sum(r$planned)==b$tasks,sum(r$returned)==sum(s$state=="returned"),
     sum(r$failed)==sum(s$state=="failed"),sum(r$missing)==sum(s$state=="missing"),
     all(s$state %in% c("returned","failed","missing")),nrow(sel)==12L,
-    setequal(p$cell,1:12),all(p$job==j$pilot),all(sel$allowance==ceiling(1.5*sel$elapsed+60)))
+    setequal(p$cell,1:12),all(p$job==j$pilot),b$startup_seconds==60,
+    all(sel$allowance==ceiling(b$safety_factor*sel$elapsed+b$startup_seconds)))
+  if(identical(b$parameter_update,"joint")) {
+    ok <- s$state=="returned"
+    stopifnot(b$safety_factor==1.95,b$shock_update=="current",b$replications==23L,
+              all(c("parameter_update","shock_update","block_attempts","block_accepts") %in% names(s)),
+              all(s$parameter_update=="joint"),all(s$shock_update=="current"),
+              all(plan$allowance==sel$allowance[match(plan$cell,sel$cell)]),
+              all(s$block_attempts[ok]==4*6*s$iter[ok]/2),
+              all(s$block_accepts[ok]>=0 & s$block_accepts[ok]<=s$block_attempts[ok]))
+  } else stopifnot(b$safety_factor==1.5)
   same <- function(a,b) stopifnot(isTRUE(all.equal(as.numeric(a),as.numeric(b),tolerance=1e-8)))
   for(i in seq_len(nrow(r))) {
     z <- s[s$cell==r$cell[i],]

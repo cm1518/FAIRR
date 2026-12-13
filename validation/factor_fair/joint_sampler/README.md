@@ -4,6 +4,8 @@ The two switches in [factorfair()](../../../R/factorfair.R) address different so
 
 [Local efficiency comparison](benchmark.md) · [Geweke results by experiment](results/geweke_summary.csv) · [Independent posterior benchmark](results/fixed_panel.csv)
 
+The [CRC comparison on 23 matched datasets](../../joint_crc/README.md) uses joint parameters and the original shock update, with the same data, seeds and chain lengths as the preceding FRED-QD-sized Monte Carlo.
+
 ## Choosing an update
 
 **For an observed shock, start with `parameter_update = "joint"` and `shock_update = "current"`.** This moves free impact slopes and FAIR lag curves together while retaining the single-shock draws. With weak instruments, compare this setting with joint shock draws on your own panel. Check the impulse response at each horizon of interest, even if the shock history looks well estimated.

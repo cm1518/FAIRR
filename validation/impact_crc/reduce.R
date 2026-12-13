@@ -73,6 +73,13 @@ impact_reduce <- function(root,job,out) {
   status$state <- "missing"; status$fit_seconds <- status$cpu_seconds <- NA_real_
   status$data_seed <- status$fit_seed <- NA_integer_
   status$passed <- NA
+  joint <- identical(b$parameter_update,"joint")
+  if(joint) {
+    stopifnot(identical(b$shock_update,"current"))
+    status$parameter_update <- "joint"
+    status$shock_update <- "current"
+    status$block_attempts <- status$block_accepts <- NA_real_
+  }
   resources <- impact_resources(root,job)
   if(nrow(resources)) {
     stopifnot(!anyDuplicated(resources$task),all(resources$task %in% plan$task),
@@ -96,6 +103,16 @@ impact_reduce <- function(root,job,out) {
       s$data_seed==51200000L+400L+cfg$replication,s$fit_seed==impact_chain_seed("report",cfg$replication,cfg$cell),
       identical(basename(f),sprintf("cell-%02d-rep-%03d.rds",cfg$cell,cfg$replication)),
       identical(s$passed,impact_quality(x$targets,cfg$estimator)))
+    if(joint) {
+      stopifnot(identical(cfg$parameter_update,"joint"),identical(cfg$shock_update,"current"),
+                length(x$parameter_blocks)==4L)
+      for(block in x$parameter_blocks)
+        stopifnot(identical(dim(block$attempted),c(2L,3L)),all(block$attempted==cfg$iter-cfg$warmup),
+                  all(block$accepted<=block$attempted),all(block$nonfinite==0))
+      count <- function(field) sum(vapply(x$parameter_blocks,function(z) sum(z[[field]]),numeric(1)))
+      status$block_attempts[t] <- count("attempted")
+      status$block_accepts[t] <- count("accepted")
+    } else stopifnot(is.null(cfg$parameter_update))
     for(i in seq_len(nrow(x$targets))) {
       z <- x$targets[i,]; tr <- x$traces[[z$role]]
       stopifnot(identical(dim(tr),c(cfg$retained,3L,4L)))

@@ -9,7 +9,7 @@ d[1,"LinkingTo"] <- "Rcpp, RcppEigen"
 write.dcf(d,file.path(out,"DESCRIPTION"))
 files <- c("R/factorfair.R","R/fair-impact.R","R/fair-fit.R","R/fair-proxy.R",
            "R/fair-proxy-moment.R","R/RcppExports.R","src/factorfair.cpp","src/factorimpact.h",
-           "src/factorshocks.h","src/factorparameters.h")
+           "src/factorshocks.h","src/factorparameters.h","src/factorblocks.h")
 for(f in files) {
   dest <- file.path(out,f)
   stopifnot(file.copy(f,dest,overwrite=TRUE),

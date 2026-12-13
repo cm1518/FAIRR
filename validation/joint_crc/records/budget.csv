@@ -1,0 +1,2 @@
+"pilot_job","baseline_job","first_submission_utc","deadline_utc","requested_concurrency","budgeted_concurrency","safety_factor","startup_seconds","task_overhead_seconds","queue_collection_hours","replications","tasks","compute_hours","worst_rate_mcse","parameter_update","shock_update"
+1926803,1934368,"2026-12-12T03:05:05Z","2026-12-15T03:05:05Z",16,8,1.95,60,150,12,23,276,56.5492013888889,0.104257207028537,"joint","current"

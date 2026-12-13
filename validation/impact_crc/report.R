@@ -50,6 +50,15 @@ impact_report <- function(out) {
   }
   content <- c(content,"The archived status, pilot timings, per-cell runtime and memory, and per-dataset scores support independent verification. Sampled process-tree PSS apportions shared memory across the four forked chains. Maximum process RSS is recorded separately.","",
     "Recheck the published files from the repository root with `Rscript --vanilla validation/impact_crc/verify.R validation/impact_crc/results`.")
+  if(identical(b$parameter_update,"joint")) {
+    content[1] <- "# Recovery with joint parameter proposals and single-shock updates"
+    content[5] <- sprintf("CRC job %s repeated the chain schedules from the original pilot %s. The 72-hour window ran from %s to %s. The array requested up to %d simultaneous four-core fits and the budget assumed %d.",
+      jobs$production,jobs$pilot,b$first_submission_utc,b$deadline_utc,b$requested_concurrency,b$budgeted_concurrency)
+    content[7] <- sprintf("Of the returned fits, %d passed all prespecified mixing checks. All returned fits enter recovery estimates. There were %d reported failures and %d further tasks without checkpoints. [Comparison with the original sampler](SAMPLER.md)",
+      sum(res$passed),sum(res$failed),sum(res$missing))
+    content[length(content)] <- "Run `Rscript --vanilla validation/impact_crc/verify.R validation/joint_crc/results` and `Rscript --vanilla validation/joint_crc/compare.R` to check the tables and repeat the comparison."
+    tex[1] <- "\\begin{frame}{Recovery with joint parameter proposals}"
+  }
   writeLines(content,file.path(out,"RESULTS.md"))
   writeLines(c(tex,"\\end{frame}"),file.path(out,"slides.tex"))
 }

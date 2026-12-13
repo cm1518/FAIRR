@@ -14,8 +14,10 @@ fair_impact(
 )
 }
 \arguments{
-\item{mode}{\code{"recursive"} uses lower-triangular background impacts with
-positive diagonals. \code{"dense"} allows every background entry to be free.
+\item{mode}{\code{"recursive"} uses lower-triangular impacts with positive
+diagonals. \code{"dense"} allows all entries to be free. In a square model
+these restrictions include the target as column one. Otherwise they
+apply to the background block.
 \code{"legacy"} reproduces the historical recursive model whose target impact
 is the value of its lag curve at zero.}
 
@@ -56,10 +58,16 @@ order. Use \code{target} for either an observed or a proxied target shock.
 With \code{asym=FALSE}, use the branch name \code{shared}. An impact on an
 unanchored series is the loading-weighted sum of its factor impacts.
 
-Dense background matrices are restricted to draws for which every
+In \code{factorfair(..., shock_structure = "square")} the keys are
+\code{target} followed by \code{latent1} through \code{latent(r-1)}. The default
+structure has an additional background shock, \code{latent(r)}.
+
+Dense matrices are restricted to draws for which every
 combination of positive- and negative-branch columns gives a nonsingular
-matrix with the same determinant sign. This guarantees unique background
-shock recovery given the factors, target and shock history. Shock labels
+matrix with the same determinant sign. Given parameters, initial
+shocks and factors, this gives unique shock recovery for square systems.
+In the additional-target model it gives unique background shock
+recovery conditional on the target history as well. Shock labels
 depend on the analyst's restrictions and priors. An unobserved target
 measured with error continues to have posterior sign uncertainty.
 

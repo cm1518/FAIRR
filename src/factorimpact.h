@@ -6,20 +6,24 @@ struct ImpactPrior {
   VectorXd mean, deviation;
   std::vector<int> index, coordinates;
 
-  ImpactPrior(const List& spec, int r, int S) :
+  ImpactPrior(const List& spec, int r, int S, bool square) :
     mode(spec.size() ? Rcpp::as<std::string>(spec["mode"]) : "legacy") {
-    if (mode == "legacy") return;
+    if (mode == "legacy") {
+      if (square) Rcpp::stop("Square systems require separate impact coefficients.");
+      return;
+    }
+    const int J=r+1-square;
     if (mode != "recursive" && mode != "dense") Rcpp::stop("Unknown impact mode.");
     fixed = Rcpp::as<MatrixXd>(spec["fixed"]);
     sign = Rcpp::as<MatrixXd>(spec["sign"]);
-    if (fixed.rows()!=r || fixed.cols()!=(r+1)*S ||
+    if (fixed.rows()!=r || fixed.cols()!=J*S ||
         sign.rows()!=r || sign.cols()!=fixed.cols()) Rcpp::stop("Wrong impact specification dimensions.");
     index.resize(fixed.size(), -1);
     for (int k=0;k<fixed.size();++k) {
       double f=fixed(k), d=sign(k);
       if (!(d==-1 || d==0 || d==1) || std::isinf(f) ||
           (std::isfinite(f) && d && f*d<=0)) Rcpp::stop("Invalid fixed impact or sign.");
-      int i=k%r, j=(k/r)%(r+1)-1;
+      int i=k%r, j=(k/r)%J-(square ? 0 : 1);
       if (mode=="recursive" && j>=0 &&
           ((i<j && f!=0) || (i==j && !(d==1 || f>0)))) {
         Rcpp::stop("Recursive impacts need upper zeros and positive diagonals.");
@@ -37,7 +41,7 @@ struct ImpactPrior {
         (n && precision.llt().info()!=Eigen::Success)) Rcpp::stop("Invalid joint impact prior precision.");
     deviation=VectorXd::Zero(n);
     if (spec.containsElementNamed("initial") && !Rf_isNull(spec["initial"]))
-      initial=read_matrix(spec,"initial",{r,(r+1)*S});
+      initial=read_matrix(spec,"initial",{r,J*S});
   }
 
   bool legacy() const { return mode=="legacy"; }
