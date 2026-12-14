@@ -17,7 +17,7 @@ fair_factor_joint_check_cpp <- function(Y, Zlags, state, symmetric, request, pro
     .Call(`_FAIRR_fair_factor_joint_check_cpp`, Y, Zlags, state, symmetric, request, proxy, impact_spec)
 }
 
-fair_factor_chain_cpp <- function(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial = NULL, save_states = TRUE, proxy = NULL, impact_spec = NULL, joint_shock = FALSE, joint_parameter = FALSE, square = FALSE, column_update = FALSE, transport_update = FALSE) {
-    .Call(`_FAIRR_fair_factor_chain_cpp`, Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec, joint_shock, joint_parameter, square, column_update, transport_update)
+fair_factor_chain_cpp <- function(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial = NULL, save_states = TRUE, proxy = NULL, impact_spec = NULL, joint_shock = FALSE, joint_parameter = FALSE, square = FALSE, column_update = FALSE, transport_update = FALSE, elliptical = FALSE, coupled = FALSE, inverse_temperatures = NULL) {
+    .Call(`_FAIRR_fair_factor_chain_cpp`, Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec, joint_shock, joint_parameter, square, column_update, transport_update, elliptical, coupled, inverse_temperatures)
 }
 

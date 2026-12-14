@@ -3,6 +3,7 @@ __pycache__/
 !/asymmetries.pdf
 !/title-page.pdf
 !/slides/asymmetries-slides.pdf
+!/slides/monetary/monetary.pdf
 !/figures/*.pdf
 *.aux
 *.bbl

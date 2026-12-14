@@ -1,0 +1,170 @@
+\section{Appendix \enspace / \enspace Identification}
+\begin{frame}[label=inverse]{Four impact matrices determine the inverse}
+\small\tight
+Given the parameters, factors and earlier shocks, subtract all lagged contributions from $f_t$ and undo the centering of the latent shock. Write the resulting vector as $w_t$. For signs $s_1,s_2\in\{+,-\}$,
+\[
+ w_t=M_{s_1s_2}\begin{pmatrix}x_t\\u_t\end{pmatrix},
+ \qquad M_{s_1s_2}=
+ \begin{pmatrix}\psi_{11}^{s_1}(0)&\psi_{12}^{s_2}(0)\\
+                 \psi_{21}^{s_1}(0)&\psi_{22}^{s_2}(0)\end{pmatrix}.
+\]
+\subhead{For every $w_t$ to have a unique shock vector,} the determinants of $M_{++}, M_{+-}, M_{-+}, M_{--}$ must all be strictly positive or all strictly negative. This condition is necessary and sufficient.
+\spacepar
+Within that support, I impose $\psi_{22}^{+}(0)>0$ and $\psi_{22}^{-}(0)>0$. A negative $u_t$ therefore lowers the inflation factor on impact. No impact coefficient is fixed at zero.
+\notehere{The result follows from the complementary-cone condition in Murty (1972). With the narrative history given, the first shock is already observed. The inverse condition alone cannot identify the coefficients.}
+\returnto{restrictions}{Identification}
+\end{frame}
+
+\section{Appendix \enspace / \enspace Likelihood}
+\begin{frame}[label=priors]{What is restricted before seeing the data?}
+\small\tight
+The likelihood conditions on the complete monetary history. All priors below use standardized panel units. I impose the impact restrictions on the joint draw.
+\par\vspace{.17cm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Parameter & Distribution before impact restrictions\\
+\midrule
+Free loadings, impact slopes and amplitudes & $N(0,1)$ independently\\
+Measurement intercepts & $N(0,5^2)$\\
+Measurement variances $v_i$ & $p(v_i)\propto v_i^{-4}\exp(-2/v_i)$\\
+Center $b$ of each lag curve & $N(4,(8/3)^2)$\\
+Log width in the code, $\log w$ & $N(\log 2,0.55^2)$, with $c=\sqrt{2}w$\\
+\bottomrule
+\end{tabular*}
+\spacepar
+I subtract $1/\sqrt{2\pi}$ from $u_t^+$ and add it to $u_t^-$. The intercept absorbs this centering of the two halves of the latent shock. I leave the monetary series uncentered.
+\returnto{dynamics}{Factor dynamics}
+\end{frame}
+
+\section{Appendix \enspace / \enspace Sampler}
+\begin{frame}[label=algorithm]{How do the chains move between shock histories?}
+\small\tight
+\subhead{Within a replica,} I draw measurement coefficients and variances by regression. For each latent innovation, I draw its sign and then its magnitude from the corresponding truncated normal.
+\spacepar
+\subhead{Two local changes} let the parameters move together. An elliptical slice step updates all free impacts using their Gaussian conditional subject to the sign restrictions. A second proposal moves lag shapes together with amplitudes and impact slopes.
+\spacepar
+\subhead{Across replicas,} the 96 inverse temperatures $\beta$ range from 1 to 0. For the parameters and latent shocks $\theta$, each replica targets
+\[
+  p_\beta(\theta\mid y,x)\ \propto\ p(\theta\mid x)\,p(y\mid\theta,x)^\beta .
+\]
+Neighbors can exchange complete states. A state can then cross regions of low likelihood. The four runs made \Trips{} trips from the posterior to the prior and back after warmup.
+\returnto{convergence}{Chain comparison}
+\end{frame}
+
+\begin{frame}[label=diagnostics]{Longer runs alone leave the chains far apart}
+\small
+For each one-year gap I require rank-normalized split $\rhat<1.01$ and at least 400 effective draws in the bulk and tails. I report the smaller counts across the two gaps.
+\par\vspace{.15cm}
+{\fontsize{9.4}{11.4}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& Sweeps & \multicolumn{2}{c}{Split $\rhat$} & \multicolumn{2}{c}{Effective draws}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Sampler & (millions) & GDP & Unemp. & Bulk & Tail\\
+\midrule
+\MixRows
+\bottomrule
+\end{tabular*}}
+\notehere{Each row uses four chains. I discard 1.2 million sweeps per chain and save every thousandth. Adding block and joint history moves raises the cost from \WorkOne{} to \WorkTwo{} core hours.}
+\notehere{Both tempered fits pass for 14 quantities, including the signed responses, gaps and log densities. Criteria follow Vehtari et al. (2021). \hfill\jump{convergence}{Chain comparison}}
+\end{frame}
+
+\section{Appendix \enspace / \enspace Monetary estimates}
+\begin{frame}[label=branches]{Responses to the two monetary innovations}
+\small
+{\fontsize{9.35}{11.3}\selectfont\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.1}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{\tightening{} $(+1)$} &\multicolumn{2}{c}{\easing{} $(-1)$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Outcome & Year & Mean & 95\% interval & Mean & 95\% interval\\
+\midrule
+\BranchRows
+\bottomrule
+\end{tabular*}}
+\notehere{Two-factor posterior means and pointwise central credible intervals relative to no shock. GDP is in log points and rates in percentage points. Inflation is quarterly. Years one and two end at horizons 3 and 7.}
+\par\smallskip\jump{annual}{One-year results}\hfill\jump{activity}{Response paths}
+\end{frame}
+
+\begin{frame}[label=bands]{What does the joint band cover?}
+\small\tight
+For a differenced series $i$ with standard deviation $s_i$ and loading row $\lambda_i'$, let $\iota_1=(1,0)'$ select the monetary column. The cumulative gap through $k$ is
+\[
+ \gap_i(k)=s_i\sum_{h=0}^k\lambda_i'(\Psi_h^+-\Psi_h^-)\iota_1 .
+\]
+{\fontsize{9.3}{11.3}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Gap & Year & Mean & Central 95\% & Joint 95\% & Second fit\\
+\midrule
+\GapRows
+\bottomrule
+\end{tabular*}}
+\notehere{The largest absolute standardized deviation across 18 gaps has a 95th percentile of \BandCritical. I extend each band that many posterior standard deviations from its mean. The second fit adds history moves.}
+\notehere{Year-one GDP gap, log points \quad Posterior SD \AnnualSD\quad Monte Carlo standard error \AnnualMCSE\hfill\jump{paths}{Gap paths}}
+\end{frame}
+
+\begin{frame}[label=others]{The other one-year intervals also include zero}
+\small
+{\fontsize{9.2}{11.1}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.09}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{End of year one}&\multicolumn{2}{c}{End of year two}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Response to policy & Gap & 95\% interval & Gap & 95\% interval\\
+\midrule
+\OtherRows
+\bottomrule
+\end{tabular*}}
+\notehere{Gaps add the responses to a tightening and an easing of equal size. Units are log points except for rates in basis points (bp). The intervals are pointwise. All outcomes load on the same two factors, so the estimates can move together. \hfill\jump{paths}{GDP and unemployment}}
+\end{frame}
+
+\section{Appendix \enspace / \enspace Alternative estimates}
+\begin{frame}[label=project]{How does the five-factor projection differ?}
+\small\tight
+I extract five principal components $\widehat f_t$ from 101 standardized FRED-QD series over 1960--2019. GDP and unemployment are excluded from extraction. I estimate the loadings by regressing each outcome on the factors.
+\spacepar
+On the same 155 policy dates, I estimate one regression per horizon $h=0,\ldots,8$.
+\[
+ \widehat f_{t+h}=a_h+\beta_h^+x_t^++\beta_h^-x_t^-+
+      \Gamma_h\widehat f_{t-1}+\xi_{t,h}.
+\]
+I leave impact free and approximate each lag path with three Gaussians centered at 1, 4.5 and 8, each with width 2. I then apply the loadings to the factor responses.
+\spacepar
+After removing controls, $x_t$ and $|x_t|$ must have a nonsingular covariance matrix. A causal reading requires both residuals to be orthogonal to all other drivers of the factors, including policy shocks at other dates.
+\notehere{I reestimate factors, loadings, shock scales and responses for each of 9,999 eight-quarter block bootstrap draws. \hfill\jump{predictable}{One year}\quad\jump{alternative}{Two years}}
+\end{frame}
+
+\begin{frame}[label=proxies]{Can two noisy readings pin down the gap?}
+\small\tight
+Let the centered narrative and high-frequency readings $M_1,M_2$ load on a standard normal policy shock. Assume the shock and both measurement errors are mutually independent and independent of all other drivers of the common outcome $Y$. Then
+\[
+ D=\frac{2}{\sqrt{2/\pi}}\,
+ \frac{\operatorname{Cov}(M_1 M_2,Y)}{\operatorname{Cov}(M_1,M_2)} .
+\]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Second monetary reading & Shared quarters & Correlation\\
+\midrule
+\reftext{https://doi.org/10.1086/723574}{Bauer and Swanson (2023)} & 79 & \FirstRate\\
+\reftext{https://doi.org/10.1257/mac.20180090}{Jaroci\'nski and Karadi (2020)} & 71 & \SecondRate\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+With five lagged factors as controls, the 95\% confidence sets for the one-year GDP and unemployment gaps cover the entire real line for both pairs.
+\notehere{\reftext{https://doi.org/10.1111/j.2517-6161.1954.tb00159.x}{Fieller's (1954) method} allows for a weak covariance between the readings. Neither pair pins down the sign of the gap. \hfill\jump{restrictions}{Identification}}
+\end{frame}
+
+\section{Appendix \enspace / \enspace Sources}
+\begin{frame}[label=sources]{Data and methods}
+\small
+\subhead{Monetary history}\par
+\reftext{https://doi.org/10.1257/0002828042002651}{Christina Romer and David Romer (2004)}, \emph{A New Measure of Monetary Shocks}. Wieland extension via \reftext{https://doi.org/10.1016/bs.hesmac.2016.03.003}{Valerie Ramey (2016)}. Monthly observations from \reftext{https://github.com/jonathanjadams/structuralshocks/tree/968f235acabaf461e1654bb03146e39004f1d564}{Jonathan Adams, Macro Structural Shocks, version 04.10}.
+\spacepar
+\subhead{Quarterly panel}\par
+\reftext{https://www.stlouisfed.org/research/economists/mccracken/fred-databases}{Federal Reserve Bank of St. Louis, FRED-QD}, October 2026 vintage. \reftext{https://www.stlouisfed.org/publications/review/2021/01/14/fred-qd-a-quarterly-database-for-macroeconomic-research}{McCracken and Ng (2021)} describe the database.
+\spacepar
+\subhead{Impulse responses and computation}\par
+\reftext{https://doi.org/10.1016/j.jmoneco.2018.04.013}{Barnichon and Matthes (2018)}, \emph{Functional Approximation of Impulse Responses}. \reftext{https://www.sciencedirect.com/science/article/pii/0024379572900195}{Murty (1972)} on complementary cones. \reftext{https://proceedings.mlr.press/v9/murray10a.html}{Murray, Adams and MacKay (2010)} on elliptical slice sampling. \reftext{https://doi.org/10.1111/rssb.12464}{Syed et al. (2022)} on parallel tempering. \reftext{https://doi.org/10.1214/20-BA1221}{Vehtari et al. (2021)} on convergence diagnostics.
+\par\medskip\jump{record}{Monetary series}\hfill\jump{answer}{Conclusion}
+\end{frame}

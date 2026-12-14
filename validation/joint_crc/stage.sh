@@ -5,7 +5,7 @@ stage=${1:?supply a fresh staging path}
 old=validation/impact_crc
 new=validation/joint_crc
 science=(DESCRIPTION R/{factorfair,fair-impact,fair-fit,fair-proxy,fair-proxy-moment,RcppExports}.R
-  src/{RcppExports.cpp,factorfair.cpp,factorimpact.h,factorshocks.h,factorparameters.h,factorblocks.h}
+  src/{RcppExports.cpp,factorfair.cpp,factorimpact.h,factorshocks.h,factorparameters.h,factorblocks.h,factorellipse.h,factortempering.h}
   tests/factor-joint-{api,shocks,parameters}.R validation/factor_fair/mc_design.R
   validation/large_panel_crc/{score.R,design.R,cluster/memory_sample.sh}
   "$old"/{check_design,design,run}.R "$old"/cluster/{package.R,build.sh,worker.sh}

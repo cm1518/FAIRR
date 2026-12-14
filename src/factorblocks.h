@@ -272,7 +272,8 @@ private:
     // Compute a common data score without subtracting a potentially large
     // contribution of the old path from rounded residuals.
     const MatrixXd weighted=variance.cwiseInverse().asDiagonal()*L;
-    const MatrixXd data_score=weighted.transpose()*(Y.rowwise()-alpha.transpose()).transpose();
+    MatrixXd data_score=weighted.transpose()*(Y.rowwise()-alpha.transpose()).transpose();
+    if (power!=1) data_score*=power;
     const ShockMaps origin(*this,true);
     const MatrixXd start_offset=transport_offset(origin);
     ShockBand from(size,width), to(size,width);

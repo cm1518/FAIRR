@@ -10,7 +10,9 @@ The current sampler gives every target and background shock a separate impact on
 
 Use `shock_structure = "square"` in `factorfair()`. With two factors, the first structural shock is either observed or measured by the instruments. The second shock is latent. Both columns of the square impact matrix enter the determinant restrictions. The original default, `"additional"`, keeps a separate target alongside two background shocks.
 
-For the square model, start with `parameter_update = "joint"` and `shock_update = "current"` as the comparison baseline. Two independent options, `column_update` and `transport_update`, each default to `FALSE`. Across all four configurations, none of 2,516 Geweke moment checks rejected after the Holm correction. These checks assess posterior invariance. The new CRC experiment measures mixing and recovery separately.
+For the square model, start with `parameter_update = "joint"` and `shock_update = "current"` as the comparison baseline. Two independent options, `column_update` and `transport_update`, each default to `FALSE`. Across all four configurations, none of 2,516 Geweke moment checks rejected after the Holm correction. In the [completed simulation](../../paper/data/crc/tables/RESULTS.md), 77 of 192 fits met all the convergence criteria. The baseline passed in 20 of 48 fits.
+
+The [four U.S. applications](../../paper/us_mixing/README.md) compare this baseline with seven alternatives. For the two-factor monetary specification I recommend the elliptical update for dense impacts, the coupled update of impacts and FAIR curves, and parallel tempering together. The four chains passed all 14 checks. No sampler passed for fiscal news, technology or oil supply news. The [length experiment](../../paper/us_crc/README.md) isolates the effect of adding sweeps with no change in the sampler.
 
 [Square model, identification and sampler](square/METHODS.md) · [Posterior validation](square/README.md) · [FRED-QD-sized square experiment](../square_crc/README.md)
 

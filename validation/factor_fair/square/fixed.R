@@ -59,18 +59,24 @@ integrate_panel <- function(workers) {
              importance_ess=ess, row.names=NULL)
 }
 
-compare_panel <- function(reference,workers,method,iterations=160000L) {
+compare_panel <- function(reference,workers,method,iterations=160000L,
+                          impact_update="current",parameter_update="joint",
+                          shock_update="current",inverse_temperatures=1,
+                          transport_update=method %in% c("transport","both")) {
   keys <- expand.grid(factor=c("factor1","factor2"), shock=c("target","latent1"),
                       branch=c("positive","negative"),stringsAsFactors=FALSE)
   signs <- setNames(rep(restriction,2),do.call(paste,c(keys,sep=":")))
   prior <- FAIRR::fair_impact("dense",sign=signs)
   fit <- FAIRR::factorfair(rbind(c(0,0),panel),observed,2,1:2,1,
                impact=prior,asym=TRUE,shock_structure="square",
-               parameter_update="joint",shock_update="current",
+               parameter_update=parameter_update,shock_update=shock_update,
+               impact_update=impact_update,inverse_temperatures=inverse_temperatures,
                column_update=method %in% c("column","both"),
-               transport_update=method %in% c("transport","both"),
+               transport_update=transport_update,
                iter=iterations,warmup=20000L,thin=10L,chains=4L,
                cores=workers,seed=118373L,keep_draws=TRUE)
+  if (length(inverse_temperatures)>1L) stopifnot(all(vapply(
+    fit$diagnostics$tempering,function(x) all(x$accepted>0) && x$round_trips>0,logical(1))))
   traces <- lapply(fit$draws,function(d) {
     B <- d$full_impact
     lag <- d$a*exp(-.5*((1-d$b)/d$c)^2)

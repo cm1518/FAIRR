@@ -1,0 +1,3 @@
+tempered 4 workers 8 temperatures 420 swaps. All 120 cold states, random stream and exchange statistics agree exactly.
+full 3 workers 12 temperatures 33 swaps. All 120 cold states, random stream and exchange statistics agree exactly.
+full 8 workers 96 temperatures 2036 swaps. All 120 cold states, random stream and exchange statistics agree exactly.

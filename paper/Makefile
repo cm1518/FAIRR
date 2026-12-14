@@ -9,7 +9,8 @@ TEXFLAGS ?=
 WORKERS ?= 3
 
 .NOTPARALLEL:
-.PHONY: all pdf exhibits check check-pdf inputs audit empirical simulations posterior reproduce references
+.PHONY: all pdf exhibits check check-samplers check-pdf inputs audit empirical simulations posterior reproduce references
+.PHONY: monetary monetary-exhibits check-monetary
 
 all: pdf
 
@@ -29,6 +30,26 @@ check:
 	cd .. && $(R) validation/square_crc/check.R
 	cd .. && $(R) validation/factor_fair/square/verify.R
 	$(R) code/verify.R
+
+# Saved diagnostics only. No package installation or cluster access needed.
+check-samplers:
+	$(R) us_crc/verify.R us_crc/results
+	$(R) us_mixing/verify.R us_mixing/results
+
+# The monetary talk is self-contained. Building never reads the raw CRC draws.
+monetary:
+	@mkdir -p cache
+	@cd slides/monetary && SOURCE_DATE_EPOCH=1797249600 $(TEX) $(TEXFLAGS) --keep-logs monetary.tex \
+		> ../../cache/monetary.build 2>&1 || { tail -n 40 ../../cache/monetary.build; exit 1; }
+	@if grep -E 'Overfull|Missing character|undefined|multiply defined|^!|out of page boundary' \
+		slides/monetary/monetary.log cache/monetary.build; then exit 1; fi
+
+monetary-exhibits:
+	$(R) slides/monetary/exhibits.R
+
+check-monetary: monetary
+	$(R) slides/monetary/exhibits.R check
+	$(PYTHON) code/check_pdf.py --monetary
 
 exhibits: check
 	@mkdir -p figures tables cache

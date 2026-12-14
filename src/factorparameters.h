@@ -35,6 +35,7 @@ private:
     }
   };
   std::vector<ParameterTuning> parameter_tuning;
+  double independent_refreshes=0, coupled_attempts=0;
 
   // Interleaved centers and log widths, standardized to unit prior variance.
   VectorXd parameter_shape(int i,int j) const {
@@ -46,13 +47,13 @@ private:
     return shape;
   }
 
-  // A symmetric random walk in shape, followed by a single draw from the
-  // *unrestricted* conditional Gaussian of the amplitudes and free impacts.
-  // The proposal density cancels the corresponding posterior Gaussian, so
-  // the MH ratio uses its integrated mass and the support indicator only.
+  // A symmetric random walk in shape, followed by a reversible normal
+  // transition in standardized amplitude/impact coordinates. Its proposal
+  // density cancels the corresponding posterior Gaussian, so the MH ratio
+  // uses the unrestricted integrated mass and the support indicator only.
   // No factor-path change of variables is involved, as shocks are held fixed.
   ParameterResult parameter_move(int i, int j, const VectorXd& shape, const VectorXd& next,
-                                 const List* request=nullptr, List* audit=nullptr) {
+                                 const List* request=nullptr, List* audit=nullptr, double rho=0) {
     if (!next.allFinite()) return block_nonfinite;
     int dim=S, col[2]={-1,-1}, free[2]={-1,-1};
     for (int s=0;s<S;++s) {
@@ -104,6 +105,10 @@ private:
     };
     double old_logdet, new_logdet;
     const double old_mass=mass(design,score.col(i),old_logdet);
+    // z=R_old*(mu_old-beta) with R'R=A. Save its negative before the
+    // second factorization. The sign matters when coupling the endpoints.
+    VectorXd residual;
+    if (rho!=0) residual=-z;
     const double new_mass=mass(candidate,score.col(i)-w*d,new_logdet);
     const double ratio=new_mass-old_mass+d.dot(score.col(i)-0.5*w*d)
                        -0.5*(next-shape).dot(next+shape);
@@ -111,6 +116,7 @@ private:
     VectorXd noise(dim);
     if (request) noise=read_vector(*request,"normal",dim);
     else for (int k=0;k<dim;++k) noise[k]=normal();
+    if (rho!=0) noise=rho*residual+std::sqrt((1-rho)*(1+rho))*noise;
     VectorXd proposed=beta+ch.matrixU().solve(z+noise);
     if (audit) {
       (*audit)["ratio"]=ratio;
@@ -157,7 +163,7 @@ private:
   }
 
 public:
-  void joint_parameters(int iteration,int warmup) {
+  void joint_parameters(int iteration,int warmup,bool coupled=false) {
     if (parameter_tuning.empty()) parameter_tuning.assign(r*J,ParameterTuning(2*S));
     VectorXd noise(2*S);
     for (int j=0;j<J;++j) for (int i=0;i<r;++i) {
@@ -165,7 +171,14 @@ public:
       const VectorXd shape=parameter_shape(i,j);
       for (int k=0;k<2*S;++k) noise[k]=normal();
       VectorXd next=shape+tuning.scale*(tuning.root*noise);
-      auto status=parameter_move(i,j,shape,next);
+      double rho=0;
+      if (coupled) {
+        // Select the mixture component independently of the state. Tune
+        // only in warmup, so the reverse move has exactly the same rho.
+        if (R::runif(0,1)>=0.10) rho=std::exp(-0.5*tuning.scale*tuning.scale);
+        if (iteration>warmup) { ++coupled_attempts; independent_refreshes+=(rho==0); }
+      }
+      auto status=parameter_move(i,j,shape,next,nullptr,nullptr,rho);
       if (iteration<=warmup)
         tuning.adapt(status==block_accept ? next : shape,iteration,status==block_accept);
       else ++tuning.counts[status];
@@ -195,6 +208,7 @@ public:
     out["attempted"]=attempts;
     out["tuning"]=tuning;
     out["shape_cholesky"]=packed(roots,{2*S,2*S,r,J});
+    if (coupled_attempts) out["independent_refreshes"]=independent_refreshes;
     return out;
   }
 
@@ -204,7 +218,9 @@ public:
     if (i<0 || i>=r || j<0 || j>=J) Rcpp::stop("Invalid response block.");
     const VectorXd shape=parameter_shape(i,j), next=read_vector(request,"shape",2*S);
     List audit=List::create();
-    auto status=parameter_move(i,j,shape,next,&request,&audit);
+    const double rho=request.containsElementNamed("rho") ? Rcpp::as<double>(request["rho"]) : 0;
+    if (!(rho>=0 && rho<1)) Rcpp::stop("Invalid coupling correlation.");
+    auto status=parameter_move(i,j,shape,next,&request,&audit,rho);
     audit["status"]=static_cast<int>(status);
     audit["final"]=state();
     audit["factor"]=F;

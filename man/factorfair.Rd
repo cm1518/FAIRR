@@ -21,10 +21,12 @@ factorfair(
   keep_draws = FALSE,
   impact = fair_impact(),
   shock_update = c("current", "joint"),
-  parameter_update = c("current", "joint"),
+  parameter_update = c("current", "joint", "coupled"),
   shock_structure = c("additional", "square"),
   column_update = FALSE,
-  transport_update = FALSE
+  transport_update = FALSE,
+  impact_update = c("current", "elliptical"),
+  inverse_temperatures = 1
 )
 }
 \arguments{
@@ -80,7 +82,9 @@ that allow sign changes. A proxied target belongs to the latent histories.}
 
 \item{parameter_update}{With \code{"joint"} add one proposal per receiving
 factor and shock for curve centers, widths, amplitudes and free impacts
-across signs. The default \code{"current"} keeps the original sweep.}
+across signs. With \code{"coupled"} correlate the old and new standardized
+linear coefficients in this proposal. The default \code{"current"} keeps
+the original sweep.}
 
 \item{shock_structure}{With \code{"square"}, the target is the first of
 \code{r} structural shocks. The other \code{r-1} shocks are unmeasured. Recursive
@@ -95,6 +99,18 @@ factors, both branches (if asymmetric), free impacts and lag curves.}
 \item{transport_update}{Every fifth sweep beginning with the first,
 propose one response column together with all latent shock histories.
 A directly observed target remains fixed.}
+
+\item{impact_update}{With dense impacts, \code{"elliptical"} replaces the
+broad random walk by an elliptical slice update of all free impacts
+using their conditional Gaussian law and the exact support restrictions.
+The default \code{"current"} leaves the existing updates unchanged.}
+
+\item{inverse_temperatures}{A strictly decreasing numeric vector starting
+at one and ending at or above zero. Each chain runs an independent
+ladder with one replica per entry, in sequence within the chain.
+Only the panel measurement likelihood is raised to these powers. The
+priors, restrictions and any proxy equations are common to all replicas.
+The default \code{1} runs a single untempered chain per seed.}
 }
 \value{
 A list. \code{irf$signed_slope} and \code{irf$unit_response} contain means
@@ -124,7 +140,11 @@ proposals and sign changes. \code{diagnostics$parameter_blocks} records
 joint proposal counts, rejection reasons and tuning by factor and shock.
 \code{diagnostics$column_blocks} and \code{diagnostics$transport_blocks}
 give counts and tuning by structural shock, with the target first.
-All counters use post-warmup sweeps before thinning, separately per chain.
+\code{diagnostics$ellipse} counts angles and support failures. Impact and
+ellipse counts include warmup. \code{diagnostics$tempering} records adjacent
+exchange attempts, successes, sums of acceptance probabilities and full
+cold-hot-cold trips after warmup, before thinning. All posterior summaries
+and draws use only the replica at inverse temperature one.
 \code{data} identifies the likelihood rows, anchors, seeds, shock structure
 and update methods. In square mode \code{innovations} contains only the
 remaining \code{r-1} shocks. The proxied target is in \code{proxy$shock}.

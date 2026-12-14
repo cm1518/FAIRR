@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <memory>
 #include <utility>
 #include <vector>
 
@@ -238,6 +239,9 @@ public:
   const bool square;
   const int m, J;
   const double center_sd, log_width_mean;
+  // Only the measurement likelihood is raised to this power. In particular,
+  // the innovation density and any proxy equations remain untempered.
+  const double power;
   MatrixXd L, U, F, a, b, c, impact, proposal, accepted;
   MatrixXd target_impact;
   VectorXd alpha, variance;
@@ -252,13 +256,15 @@ public:
 
   FactorChain(const MatrixXd& outcome, const MatrixXd& zlags, const MatrixXd& loadings,
               int horizon, bool symmetric, const List& state, const List& proxy_design = List::create(),
-              const List& impact_spec = List::create())
+              const List& impact_spec = List::create(), double inverse_temperature=1.0)
     : Y(outcome), Z(zlags), n(Y.rows()), p(Y.cols()), r(loadings.cols()), H(horizon),
       S(symmetric ? 1 : 2),
       square(impact_spec.containsElementNamed("square") && Rcpp::as<bool>(impact_spec["square"])),
       m(r-square), J(m+1), center_sd(std::max(1.0,H / 3.0)),
-      log_width_mean(std::log(std::max(1.0,H / 4.0))), L(loadings), proxy(proxy_design,state,n+H),
+      log_width_mean(std::log(std::max(1.0,H / 4.0))), power(inverse_temperature),
+      L(loadings), proxy(proxy_design,state,n+H),
       prior(impact_spec,r,S,square) {
+    if (!(power>=0 && power<=1)) Rcpp::stop("Invalid inverse temperature.");
     if (H < 1 || n < 1 || p < 1 || r < 1 || p < r || Z.rows()!=n || Z.cols()!=H+1 ||
         L.rows()!=p || !Y.allFinite() || !Z.allFinite() || !L.allFinite())
       Rcpp::stop("Invalid factor model dimensions or nonfinite inputs.");
@@ -297,7 +303,7 @@ public:
   }
 
   void sweep(int iteration, int warmup, bool joint_shock, bool joint_parameter,
-             bool column_update, bool transport_update) {
+             bool column_update, bool transport_update, bool elliptical=false, bool coupled=false) {
     measurement();
     if (joint_shock && S==1) set_observed_offset();
     refresh_scores();
@@ -339,14 +345,17 @@ public:
     }
     // Both signed designs and the residual scores are current here. Reflection
     // and interweaving below can change the innovations without rebuilding X.
-    if (joint_parameter) joint_parameters(iteration,warmup);
+    if (joint_parameter) joint_parameters(iteration,warmup,coupled);
     if (column_update) column_updates(iteration,warmup);
     if (transport_update) transport_updates(iteration,warmup);
     if (prior.dense()) {
       // Entrywise moves cannot change the common orientation if at least
       // one mixed determinant is unchanged. Both kernels preserve the target.
       const double move=R::runif(0,1);
-      if (move<0.25) joint_background_move();
+      if (move<0.25) {
+        if (elliptical) elliptical_impacts();
+        else joint_background_move();
+      }
       else if (move<0.5) reflect_background();
     }
     interweave(iteration,warmup);
@@ -935,6 +944,7 @@ private:
     const MatrixXd weighted=variance.cwiseInverse().asDiagonal()*L;
     W.noalias()=L.transpose()*weighted;
     score.noalias()=((Y-F*L.transpose()).rowwise()-alpha.transpose())*weighted;
+    if (power!=1) { W*=power; score*=power; }
   }
 
   void measurement() {
@@ -944,22 +954,25 @@ private:
     const MatrixXd cross=design.transpose()*design;
     for(int i=0;i<p;++i) {
       if(i<r) {
-        double prec=n/variance[i]+0.04;
-        alpha[i]=(Y.col(i)-F.col(i)).sum()/(variance[i]*prec)+normal()/std::sqrt(prec);
+        double prec=power*n/variance[i]+0.04;
+        alpha[i]=power*(Y.col(i)-F.col(i)).sum()/(variance[i]*prec)+normal()/std::sqrt(prec);
       } else {
         MatrixXd precision=cross/variance[i];
+        if (power!=1) precision*=power;
         precision.diagonal().array()+=1.0;
         precision(0,0)-=0.96;
         Eigen::LLT<MatrixXd> ch(precision);
         if(ch.info()!=Eigen::Success) Rcpp::stop("Nonpositive loading precision.");
         VectorXd z(r+1);
         for(int j=0;j<=r;++j) z[j]=normal();
-        VectorXd coef=ch.solve(design.transpose()*Y.col(i)/variance[i])+ch.matrixU().solve(z);
+        VectorXd rhs=design.transpose()*Y.col(i)/variance[i];
+        if (power!=1) rhs*=power;
+        VectorXd coef=ch.solve(rhs)+ch.matrixU().solve(z);
         alpha[i]=coef[0];
         L.row(i)=coef.tail(r).transpose();
       }
       double ss=((Y.col(i)-F*L.row(i).transpose()).array()-alpha[i]).square().sum();
-      variance[i]=1.0/R::rgamma(3.0+0.5*n,1.0/(2.0+0.5*ss));
+      variance[i]=1.0/R::rgamma(3.0+0.5*power*n,1.0/(2.0+0.5*power*ss));
     }
   }
 
@@ -1039,7 +1052,47 @@ private:
   #include "factorshocks.h"
   #include "factorparameters.h"
   #include "factorblocks.h"
+  #include "factorellipse.h"
+
+  // Complete unpowered data log likelihood, including variance terms. Omit
+  // only the state-independent Gaussian constant in swap differences.
+  double measurement_loglik() const {
+    double value=0;
+    for (int i=0;i<p;++i) {
+      const double ss=((Y.col(i)-F*L.row(i).transpose()).array()-alpha[i]).square().sum();
+      value+=n*std::log(variance[i])+ss/variance[i];
+    }
+    if (!std::isfinite(value)) Rcpp::stop("Nonfinite tempering log likelihood.");
+    return -0.5*value;
+  }
+
+  // Exchange complete states between sweeps. Tuning, counters and powers
+  // stay with their slots. Rebuild the score in the destination metric.
+  void exchange_state(FactorChain& other) {
+    L.swap(other.L); U.swap(other.U); F.swap(other.F);
+    alpha.swap(other.alpha); variance.swap(other.variance);
+    a.swap(other.a); b.swap(other.b); c.swap(other.c);
+    impact.swap(other.impact); target_impact.swap(other.target_impact);
+    prior.deviation.swap(other.prior.deviation);
+    std::swap(proxy,other.proxy);
+    std::swap(dense,other.dense);
+    // As after interweaving, latent X is rebuilt after the innovation sweep.
+    // The observed target's design is constant.
+    if (proxy.m.cols()) { target_inputs(); other.target_inputs(); }
+    refresh_scores();
+    other.refresh_scores();
+  }
+
+  List inspect_measurement() {
+    const double ll=measurement_loglik();
+    measurement();
+    refresh_scores();
+    return List::create(Rcpp::_["loglik"]=ll,Rcpp::_["final"]=state(),
+                        Rcpp::_["factor"]=F,Rcpp::_["score"]=score,Rcpp::_["metric"]=W);
+  }
 };
+
+#include "factortempering.h"
 
 List statistics(const Conditional& cond) {
   return List::create(Rcpp::_["precision"]=NumericVector::create(cond.A[0],cond.A[1]),
@@ -1097,11 +1150,25 @@ Rcpp::List fair_factor_joint_check_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatri
                                        Rcpp::List state, bool symmetric, Rcpp::List request,
                                        Rcpp::Nullable<Rcpp::List> proxy=R_NilValue,
                                        Rcpp::Nullable<Rcpp::List> impact_spec=R_NilValue) {
+  const double beta=request.containsElementNamed("power") ? Rcpp::as<double>(request["power"]) : 1;
   FactorChain model(Rcpp::as<MatrixXd>(Y),Rcpp::as<MatrixXd>(Zlags),
                     Rcpp::as<MatrixXd>(state["loadings"]),Zlags.ncol()-1,symmetric,state,
                     proxy.isNotNull() ? List(proxy.get()) : List::create(),
-                    impact_spec.isNotNull() ? List(impact_spec.get()) : List::create());
+                    impact_spec.isNotNull() ? List(impact_spec.get()) : List::create(),beta);
   const std::string block=Rcpp::as<std::string>(request["block"]);
+  if (block=="ellipse") return model.inspect_ellipse(request);
+  if (block=="measurement") return model.inspect_measurement();
+  if (block=="exchange") {
+    const List hot=request["other"];
+    const double beta2=Rcpp::as<double>(request["other_power"]);
+    FactorChain other(model.Y,model.Z,model.L,model.H,symmetric,hot,
+                      proxy.isNotNull() ? List(proxy.get()) : List::create(),
+                      impact_spec.isNotNull() ? List(impact_spec.get()) : List::create(),beta2);
+    const double ratio=FactorLadder::log_odds(beta,beta2,model.measurement_loglik(),other.measurement_loglik());
+    if (Rcpp::as<double>(request["log_u"])<ratio) model.exchange_state(other);
+    return List::create(Rcpp::_["ratio"]=ratio,Rcpp::_["first"]=model.state(),
+                        Rcpp::_["second"]=other.state(),Rcpp::_["factor"]=model.F);
+  }
   if (block=="shock") return model.inspect_shocks(request);
   if (block=="parameter") return model.inspect_parameters(request);
   if (block=="column") return model.inspect_column(request);
@@ -1116,13 +1183,20 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
                                  bool save_states=true, Rcpp::Nullable<Rcpp::List> proxy=R_NilValue,
                                  Rcpp::Nullable<Rcpp::List> impact_spec=R_NilValue,
                                  bool joint_shock=false, bool joint_parameter=false,
-                                 bool square=false, bool column_update=false, bool transport_update=false) {
+                                 bool square=false, bool column_update=false, bool transport_update=false,
+                                 bool elliptical=false, bool coupled=false,
+                                 Rcpp::Nullable<Rcpp::NumericVector> inverse_temperatures=R_NilValue) {
   if(iter<0 || warmup<0 || warmup>iter || thin<1) Rcpp::stop("Invalid Monte Carlo schedule.");
   const List supplied=initial.isNotNull() ? List(initial.get()) : List::create();
-  FactorChain m(Rcpp::as<MatrixXd>(Y),Rcpp::as<MatrixXd>(Zlags),Rcpp::as<MatrixXd>(Linit),H,symmetric,
-                supplied,proxy.isNotNull() ? List(proxy.get()) : List::create(),
-                impact_spec.isNotNull() ? List(impact_spec.get()) : List::create());
+  const VectorXd powers=checked_powers(inverse_temperatures.isNotNull() ?
+    NumericVector(inverse_temperatures.get()) : NumericVector::create(1.0));
+  FactorLadder ladder(Rcpp::as<MatrixXd>(Y),Rcpp::as<MatrixXd>(Zlags),Rcpp::as<MatrixXd>(Linit),H,symmetric,
+                      supplied,proxy.isNotNull() ? List(proxy.get()) : List::create(),
+                      impact_spec.isNotNull() ? List(impact_spec.get()) : List::create(),powers);
+  FactorChain& m=ladder[0];
   if (m.square!=square) Rcpp::stop("Shock structure and impact specification disagree.");
+  if (elliptical && !m.prior.dense()) Rcpp::stop("Elliptical impacts require a dense impact prior.");
+  if (coupled && !joint_parameter) Rcpp::stop("Coupled proposals require joint parameter moves.");
   const int saves=(iter-warmup)/thin;
   int proxies=m.proxy.m.cols();
   NumericVector target,proxy_mean,proxy_omega,proxy_rho;
@@ -1142,7 +1216,7 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
   }
   for(int it=1;it<=iter;++it) {
     if((it-1)%8==0) Rcpp::checkUserInterrupt();
-    m.sweep(it,warmup,joint_shock,joint_parameter,column_update,transport_update);
+    ladder.advance(it,warmup,joint_shock,joint_parameter,column_update,transport_update,elliptical,coupled);
     if(it>warmup && (it-warmup)%thin==0) {
       int k=(it-warmup)/thin-1;
       save_slice(alpha,k,m.alpha); save_slice(variance,k,m.variance);
@@ -1180,6 +1254,8 @@ Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlag
   if (joint_parameter) result["parameter_blocks"]=m.parameter_stats();
   if (column_update) result["column_blocks"]=m.column_stats();
   if (transport_update) result["transport_blocks"]=m.transport_stats();
+  if (elliptical) result["ellipse"]=m.ellipse_stats();
+  if (powers.size()>1) result["tempering"]=ladder.stats();
   if (!m.prior.legacy()) result["impact_diagnostics"]=NumericVector::create(
     Rcpp::_["impact_proposals"]=m.impact_proposals, Rcpp::_["support_rejections"]=m.support_rejections,
     Rcpp::_["singular_rejections"]=m.singular_rejections, Rcpp::_["solve_failures"]=m.solve_failures,

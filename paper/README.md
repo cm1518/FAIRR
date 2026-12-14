@@ -4,7 +4,7 @@
 
 Research draft, December 2026
 
-[Manuscript](asymmetries.pdf) · [Separate title page](title-page.pdf) · [Seminar slides](slides/asymmetries-slides.pdf) · [Research notes for the author](research-notes.md)
+[Manuscript](asymmetries.pdf) · [Separate title page](title-page.pdf) · [Seminar slides](slides/asymmetries-slides.pdf) · [Monetary policy slides](slides/monetary/monetary.pdf) · [Research notes for the author](research-notes.md)
 
 Would an unanticipated tightening reduce GDP more than an equally large easing raises it? This paper asks the same question of monetary policy, military spending news, productivity and oil supply news. It extends the functional approximation of impulse responses (FAIR) of [Barnichon and Matthes (2018)](https://doi.org/10.1016/j.jmoneco.2018.04.013) to a factor model. The manuscript includes proofs, estimates, a real-time forecast comparison and Monte Carlo evidence. The slides use the same numerical tables and vector figures.
 
@@ -26,7 +26,9 @@ Brackets give pointwise 95% intervals from 9,999 common calendar block draws. Th
 
 **How much could the tests miss?** Adding lagged factors reduces the count of individual intervals excluding zero from 98 to 14 out of 836. No gap survives simultaneous adjustment across the panel. With a true GDP gap of −0.35 for all four shocks, the mean test rejects in 34.6% of simulated panels. A maximum test across the panel rejects in 54.6%. If only the fourth shock has that gap, the corresponding rates are 7.0% and 12.2%. The failure to reject leaves room for economically important asymmetries.
 
-**What about the joint sampler?** The separate likelihood fits call the C++ factor sampler through `FAIRR::factorfair()` with `shock_structure = "square"`. This part of FAIRR does not run Stan. In the completed Notre Dame CRC campaign, 77 of 192 fits passed every monitored contrast. The four U.S. fits each used four chains of 2.4 million sweeps in a smaller two-factor, two-shock system. None of their eight primary annual gaps passed. Their means are included solely to diagnose numerical disagreement. The estimates above do not pool these chains.
+**What about the joint sampler?** The separate likelihood fits call the C++ factor sampler through `FAIRR::factorfair()` with `shock_structure = "square"`. This part of FAIRR does not run Stan. In the Notre Dame CRC Monte Carlo, 77 of 192 simulated fits passed every monitored contrast. The four original U.S. fits each used four chains of 2.4 million sweeps in a smaller two-factor, two-shock system. None of their eight primary annual gaps passed. Their means in the paper illustrate numerical disagreement.
+
+**Did the follow-up runs help?** [Extending the original chains](us_crc/README.md) to 24 million sweeps still gave zero passes. In the [comparison of eight samplers](us_mixing/README.md), parallel tempering with both new local updates brought the four monetary chains into agreement. Both one-year monetary intervals include zero. Fiscal news, technology and oil supply news still fail the checks. The five-factor estimates above remain separate from these follow-up results.
 
 ## Files
 
@@ -34,10 +36,12 @@ Brackets give pointwise 95% intervals from 9,999 common calendar block draws. Th
 |---|---|
 | [asymmetries.tex](asymmetries.tex), [sections](sections), [references.bib](references.bib) | Anonymous article, appendices and source references |
 | [title-page.tex](title-page.tex) | Author details and the same abstract as the manuscript |
-| [slides](slides) | 21 main slides and 16 linked backup slides, with a navigation page |
+| [Seminar slides](slides/asymmetries-slides.tex) | 21 main slides and 16 linked backup slides, with a navigation page |
+| [Monetary policy slides and estimates](slides/monetary/README.md) | Standalone talk with 14 main slides and 10 linked backup slides. The two-factor and five-factor estimates agree that the one-year gaps are uncertain. Their two-year point estimates have opposite signs. |
 | [figures](figures), [tables](tables) | Vector graphics, numerical rows and the rendered bibliography |
 | [code](code), [Makefile](Makefile) | Data preparation, estimation, tests, simulations and PDF build |
 | [results](results) | Estimates, uncertainty, diagnostics and matched replication summaries |
+| [us_crc](us_crc/README.md), [us_mixing](us_mixing/README.md) | Length experiment, alternative posterior transitions, temperature calibration and comparisons on the four U.S. panels |
 | [data](data) | Checksums and the reduced CRC campaign, excluding raw historical data |
 | `cache/` | Ignored local downloads, checkpoints, builds and temporary draws |
 
@@ -54,6 +58,10 @@ make check-pdf
 ```
 
 `make check` uses base R and `shasum`. It verifies the reduced CRC files, the package's saved posterior checks, the calculations and the Monte Carlo tables. It makes no network calls and launches no estimation. `make check-pdf` compiles the PDFs and uses Python and Poppler to check the layout bounds, page counts, fonts, author metadata, citations and slide navigation.
+
+`make check-samplers` checks the tables from the [extended U.S. chains](us_crc/README.md) and [comparison of posterior samplers](us_mixing/README.md). These follow-up diagnostics concern the two-factor likelihood exercise. The main five-factor estimates remain unchanged.
+
+`make monetary` builds the separate monetary presentation from its own LaTeX files. `make check-monetary` also verifies the figures, table entries and PDF links against the archived monetary results. Both targets work without the raw chains.
 
 To regenerate the exhibits from stored estimates, use `make exhibits` followed by `make check-pdf`. This also requires Ghostscript. To update the bibliography after editing [references.bib](references.bib), use `make references BST=/path/to/econ-aea.bst` from the [econ-bst](https://github.com/ShiroTakeda/econ-bst) distribution. Without `BST` the script asks `kpsewhich` for the style. The normal build uses [the stored bibliography](tables/references.tex). [references.sh](code/references.sh) documents a Tectonic 0.15 workaround for alphabetical sorting.
 

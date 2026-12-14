@@ -1,10 +1,13 @@
-"""Sanity checks for the three rendered documents. Requires Poppler on PATH."""
+"""Check the paper and slides, or the monetary talk. Requires Poppler on PATH."""
+import argparse
 from pathlib import Path
 import re
 import subprocess
+from typing import Union
+import unicodedata
 
 
-def read(path: str) -> str:
+def read(path: Union[str, Path]) -> str:
     return Path(path).read_text(encoding="utf-8")
 
 
@@ -21,9 +24,11 @@ def destinations(path: str) -> set:
     return set(re.findall(r'"([^"]+)"', query("pdfinfo", "-dests", path)))
 
 
-def inspect(path: str, count: int, anonymous: bool = False) -> None:
+def inspect(path: str, count: int, anonymous: bool = False,
+            title: str = "Asymmetries Everywhere?") -> list:
+    """Check metadata, layout, fonts and completeness. Return text by page."""
     meta = query("pdfinfo", path)
-    require("Asymmetries Everywhere?" in meta, f"Incorrect PDF title in {path}")
+    require(title in meta, f"Incorrect PDF title in {path}")
     author = re.search(r"^Author:\s*(.+)", meta, re.M)
     if anonymous:
         require(not author, "Author in anonymous PDF metadata")
@@ -56,9 +61,57 @@ def inspect(path: str, count: int, anonymous: bool = False) -> None:
     require(box["xMin"] >= margin and box["xMax"] <= width - margin and
             box["yMin"] >= 2 and box["yMax"] <= height - 2, f"Text near page edge in {path}")
     print(f"{path} passed on {n} pages with {len(fonts)} embedded fonts")
+    return pages
 
 
-if __name__ == "__main__":
+def row_numbers(line: str) -> tuple:
+    """Keep the signs, decimal precision and thousands separators of a numeric row."""
+    return tuple(re.findall(r"-?\d+(?:,\d{3})?(?:\.\d+)?", line))
+
+
+def inspect_monetary(folder: Path) -> None:
+    """Check the actual links and match each numeric table row to the rendered PDF."""
+    pdf = str(folder / "monetary.pdf")
+    source = read(folder / "monetary.tex") + read(folder / "appendix.tex")
+    frames = re.findall(r"\\begin\{frame\}\[[^]]*label=(\w+)\](.*?)\\end\{frame\}", source, re.S)
+    page = {label: i for i, (label, _) in enumerate(frames, 1)}
+    require(len(page) == len(frames) == source.count(r"\begin{frame}"), "Check frame labels")
+    require(set(page) <= destinations(pdf), "Missing frame destination")
+    title = re.search(r"\\title\{([^}]+)\}", source)[1]
+    pages = inspect(pdf, len(frames), title=title)
+    text = [unicodedata.normalize("NFKC", t).replace("−", "-") for t in pages]
+    require(title in " ".join(text[0].split()), "Opening title is missing")
+    require(not re.search(r"fiscal|technology|oil supply|military spending", " ".join(text), re.I),
+            "Check the scope of the monetary presentation")
+
+    links = query("pdftohtml", "-xml", "-stdout", "-i", "-hidden", pdf)
+    rendered = re.findall(r"<page\b.*?</page>", links, re.S)
+    require(len(rendered) == len(frames) and 'href=""' not in links, "Invalid PDF links")
+    urls = set(re.findall(r"\\reftext\{(https://[^}]+)\}", source))
+    require(urls <= set(query("pdfinfo", "-url", pdf).split()), "Missing source URL")
+    tables = dict(re.findall(r"\\newcommand\{\\(\w+Rows)\}\{(.*?)\n\}", read(folder / "numbers.tex"), re.S))
+    checked = set()
+    rows = jumps = 0
+    for (label, body), printed, xml in zip(frames, text, rendered):
+        for target in re.findall(r"\\(?:jump|returnto)\{(\w+)\}", body):
+            require(target in page and f'#{page[target]}"' in xml, f"Broken link {label} to {target}")
+            jumps += 1
+        printed_rows = {row_numbers(line) for line in printed.splitlines()}
+        for name in re.findall(r"\\(\w+Rows)\b", body):
+            checked.add(name)
+            for line in tables[name].splitlines():
+                if " & " not in line:
+                    continue
+                cells = row_numbers(line)
+                require(cells and cells in printed_rows,
+                        f"Missing table row on {label}: {line}")
+                rows += 1
+    require(checked == set(tables) and rows > 0, "Unverified monetary tables")
+    print(f"Matched {rows} table rows on {len(checked)} slides, {jumps} links and {len(urls)} source URLs")
+
+
+def inspect_paper() -> None:
+    """Check the manuscript, title page and original seminar slides from paper/."""
     manuscript = "asymmetries.pdf"
     talk = "slides/asymmetries-slides.pdf"
     inspect(manuscript, 0, anonymous=True)
@@ -76,3 +129,12 @@ if __name__ == "__main__":
     words = len(read("sections/abstract.tex").split())
     require(words <= 100, "Abstract too long")
     print(f"Verified {len(targets)} slide targets, {len(cited)} sources and a {words}-word abstract")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--monetary", action="store_true", help="Check only the monetary talk")
+    if parser.parse_args().monetary:
+        inspect_monetary(Path(__file__).resolve().parents[1] / "slides" / "monetary")
+    else:
+        inspect_paper()

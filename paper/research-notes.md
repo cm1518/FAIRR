@@ -39,7 +39,7 @@ The strongest evidence concerns **what generates the estimated differences**. Th
 | Mixed impact determinants | Uniqueness of a shock vector conditional on coefficients, factors and initial histories | Economic label, factor orientation and initial conditions require their own restrictions. The result makes no claim about identifying more shocks than factors. |
 | Repeated measurements | A product moment under independent errors, symmetry and a known third absolute moment | The two monetary readings may share information. The oil design requires exclusion for magnitude as well as direction. |
 | Priors and support | An explicit joint likelihood benchmark, including restrictions on impacts and proxy reliability | Main projections use no posterior weights. A prior or orientation restriction can matter greatly in a weakly identified model. |
-| Computation | Repeated-seed power, coverage, Geweke tests and chain comparisons | Only 77 of 192 cluster fits pass. No primary U.S. likelihood contrast passes. Finite-chain summaries cannot establish exact posterior coverage. |
+| Computation | Repeated-seed power, coverage, Geweke tests and chain comparisons | Only 77 of 192 simulated fits pass. The original U.S. likelihood runs pass none of eight primary checks. In the [follow-up comparison](us_mixing/README.md), both tempered samplers pass for monetary policy alone. Finite-chain summaries cannot establish exact posterior coverage. |
 
 ### 5. Claim ladder
 

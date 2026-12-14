@@ -47,7 +47,9 @@
 #'   that allow sign changes. A proxied target belongs to the latent histories.
 #' @param parameter_update With `"joint"` add one proposal per receiving
 #'   factor and shock for curve centers, widths, amplitudes and free impacts
-#'   across signs. The default `"current"` keeps the original sweep.
+#'   across signs. With `"coupled"` correlate the old and new standardized
+#'   linear coefficients in this proposal. The default `"current"` keeps
+#'   the original sweep.
 #' @param shock_structure With `"square"`, the target is the first of
 #'   `r` structural shocks. The other `r-1` shocks are unmeasured. Recursive
 #'   or dense restrictions apply to the entire impact matrix. With the
@@ -59,6 +61,16 @@
 #' @param transport_update Every fifth sweep beginning with the first,
 #'   propose one response column together with all latent shock histories.
 #'   A directly observed target remains fixed.
+#' @param impact_update With dense impacts, `"elliptical"` replaces the
+#'   broad random walk by an elliptical slice update of all free impacts
+#'   using their conditional Gaussian law and the exact support restrictions.
+#'   The default `"current"` leaves the existing updates unchanged.
+#' @param inverse_temperatures A strictly decreasing numeric vector starting
+#'   at one and ending at or above zero. Each chain runs an independent
+#'   ladder with one replica per entry, in sequence within the chain.
+#'   Only the panel measurement likelihood is raised to these powers. The
+#'   priors, restrictions and any proxy equations are common to all replicas.
+#'   The default `1` runs a single untempered chain per seed.
 #' @details Panel parameters use the supplied outcome units. The intercept
 #'   has a zero-mean normal prior with standard deviation 5. Free loadings,
 #'   Gaussian amplitudes, and default free impacts have independent standard
@@ -103,7 +115,11 @@
 #'   joint proposal counts, rejection reasons and tuning by factor and shock.
 #'   `diagnostics$column_blocks` and `diagnostics$transport_blocks`
 #'   give counts and tuning by structural shock, with the target first.
-#'   All counters use post-warmup sweeps before thinning, separately per chain.
+#'   `diagnostics$ellipse` counts angles and support failures. Impact and
+#'   ellipse counts include warmup. `diagnostics$tempering` records adjacent
+#'   exchange attempts, successes, sums of acceptance probabilities and full
+#'   cold-hot-cold trips after warmup, before thinning. All posterior summaries
+#'   and draws use only the replica at inverse temperature one.
 #'   `data` identifies the likelihood rows, anchors, seeds, shock structure
 #'   and update methods. In square mode `innovations` contains only the
 #'   remaining `r-1` shocks. The proxied target is in `proxy$shock`.
@@ -117,13 +133,22 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
                        cores = 1L, seed = sample.int(.Machine$integer.max, 1L),
                        keep_draws = FALSE, impact = fair_impact(),
                        shock_update = c("current", "joint"),
-                       parameter_update = c("current", "joint"),
+                       parameter_update = c("current", "joint", "coupled"),
                        shock_structure = c("additional", "square"),
-                       column_update = FALSE, transport_update = FALSE) {
+                       column_update = FALSE, transport_update = FALSE,
+                       impact_update = c("current", "elliptical"), inverse_temperatures = 1) {
   shock_structure <- match.arg(shock_structure)
   square <- shock_structure == "square"
   shock_update <- match.arg(shock_update)
   parameter_update <- match.arg(parameter_update)
+  impact_update <- match.arg(impact_update)
+  if (!is.numeric(inverse_temperatures) || !is.null(dim(inverse_temperatures)) ||
+      !length(inverse_temperatures) || any(!is.finite(inverse_temperatures)) ||
+      inverse_temperatures[1] != 1 || any(inverse_temperatures < 0) ||
+      any(diff(inverse_temperatures) >= 0)) {
+    stop("inverse_temperatures must start at 1 and decrease strictly within [0, 1].")
+  }
+  inverse_temperatures <- as.numeric(inverse_temperatures)
   Y <- as.matrix(Y)
   if (!is.numeric(Y) || !nrow(Y) || !ncol(Y) || any(!is.finite(Y))) {
     stop("Y must be a nonempty finite numeric panel.")
@@ -156,6 +181,8 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   anchors <- as.integer(anchors)
   if (is.character(impact) && length(impact) == 1L) impact <- fair_impact(impact)
   impact_spec <- fair_impact_prepare(impact, r, asym, shock_structure)
+  if (impact_update == "elliptical" && impact_spec$mode != "dense")
+    stop("impact_update = 'elliptical' requires dense impacts.")
   backgrounds <- if (r > square) paste0("latent", seq_len(r - square)) else character()
   chains <- fair_integer(chains, "chains", 1L)
   iter <- fair_integer(iter, "iter", 2L)
@@ -180,7 +207,10 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
                        H = H, iter = iter, warmup = warmup, thin = thin,
                        symmetric = !asym, initial = list(), save_states = TRUE,
                        joint_shock = shock_update == "joint",
-                       joint_parameter = parameter_update == "joint", square = square,
+                       joint_parameter = parameter_update != "current", square = square,
+                       coupled = parameter_update == "coupled",
+                       elliptical = impact_update == "elliptical",
+                       inverse_temperatures = inverse_temperatures,
                        column_update = column_update, transport_update = transport_update)
   if (!is.null(proxy)) sampler_args$proxy <- proxy
   if (impact_spec$mode != "legacy") sampler_args$impact_spec <- impact_spec
@@ -239,11 +269,13 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
   if (shock_update == "joint") {
     info$shock_blocks <- stats::setNames(lapply(fit, "[[", "shock_blocks"), names(info$acceptance))
   }
-  if (parameter_update == "joint") {
+  if (parameter_update != "current") {
     info$parameter_blocks <- stats::setNames(lapply(fit, "[[", "parameter_blocks"), names(info$acceptance))
   }
   if (column_update) info$column_blocks <- stats::setNames(lapply(fit, "[[", "column_blocks"), names(info$acceptance))
   if (transport_update) info$transport_blocks <- stats::setNames(lapply(fit, "[[", "transport_blocks"), names(info$acceptance))
+  if (impact_update == "elliptical") info$ellipse <- stats::setNames(lapply(fit, "[[", "ellipse"), names(info$acceptance))
+  if (length(inverse_temperatures) > 1L) info$tempering <- stats::setNames(lapply(fit, "[[", "tempering"), names(info$acceptance))
   if (impact_spec$mode != "legacy") {
     info$impact <- stats::setNames(lapply(fit, "[[", "impact_diagnostics"), names(info$acceptance))
   }
@@ -273,6 +305,8 @@ factorfair <- function(Y, Z, r, anchors, H, K = 1L, asym = TRUE, chains = 4L,
                 shock_structure = shock_structure, column_update = column_update, transport_update = transport_update,
                 shock_update = shock_update, parameter_update = parameter_update,
                 iter = iter, warmup = warmup, thin = thin))
+  if (impact_update != "current") out$data$impact_update <- impact_update
+  if (length(inverse_temperatures) > 1L) out$data$inverse_temperatures <- inverse_temperatures
   if (!is.null(proxy)) {
     field <- function(name) lapply(draws, "[[", name)
     out$proxy <- fair_proxy_summary(field("target"), field("proxy_mean"), field("proxy_omega"),

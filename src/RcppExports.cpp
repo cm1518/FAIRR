@@ -76,8 +76,8 @@ BEGIN_RCPP
 END_RCPP
 }
 // fair_factor_chain_cpp
-Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::NumericMatrix Linit, int H, int iter, int warmup, int thin, bool symmetric, Rcpp::Nullable<Rcpp::List> initial, bool save_states, Rcpp::Nullable<Rcpp::List> proxy, Rcpp::Nullable<Rcpp::List> impact_spec, bool joint_shock, bool joint_parameter, bool square, bool column_update, bool transport_update);
-RcppExport SEXP _FAIRR_fair_factor_chain_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP LinitSEXP, SEXP HSEXP, SEXP iterSEXP, SEXP warmupSEXP, SEXP thinSEXP, SEXP symmetricSEXP, SEXP initialSEXP, SEXP save_statesSEXP, SEXP proxySEXP, SEXP impact_specSEXP, SEXP joint_shockSEXP, SEXP joint_parameterSEXP, SEXP squareSEXP, SEXP column_updateSEXP, SEXP transport_updateSEXP) {
+Rcpp::List fair_factor_chain_cpp(Rcpp::NumericMatrix Y, Rcpp::NumericMatrix Zlags, Rcpp::NumericMatrix Linit, int H, int iter, int warmup, int thin, bool symmetric, Rcpp::Nullable<Rcpp::List> initial, bool save_states, Rcpp::Nullable<Rcpp::List> proxy, Rcpp::Nullable<Rcpp::List> impact_spec, bool joint_shock, bool joint_parameter, bool square, bool column_update, bool transport_update, bool elliptical, bool coupled, Rcpp::Nullable<Rcpp::NumericVector> inverse_temperatures);
+RcppExport SEXP _FAIRR_fair_factor_chain_cpp(SEXP YSEXP, SEXP ZlagsSEXP, SEXP LinitSEXP, SEXP HSEXP, SEXP iterSEXP, SEXP warmupSEXP, SEXP thinSEXP, SEXP symmetricSEXP, SEXP initialSEXP, SEXP save_statesSEXP, SEXP proxySEXP, SEXP impact_specSEXP, SEXP joint_shockSEXP, SEXP joint_parameterSEXP, SEXP squareSEXP, SEXP column_updateSEXP, SEXP transport_updateSEXP, SEXP ellipticalSEXP, SEXP coupledSEXP, SEXP inverse_temperaturesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -98,7 +98,10 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< bool >::type square(squareSEXP);
     Rcpp::traits::input_parameter< bool >::type column_update(column_updateSEXP);
     Rcpp::traits::input_parameter< bool >::type transport_update(transport_updateSEXP);
-    rcpp_result_gen = Rcpp::wrap(fair_factor_chain_cpp(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec, joint_shock, joint_parameter, square, column_update, transport_update));
+    Rcpp::traits::input_parameter< bool >::type elliptical(ellipticalSEXP);
+    Rcpp::traits::input_parameter< bool >::type coupled(coupledSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::NumericVector> >::type inverse_temperatures(inverse_temperaturesSEXP);
+    rcpp_result_gen = Rcpp::wrap(fair_factor_chain_cpp(Y, Zlags, Linit, H, iter, warmup, thin, symmetric, initial, save_states, proxy, impact_spec, joint_shock, joint_parameter, square, column_update, transport_update, elliptical, coupled, inverse_temperatures));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -111,7 +114,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_FAIRR_fair_factor_conditional_cpp", (DL_FUNC) &_FAIRR_fair_factor_conditional_cpp, 8},
     {"_FAIRR_fair_factor_invert_cpp", (DL_FUNC) &_FAIRR_fair_factor_invert_cpp, 7},
     {"_FAIRR_fair_factor_joint_check_cpp", (DL_FUNC) &_FAIRR_fair_factor_joint_check_cpp, 7},
-    {"_FAIRR_fair_factor_chain_cpp", (DL_FUNC) &_FAIRR_fair_factor_chain_cpp, 17},
+    {"_FAIRR_fair_factor_chain_cpp", (DL_FUNC) &_FAIRR_fair_factor_chain_cpp, 20},
     {"_rcpp_module_boot_stan_fit4FAIRjoint_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4FAIRjoint_mod, 0},
     {"_rcpp_module_boot_stan_fit4FAIRproxy_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4FAIRproxy_mod, 0},
     {NULL, NULL, 0}

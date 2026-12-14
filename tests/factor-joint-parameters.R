@@ -115,6 +115,26 @@ check_model <- function(mode,S) {
     near(ans$logdet_term,g0$logdet-g1$logdet)
     near(ans$ratio,ratio)
     check_cache(ans,proposed)
+    # For nonzero correlation use the full conditional forward/reverse
+    # proposal densities, including the two different volume corrections.
+    for (rho in c(.25,.98)) {
+      eps <- function(x,gx,y,gy) drop((gy$R%*%(coef(y)-gy$m)-
+                            rho*gx$R%*%(coef(x)-gx$m))/sqrt(1-rho^2))
+      coupled <- function(x,gx,y,gy) {
+        e <- eps(x,gx,y,gy)
+        rev <- eps(y,gy,x,gx)
+        lr <- .5*sum(residual(x)^2-residual(y)^2)+gx$logdet-gy$logdet+
+          .5*sum(e^2-rev^2)
+        result <- inspect(Y,Z,x,S==1,list(block="parameter",factor=i,shock=j,shape=shape(y),
+                          normal=e,log_u=-Inf,rho=rho),impact_spec=spec)
+        stopifnot(result$status==0)
+        near(result$ratio,lr)
+        near(result$proposed,coef(y))
+        check_cache(result,y)
+      }
+      coupled(st,g0,proposed,g1)
+      coupled(proposed,g1,st,g0)
+    }
     reverse <- move(proposed,st,g0)
     near(reverse$ratio,-ratio)
     check_cache(reverse,st)

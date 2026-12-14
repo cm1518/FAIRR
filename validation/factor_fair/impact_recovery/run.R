@@ -98,7 +98,7 @@ recovery_main <- function(args) {
   dir.create(file.path(out,"checkpoints"), recursive=TRUE, showWarnings=FALSE)
   cfg <- recovery_settings
   code <- c("R/factorfair.R", "R/fair-impact.R", "src/factorfair.cpp", "src/factorimpact.h",
-            "src/factorshocks.h", "src/factorparameters.h","src/factorblocks.h")
+            "src/factorshocks.h", "src/factorparameters.h","src/factorblocks.h","src/factorellipse.h","src/factortempering.h")
   script <- "validation/factor_fair/impact_recovery/run.R"
   fingerprint <- data.frame(component=c(code,script,"installed FAIRR library"),
     md5=unname(tools::md5sum(c(file.path(root,code), script, getLoadedDLLs()[["FAIRR"]][["path"]]))))

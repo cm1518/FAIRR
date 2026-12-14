@@ -1,0 +1,7 @@
+type	job	tasks	slots_per_task	replaces_job	replaces_task
+build	1947037	1	4	-	-
+pilot	1947065	8	8	-	-
+plan	1947125	1	1	-	-
+cold	1947131	80	1	-	-
+heated	1947132	32	8	-	-
+retry	1948612	1	8	1947132	13

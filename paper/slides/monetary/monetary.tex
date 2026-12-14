@@ -1,0 +1,274 @@
+% A standalone economics talk. All inputs for typesetting live in this folder.
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{navy}{HTML}{215987}
+\definecolor{teal}{HTML}{006E68}
+\definecolor{rust}{HTML}{AD4525}
+\definecolor{quiet}{HTML}{455F70}
+\definecolor{plum}{HTML}{76518D}
+\definecolor{band}{HTML}{C2E6E0}
+\definecolor{rulecol}{HTML}{C6D4DB}
+\definecolor{light}{HTML}{DCE5E8}
+\definecolor{mint}{HTML}{94E0D2}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.76cm,text margin right=.76cm}
+\setbeamerfont{frametitle}{size=\fontsize{15}{17},series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vspace{.25cm}\par
+  % Use the section name alone. Uppercasing Beamer's linked heading also
+  % changes the case-sensitive destination of its automatic navigation link.
+  {\fontsize{8.0}{9}\selectfont\bfseries\color{teal}\MakeUppercase{\secname}\par}
+  \vspace{.09cm}
+  \usebeamerfont{frametitle}\insertframetitle\strut\par}
+\newif\ifbackup
+\backupfalse
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\hspace{.76cm}\begin{minipage}{14.47cm}
+    {\color{rulecol}\rule{\linewidth}{.4pt}}\par\vspace{.065cm}
+    \color{quiet}\fontsize{7.5}{8.5}\selectfont
+    Christian Matthes\hspace{.28cm}\textcolor{rulecol}{/}\hspace{.28cm}Monetary policy
+    \hfill\ifbackup Appendix\quad\else\fi\insertframenumber\strut\par\vspace{.14cm}
+  \end{minipage}}}
+\tikzset{every node/.style={inner sep=0,outer sep=0,text=ink},
+  tick/.style={font=\fontsize{7.95}{9}\selectfont,text=quiet},
+  keytext/.style={font=\fontsize{8.35}{9}\selectfont\bfseries},
+  charttitle/.style={font=\fontsize{9.4}{10.6}\selectfont\bfseries}}
+\newcommand{\subhead}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\muted}[1]{{\color{quiet}#1}}
+\newcommand{\notehere}[1]{\par\smallskip{\fontsize{9.1}{11.2}\selectfont\color{quiet}#1\par}}
+\newcommand{\jump}[2]{\mbox{\hyperlink{#1}{\textcolor{teal}{\fontsize{8.25}{9.3}\selectfont\bfseries #2\,\(\rightarrow\)}}}}
+\newcommand{\returnto}[2]{\par\smallskip\hfill\hyperlink{#1}{\textcolor{teal}{\fontsize{8.25}{9.3}\selectfont\bfseries\(\leftarrow\)\,#2}}}
+\newcommand{\reftext}[2]{\href{#1}{\textcolor{teal}{#2}}}
+\newcommand{\graph}[1]{\par\centerline{\input{figures/#1.tex}}\par}
+\newcommand{\spacepar}{\par\vspace{.29cm}}
+\newcommand{\tight}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\tightening}{\textcolor{rust}{Tightening}}
+\newcommand{\easing}{\textcolor{teal}{Easing}}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rhat}{\widehat R}
+\renewcommand{\arraystretch}{1.24}
+\input{numbers.tex}
+\title{Do monetary tightenings and easings offset each other?}
+\author{Christian Matthes}
+\institute{University of Notre Dame}
+\date{December 2026}
+\hypersetup{pdftitle={Do monetary tightenings and easings offset each other?},
+  pdfsubject={U.S. monetary policy in a two-factor FAIR model},
+  pdfauthor={Christian Matthes},pdfdisplaydoctitle=true}
+\pdfstringdefDisableCommands{\def\translate#1{#1}\def\enspace{ }}
+\begin{document}
+
+{\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain,label=opening]
+\color{white}
+\vspace{.22cm}
+{\fontsize{9.1}{11}\selectfont\bfseries\color{mint} UNITED STATES \quad 1969Q2--2007Q4\par}
+\vspace{.76cm}
+{\fontsize{23}{27}\selectfont\bfseries Do monetary tightenings and\\easings offset each other?\par}
+\vspace{.36cm}
+{\fontsize{13}{16}\selectfont Evidence from a two-factor model of 209 U.S. series\par}
+\vspace{1.05cm}
+{\color{mint}\rule{1.34cm}{1.35pt}}\par\vspace{.18cm}
+{\large\bfseries\insertauthor\par}
+\vspace{.07cm}
+{\small\insertinstitute\hfill\insertdate\par}
+\end{frame}}
+
+\section{The one-year comparison}
+\begin{frame}[label=annual]{Both one-year gaps are consistent with zero}
+I compare a tightening and an easing of the same size. Each is one standard deviation of the narrative monetary series, about \ShockUnit{} basis points.
+\spacepar
+I call the \subhead{sum} of the two responses the \subhead{sign gap}. Equal and opposite effects give a gap of zero. With equally likely shocks, half the gap is the expected response.
+\par\vspace{.37cm}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Common response & \tightening & \easing & Gap & 95\% interval for gap\\
+\midrule
+\FirstRows
+\bottomrule
+\end{tabular*}}
+\notehere{Two-factor posterior means and central credible intervals. I add responses before rounding. Year one includes the shock quarter and the next three quarters. The rate is in percentage points (pp).}
+\spacepar
+The estimates leave room for asymmetry in either direction.
+\hfill\jump{branches}{Separate intervals}
+\end{frame}
+
+\section{Measuring monetary policy}
+\begin{frame}[label=record]{One large easing accounts for much of the variation}
+\small
+\muted{Romer and Romer (2004)} remove the part of intended funds rate changes explained by the Fed's forecasts. I sum the monthly residuals by quarter and divide by the standard deviation of the quarterly sums, preserving zero.
+\par\vspace{.17cm}
+\graph{innovations}
+\vspace{.08cm}
+There are \PositiveCount{} tightenings, \NegativeCount{} easings and one zero. Eight quarters supply the initial history. The likelihood uses 147 quarters from 1971Q2 to 2007Q4.
+\notehere{Wieland extension via Ramey (2016), from Jonathan Adams's harmonized data. \hfill\jump{sources}{Sources}}
+\end{frame}
+
+\section{The factor model}
+\begin{frame}[label=panel]{Two factors transmit shocks to 209 U.S. series}
+I standardize the stationary transformations of the FRED-QD series over the monetary sample. Each series has a common component and an individual error.
+\[
+   y_t = \alpha+\underbrace{\Lambda f_t}_{\text{common component}}+e_t,
+   \qquad f_t=(f_{1t},f_{2t})',\qquad e_t\sim N(0,\Omega).
+\]
+\subhead{Two rows of the loading matrix fix the units of the factors.}
+\par\vspace{.16cm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Anchor series & Activity factor & Inflation factor\\
+\midrule
+Real GDP growth & 1 & 0\\
+Change in quarterly PCE inflation & 0 & 1\\
+\bottomrule
+\end{tabular*}
+\notehere{PCE denotes personal consumption expenditures. Other loadings are free. Both anchors retain errors. Errors are independent across series and dates and independent of both structural shock histories.}
+\end{frame}
+
+\begin{frame}[label=dynamics]{Impact is a separate parameter for each sign}
+\small\tight
+The two shocks are the observed policy innovation $x_t$ and an unobserved innovation $u_t$. Split each element of $\eps_t=(x_t,u_t)'$ into positive and negative parts.
+\[
+ f_t = \sum_{h=0}^{8} \left(\Psi_h^+\eps_{t-h}^+ + \Psi_h^-\eps_{t-h}^-\right),
+ \qquad z^+=\max(z,0),\quad z^-=\min(z,0).
+\]
+\subhead{On impact,} I estimate two $2\times 2$ matrices $\Psi_0^+$ and $\Psi_0^-$ separately from the lag curves.
+\par\medskip
+\subhead{At lags 1 through 8,} I use the functional approximation of impulse responses (FAIR) of \muted{Barnichon and Matthes (2018)}. Factor $i$ has one curve per shock $j$ and sign $s$.
+\[
+  \psi_{ij}^s(h)=a_{ij}^s\exp\!\left[-\left(\frac{h-b_{ij}^s}{c_{ij}^s}\right)^2\right],
+  \qquad c_{ij}^s>0 .
+\]
+\notehere{For factor $i$, a unit tightening gives $\psi_{i1}^+(h)$ and a unit easing gives $-\psi_{i1}^-(h)$. The amplitude $a$ fixes the sign for lags 1--8. The center $b$ and width $c$ govern timing and persistence. \hfill\jump{priors}{Priors and centering}}
+\end{frame}
+
+\section{Identification}
+\begin{frame}[label=restrictions]{What makes the first shock monetary?}
+\subhead{The narrative series supplies the sign, size and date.}\par
+I treat $x_t$ as the policy innovation measured without error. Positive values denote tightenings. I impose no direction on GDP, unemployment or the funds rate.
+\spacepar
+\subhead{I normalize the scale and sign of the second shock.}\par
+The $u_t$ are independent $N(0,1)$ draws, independent of the policy history. For both signs of $u_t$ I require a positive impact slope on the inflation factor.
+\spacepar
+\subhead{The impact matrices must admit a unique inverse.}\par
+For each of the four shock sign pairs, select the corresponding column for each shock. The four determinants must be nonzero and share a sign. Either sign is allowed.
+\notehere{Inversion is conditional on parameters, factors and earlier shocks. The economic label comes from the narrative series. \hfill\jump{inverse}{Impact condition}\quad\jump{proxies}{Noisy readings}}
+\end{frame}
+
+\begin{frame}[label=timing]{Was growth already weak before large surprises?}
+\small\tight
+For each outcome $Y$ I fit a separate regression for the previous four quarters and for the four quarters starting at the shock. The coefficient $D$ measures the sign gap.
+\[
+    Y=\alpha+A x_t + D\,|x_t|/2+v_t .
+\]
+{\setlength{\tabcolsep}{3pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Year before}&\multicolumn{2}{c}{Year starting at the shock}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Raw change & $D$ & 95\% interval & $D$ & 95\% interval\\
+\midrule
+\TimingRows
+\bottomrule
+\end{tabular*}}
+\spacepar
+The GDP gap before the shock is negative and imprecise. A causal reading requires other drivers of output to be unrelated to \subhead{both the signed shock and its magnitude}.
+\notehere{These regressions use actual outcomes on all \ProjectionN{} dates. The intervals use 9,999 calendar block bootstrap draws. The two-factor model estimates the response of the common component.}
+\end{frame}
+
+\section{Posterior simulation}
+\begin{frame}[label=convergence]{Four independent chains agree with parallel tempering}
+\small Each line tracks one chain's GDP gap at one year, in log points. Points average 100 draws. One local step moves all impact slopes. A second moves slopes with lag curves.
+\par\vspace{.16cm}
+\graph{chains}
+\vspace{.09cm}
+Parallel tempering lets chains exchange states with replicas that place less weight on the panel. Only the replica using the full likelihood supplies estimates.
+\notehere{The tempered fit passes all 14 checks, including the GDP and unemployment gaps. A split $\rhat$ near one indicates agreement across chains. \hfill\jump{algorithm}{Sampler}\quad\jump{diagnostics}{Diagnostics}}
+\end{frame}
+
+\section{Responses to opposite monetary shocks}
+\begin{frame}[label=nominal]{The funds rate rises on impact after a tightening}
+\graph{nominal}
+\vspace{.09cm}
+\small The common component of the funds rate moves by \RateImpact{} basis points after a tightening and \EaseImpact{} after an easing. The \ShockUnit{} basis points used to size the shock refer to the narrative series.
+\notehere{Quarterly PCE inflation, the log change in the price index, also rises after a tightening. I impose no sign on either response to the monetary shock. \hfill\jump{branches}{Estimates}}
+\end{frame}
+
+\begin{frame}[label=activity]{The model predicts higher GDP after a tightening}
+\graph{activity}
+\vspace{.09cm}
+\small At the end of year two, the estimated responses to a tightening are \GdpLate{} log points for real GDP and \UnempLate{} percentage points for unemployment, both relative to no shock.
+\notehere{Both easing intervals include zero at horizon 7. With one Gaussian curve per sign, the growth response of the GDP anchor cannot change sign over lags 1--8 within a draw. \hfill\jump{branches}{Estimates}}
+\end{frame}
+
+\section{The sign gap}
+\begin{frame}[label=paths]{The two gaps emerge in the second year}
+\graph{gaps}
+\vspace{.09cm}
+\small The joint band includes zero for both gaps at horizons 0 through 4. At horizons 5 through 8 the GDP gap is positive and the unemployment gap is negative.
+\notehere{The band covers both paths at all nine horizons. I specified the one-year comparison in advance. The longer horizons are exploratory. \hfill\jump{bands}{Joint band}\quad\jump{others}{Other indicators}}
+\end{frame}
+
+\section{Sensitivity to the model}
+\begin{frame}[label=predictable]{Prior conditions matter for the one-year estimates}
+\small
+Suppose surprises of either sign are larger in recessions. Even if the signed surprise is unpredictable, weak growth may follow large surprises of both signs.
+\spacepar
+I project five principal components on the same signed shocks. Last quarter's factors explain \SignedFit\% of the variation in $x_t$ and \MagnitudeFit\% of the variation in $|x_t|$ in sample. Adding them as controls reduces both estimated gaps.
+\par\vspace{.21cm}
+{\setlength{\tabcolsep}{2pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Without controls} & \multicolumn{2}{c}{With lagged factors}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+One-year gap & Estimate & 95\% interval & Estimate & 95\% interval\\
+\midrule
+\ControlRows
+\bottomrule
+\end{tabular*}}
+\notehere{The adjusted GDP responses are \ProjectedPlus{} log points for tightening and \ProjectedMinus{} for easing. Pointwise intervals use 9,999 draws of eight-quarter calendar blocks. \hfill\jump{project}{Projection design}}
+\end{frame}
+
+\begin{frame}[label=alternative]{The two-year estimates change sign across models}
+\small
+I compare the two-factor model with the five-factor projection that controls for last quarter's factors. Both use innovations of one standard deviation in the same monetary series.
+\par\vspace{.33cm}
+{\setlength{\tabcolsep}{3pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Two-factor likelihood}&\multicolumn{2}{c}{Five-factor projection}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+End of year two & Gap & 95\% credible interval & Gap & 95\% bootstrap interval\\
+\midrule
+\ComparisonRows
+\bottomrule
+\end{tabular*}}
+\spacepar
+The projection intervals include zero. The two methods differ in the factors, the use of lagged information and the restrictions on the response curves. The comparison cannot isolate which difference matters.
+\notehere{Both columns report pointwise intervals. The projection uses 155 shock dates. The likelihood uses 147 dates after the initial history. \hfill\jump{project}{Projection design}}
+\end{frame}
+
+\section{Interpretation}
+\begin{frame}[label=answer]{Do tightenings and easings offset each other?}
+\subhead{After one year, the data leave the question open.}\par
+The two-factor estimates admit equal and opposite responses of GDP and unemployment. They also admit economically meaningful gaps.
+\spacepar
+\subhead{After two years, the answer depends on the model.}\par
+The two-factor model predicts higher GDP and lower unemployment after a tightening. The five-factor projection reverses the signs of both gaps. Its intervals are wide.
+\spacepar
+\subhead{The economic interpretation requires more than convergence.}\par
+To attribute a gap to policy, we must measure policy surprises accurately and rule out other reasons why large surprises coincide with weak growth.
+\par\vspace{.32cm}
+\jump{proxies}{Measurement error}\quad\jump{diagnostics}{Simulation checks}\hfill\jump{sources}{Sources}
+\end{frame}
+
+\appendix
+\backuptrue
+\input{appendix.tex}
+\end{document}
